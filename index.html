@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes, viewport-fit=cover">
-  <title>Bản Vẽ Kỹ Thuật 2D CAD - Quy Hoạch Lăng Mộ Đá (7.35m × 11.00m • 32 ngôi mộ)</title>
+  <title>Bản Vẽ Kỹ Thuật 2D CAD - Quy Hoạch Lăng Mộ Đá (7.35m × 11.00m • 35 Ngôi Mộ)</title>
   
   <!-- FONTS -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -2428,9 +2428,14 @@
       #allClearancesLayer text,
       #activeGuidesLayer text {
         fill: #000000 !important;
-        font-weight: 700 !important;
-        font-size: 6.8px !important;
+        font-weight: 800 !important;
         font-family: 'Consolas', 'Courier New', monospace !important;
+      }
+      #allClearancesLayer text {
+        font-size: 7.4px !important;
+      }
+      #siteDimensionsLayer text {
+        font-size: 8.6px !important;
       }
       #siteDimensionsLayer line,
       #allClearancesLayer line,
@@ -3546,10 +3551,6 @@
       filter: drop-shadow(0 0 10px rgba(34, 211, 238, 0.85)) drop-shadow(0 0 4px rgba(34, 211, 238, 0.6));
     }
 
-    }
-
-
-
     /* =====================================================================
        CẤU HÌNH GIAO DIỆN BẢN VẼ 2D CAD THUẦN CHUYÊN NGHIỆP TOÀN MÀN HÌNH
        ===================================================================== */
@@ -3627,6 +3628,125 @@
       stroke: rgba(34, 211, 238, 0.35);
       stroke-width: 0.8;
       stroke-dasharray: 4 3;
+    }
+
+    /* =====================================================================
+       GHI ĐÈ CHUẨN IN ẤN A4 (ĐẢM BẢO TRANG 1 = SƠ ĐỒ CAD, TRANG 2 = TỌA ĐỘ)
+       ===================================================================== */
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 4mm 5mm 4mm 5mm;
+      }
+      html, body, #viewContainer2D, .workspace {
+        position: static !important;
+        top: auto !important;
+        left: auto !important;
+        right: auto !important;
+        bottom: auto !important;
+        width: 200mm !important;
+        max-width: 200mm !important;
+        height: auto !important;
+        max-height: none !important;
+        min-height: 0 !important;
+        overflow: visible !important;
+        display: block !important;
+        margin: 0 auto !important;
+        padding: 0 !important;
+        background: #ffffff !important;
+        transform: none !important;
+      }
+      .canvas-viewport {
+        position: static !important;
+        width: 200mm !important;
+        max-width: 200mm !important;
+        height: 281mm !important;
+        max-height: 281mm !important;
+        margin: 0 auto !important;
+        padding: 0 !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        overflow: hidden !important;
+        page-break-after: always !important;
+        break-after: page !important;
+        page-break-inside: avoid !important;
+        break-inside: avoid !important;
+        background: #ffffff !important;
+      }
+      #cad-svg {
+        width: 100% !important;
+        height: 281mm !important;
+        max-width: 200mm !important;
+        max-height: 281mm !important;
+        display: block !important;
+      }
+      body.print-mode-color-art .canvas-viewport,
+      body.print-mode-color-art #cad-svg {
+        background: #fbfaf5 !important;
+      }
+      /* Móng đơn và móng cặp đôi chung hiển thị nét kỹ thuật rõ ràng khi in */
+      #mongAmLayer .mong-group-rect {
+        fill: none !important;
+        stroke: #1d4ed8 !important;
+        stroke-width: 1.05 !important;
+        stroke-dasharray: 4 2.5 !important;
+      }
+      #mongAmLayer .mong-inner-split {
+        stroke: #64748b !important;
+        stroke-width: 0.55 !important;
+        stroke-dasharray: 2 2 !important;
+      }
+      #mongAmLayer .mong-group-label {
+        fill: #1e3a8a !important;
+        font-size: 7.4px !important;
+        font-weight: 800 !important;
+      }
+      .print-technical-sheet {
+        display: block !important;
+        position: static !important;
+        width: 200mm !important;
+        max-width: 200mm !important;
+        height: auto !important;
+        max-height: 285mm !important;
+        overflow: hidden !important;
+        margin: 0 auto !important;
+        padding: 2mm 3mm !important;
+        box-sizing: border-box !important;
+        page-break-before: always !important;
+        break-before: page !important;
+        page-break-after: avoid !important;
+        break-after: avoid !important;
+        page-break-inside: avoid !important;
+        break-inside: avoid !important;
+        background: #ffffff !important;
+        color: #000000 !important;
+        font-family: 'Times New Roman', serif !important;
+      }
+      .print-sheet-inner {
+        page-break-inside: avoid !important;
+        break-inside: avoid !important;
+      }
+      .print-table {
+        width: 100% !important;
+        border-collapse: collapse !important;
+        table-layout: fixed !important;
+      }
+      .print-table th, .print-table td {
+        border: 0.8px solid #1e293b !important;
+        padding: 1.8px 2.6px !important;
+        color: #000000 !important;
+        line-height: 1.15 !important;
+        font-size: 8.4px !important;
+        white-space: nowrap !important;
+        overflow: hidden !important;
+        text-overflow: ellipsis !important;
+      }
+      .print-table th {
+        background-color: #f1f5f9 !important;
+        font-weight: 800 !important;
+        font-size: 8.3px !important;
+      }
     }
 
   </style>
@@ -3720,7 +3840,7 @@
         <button class="btn" id="btnHeaderToggleBoth" onclick="toggleBothSidebars()" style="padding:3.5px 5px;" title="Ẩn/Hiện cả 2 bảng để mở rộng bản vẽ toàn màn hình">
           ↔ Mở Rộng
         </button>
-        <button class="btn btn-primary" id="btnHeaderToggleRight" onclick="toggleSidebarRight()" style="padding:3.5px 6px;" title="Bật/Tắt bảng bên phải (Thao tác, danh mục 29 mộ)">
+        <button class="btn btn-primary" id="btnHeaderToggleRight" onclick="toggleSidebarRight()" style="padding:3.5px 6px;" title="Bật/Tắt bảng bên phải (Thao tác, danh mục 35 ngôi mộ)">
           Phải ▶
         </button>
       </div>
@@ -3730,9 +3850,9 @@
       <!-- CHỌN MẪU QUY HOẠCH NHANH -->
       <div style="display:flex; align-items:center; gap:2px;">
         <span style="font-size:10px; font-weight:700; color:var(--text-muted); white-space:nowrap;">Mẫu:</span>
-        <select id="presetSelect" class="preset-select" style="max-width:190px;" onchange="loadPreset(this.value)">
-          <option value="preset2026_pdf" selected>★ Mẫu Chuẩn PDF: 29 Mộ (Cặp Cách 20cm - 7.35×11m)</option>
-          <option value="preset735" selected>★ Mẫu Chuẩn: 32 ngôi mộ (7.35m × 11.00m)</option>
+        <select id="presetSelect" class="preset-select" style="max-width:210px;" onchange="loadPreset(this.value)">
+          <option value="preset2026_pdf" selected>★ Mẫu Chuẩn 35 Mộ (Lòng 6.9m - Cặp 10/16cm)</option>
+          <option value="preset735">★ Mẫu Chuẩn: 35 Ngôi Mộ (7.35m × 11.00m)</option>
           <option value="rowReserve17">Mẫu Tối Ưu: 28 Mộ (7.0x11m)</option>
           <option value="grand32">Mẫu Đại Gia Tộc: 32 Mộ (7.5x12m)</option>
           <option value="standard28">Mẫu Chuẩn Bản Vẽ (28 Mộ)</option>
@@ -3801,7 +3921,7 @@
         📍 Tọa Độ (Tắt)
       </button>
 
-      <button class="btn btn-cyan" onclick="openCoordinatesTableModal()" title="Bảng tra cứu tọa độ định vị chi tiết 32 ngôi mộ" style="font-weight:700;">
+      <button class="btn btn-cyan" onclick="openCoordinatesTableModal()" title="Bảng tra cứu tọa độ định vị chi tiết 35 ngôi mộ" style="font-weight:700;">
         🎯 Tọa Độ CAD
       </button>
       <button class="btn btn-amber" onclick="openQuantitiesModal()" title="Bảng thống kê khối lượng & dự toán toàn khu">
@@ -4502,7 +4622,7 @@
             <text x="12" y="62" fill="#fbbf24" font-size="9.5" font-weight="700">ĐỊA ĐIỂM: KHUÔN VIÊN ĐÁ TỰ NHIÊN NGUYÊN KHỐI • PHONG THỦY ÂM TRẠCH</text>
 
             <!-- Cột phải: Hạng mục, Tỉ lệ, Khổ giấy -->
-            <text id="titleBlockDrawingName" x="502" y="16" fill="#38bdf8" font-size="10.5" font-weight="900" letter-spacing="0.3">BẢN VẼ: MẶT BẰNG QUY HOẠCH 32 ngôi mộ (7.35m × 11.00m)</text>
+            <text id="titleBlockDrawingName" x="502" y="16" fill="#38bdf8" font-size="10.5" font-weight="900" letter-spacing="0.3">BẢN VẼ: MẶT BẰNG QUY HOẠCH 35 NGÔI MỘ (7.35m × 11.00m)</text>
             <text x="502" y="40" fill="#cbd5e1" font-size="9.5" font-weight="700">QUY CÁCH: 2 TRỤC THẦN ĐẠO • LỖ BAN 38.8cm</text>
             <text x="502" y="62" fill="#cbd5e1" font-size="9.5" font-weight="700">ĐÁ XANH NGUYÊN KHỐI</text>
             <text x="762" y="40" fill="#10b981" font-size="10" font-weight="800">TỈ LỆ: 1/50</text>
@@ -4602,7 +4722,7 @@
       <!-- DANH MỤC CÁC NGÔI MỘ TRONG BẢN VẼ -->
       <div class="right-section-title">
         <span>📋 DANH SÁCH MỘ</span>
-        <span id="graveCountBadge" style="color:#fbbf24; font-weight:800;">32 ngôi</span>
+        <span id="graveCountBadge" style="color:#fbbf24; font-weight:800;">35 ngôi</span>
       </div>
 
       <div class="graves-table-wrapper">
@@ -4614,6 +4734,7 @@
           <button class="chip" onclick="filterGraveTable('H3')">H3</button>
           <button class="chip" onclick="filterGraveTable('H4')">H4</button>
           <button class="chip" onclick="filterGraveTable('H5')">H5</button>
+          <button class="chip" onclick="filterGraveTable('H6')">H6</button>
         </div>
 
         <table class="graves-table">
@@ -4905,11 +5026,11 @@
           <div class="export-desc-list">
             <div class="export-desc-item">
               <span class="desc-bullet">•</span>
-              <span><strong>Trang 1 (Mặt bằng CAD):</strong> Hiển thị sắc nét toàn bộ kích thước phủ bì 7.35m × 11.00m, khoảng cách giữa các mộ 30cm, sân lễ 80cm, lối thần đạo và tường đá kẻ vạch chéo 45 độ. Lăng thờ tô xám nhạt thanh lịch (không đen xì).</span>
+              <span><strong>Trang 1 (Mặt bằng CAD — Vừa khít 1 trang A4):</strong> Hiển thị rõ nét phủ bì 7.35m × 11.00m, lòng trong 6.90m, 35 ngôi mộ (móng +20cm, cặp đôi +30cm, giữa cách 16cm), sân lễ 80cm, Trục Thần Đạo và tường đá hatch 45°.</span>
             </div>
             <div class="export-desc-item">
               <span class="desc-bullet">•</span>
-              <span><strong>Trang 2 (Bảng kê kỹ thuật):</strong> Bảng thống kê tọa độ X-Y, kích thước đá & móng âm 32 ngôi mộ, hướng dẫn thi công bê tông mác 250 và chữ ký: <em>Thiết kế: Thìn Đỗ (0888819957)</em>.</span>
+              <span><strong>Trang 2 (Bảng tọa độ — Trọn vẹn 1 trang A4):</strong> Bảng thống kê tọa độ X-Y, kích thước đá & móng đơn/cặp đôi 35 ngôi mộ, cự ly cách tường rào (móng 5cm) và thông số thi công: <em>Thiết kế: Thìn Đỗ (0888819957)</em>.</span>
             </div>
           </div>
         </div>
@@ -4928,7 +5049,7 @@
           <div class="export-desc-list">
             <div class="export-desc-item">
               <span class="desc-bullet">•</span>
-              <span><strong>Dữ liệu đầy đủ:</strong> Xuất trọn bộ bảng chỉ tiêu khoa học khu đất, bảng kê chi tiết 32 ngôi mộ (tọa độ X-Y, kích thước móng, cự ly cách tường, khoảng hở hàng xóm) và dự toán chi phí.</span>
+              <span><strong>Dữ liệu đầy đủ:</strong> Xuất trọn bộ bảng chỉ tiêu khoa học khu đất (lòng trong 6.90m), bảng kê chi tiết 35 ngôi mộ (tọa độ X-Y, kích thước móng, cự ly cách tường, khoảng hở hàng xóm) và dự toán chi phí.</span>
             </div>
             <div class="export-desc-item">
               <span class="desc-bullet">•</span>
@@ -4955,7 +5076,7 @@
             </div>
             <div class="export-desc-item">
               <span class="desc-bullet">•</span>
-              <span><strong>Bố cục 5 chương:</strong> Căn cứ phong thủy Lỗ Ban 38.8cm, giải pháp mặt bằng tổng thể, bảng thông số kỹ thuật 29 mộ, dự toán và hướng dẫn thi công móng. Ký tên: <em>Thìn Đỗ (0888819957)</em>.</span>
+              <span><strong>Bố cục 5 chương:</strong> Căn cứ phong thủy Lỗ Ban 38.8cm, giải pháp mặt bằng tổng thể (35 ngôi mộ), bảng thông số kỹ thuật chi tiết, dự toán và hướng dẫn thi công móng. Ký tên: <em>Thìn Đỗ (0888819957)</em>.</span>
             </div>
           </div>
         </div>
@@ -5036,7 +5157,7 @@
 
       <!-- Hàng công cụ thông minh Bác Học -->
       <div class="clippy-smart-toolbar">
-        <button type="button" class="clippy-tool-btn" onclick="smartInspectFengShui()" title="Phân tích toàn bộ 32 ngôi mộ theo Thước Lỗ Ban 38.8cm">
+        <button type="button" class="clippy-tool-btn" onclick="smartInspectFengShui()" title="Phân tích toàn bộ 35 ngôi mộ theo Thước Lỗ Ban 38.8cm">
           <span>🔬 Phong Thủy</span>
         </button>
         <button type="button" class="clippy-tool-btn" onclick="smartInspectFoundationClearance()" title="Kiểm tra 0 chạm móng và khe hở an toàn">
@@ -5196,7 +5317,7 @@
     <div class="modal-box" style="max-width:820px;">
       <div class="modal-header">
         <div class="modal-title" style="display:flex; align-items:center; gap:6px;">
-          <span>🎯 BẢNG TRA CỨU TỌA ĐỘ CAD ĐỊNH VỊ 32 ngôi mộ (7.35m × 11.00m)</span>
+          <span>🎯 BẢNG TRA CỨU TỌA ĐỘ CAD ĐỊNH VỊ 35 NGÔI MỘ (7.35m × 11.00m • Lòng 6.90m)</span>
         </div>
         <button class="modal-close" onclick="closeCoordinatesTableModal()">&times;</button>
       </div>
@@ -5457,6 +5578,71 @@
         locked: false
       };
 
+    // Quy chuẩn tường bao: Tường đá dày 20cm đặt cân giữa móng bên 25cm (thụt ngoài 2.5cm) -> Lòng trong 6.90m (X = 22.5 .. 712.5)
+    const WALL_INSET_X = 2.5;
+    function getInnerBounds() {
+      const wt = wallThickness || 20;
+      const insetX = (siteWidth === 735 && wt === 20) ? 2.5 : 5;
+      const insetY = 5;
+      return {
+        leftOuter: insetX,
+        leftInner: insetX + wt,
+        rightInner: siteWidth - insetX - wt,
+        rightOuter: siteWidth - insetX,
+        topOuter: insetY,
+        topInner: insetY + wt,
+        bottomInner: siteHeight - insetY - wt,
+        bottomOuter: siteHeight - insetY
+      };
+    }
+
+    function computeFoundationGroups(gravesList) {
+      const mOff = mongOffset || 10;
+      const byRow = {};
+      (gravesList || []).forEach(g => {
+        const r = g.row || 1;
+        if (!byRow[r]) byRow[r] = [];
+        byRow[r].push(g);
+      });
+      const groups = [];
+      Object.keys(byRow).sort((a, b) => Number(a) - Number(b)).forEach(r => {
+        const list = byRow[r].sort((a, b) => a.x - b.x);
+        let cur = [];
+        list.forEach(g => {
+          if (cur.length === 0) {
+            cur.push(g);
+          } else {
+            const prev = cur[cur.length - 1];
+            const gap = g.x - (prev.x + prev.width);
+            if (gap <= mOff * 2) {
+              cur.push(g);
+            } else {
+              groups.push(cur);
+              cur = [g];
+            }
+          }
+        });
+        if (cur.length > 0) groups.push(cur);
+      });
+      return groups.map(members => {
+        const minX = Math.min(...members.map(m => m.x)) - mOff;
+        const maxX = Math.max(...members.map(m => m.x + m.width)) + mOff;
+        const minY = Math.min(...members.map(m => m.y)) - mOff;
+        const maxY = Math.max(...members.map(m => m.y + m.height)) + mOff;
+        const stoneSpanW = members.reduce((s, m) => s + m.width, 0);
+        const totalOverhang = (maxX - minX) - stoneSpanW;
+        return {
+          members,
+          x: minX,
+          y: minY,
+          width: maxX - minX,
+          height: maxY - minY,
+          totalOverhang,
+          isShared: members.length > 1
+        };
+      });
+    }
+
     const fixedElements = {
       langTho: langTho,
       cuonThu: { x: (735 - 147)/2, y: 985, width: 147, height: 20, mongX: (735 - 167)/2, mongY: 975, mongW: 167, mongH: 40, name: 'CUỐN THƯ ĐÁ (147×20cm)' },
@@ -5524,53 +5710,61 @@
       //     + Cặp bên phải hàng dưới: Mộ 30 (X=543), Mộ 31 (X=614)
       //     + Mộ bé góc trái cửa vào: Kích thước 47×89cm, cách tường trái 8cm, cách tường trước 8cm.
       // =====================================================================
+      // =====================================================================
+      // MẪU QUY HOẠCH CHUẨN MỰC 35 NGÔI MỘ (LÒNG TRONG 6.90m, MÓNG +20cm, CẶP +30cm, GIỮA CÁCH 16cm)
+      // - Tường rào đá 20cm đặt giữa móng 2 bên (Tả X=2.5..22.5, Hữu X=712.5..732.5) => Lòng trong = 690.0cm (6.90m).
+      // - 2 hàng sát tường Tả/Hữu: Móng cách rào đá 5cm (X_móng=27.5 / 707.5) => Đá cách rào 15cm (X=37.5 / 697.5).
+      // - Cặp ngoài khe đá 10cm -> Móng chung đôi +30cm (192×147 hoặc 152×127).
+      // - 2 hàng giữa: Khe đá rộng 16cm (X=359.5..375.5) đối xứng trục tâm X=367.5 -> Móng chung 214×167 / 198×147 / 158×127.
+      // - Hàng 6 (ngang Cuốn Thư): Trái có MỘ NHỎ + 2 mộ (61×107); Phải có 3 mộ (61×107); cách đều 2 bên Cuốn Thư 53.5cm.
+      // =====================================================================
       const PRESET_735_1100_PDF2026 = [
-        // HÀNG 1 (6 MỘ): Sân lễ bái trước lăng rộng đúng 80cm (Y = 112..192). Chân hàng phẳng dóng Y = 339cm
-        { id: 'm1_01', name: 'MỘ 01', row: 1, type: 'con', x: 40.0, y: 212.0, width: 81, height: 127, locked: false },
-        { id: 'm1_02', name: 'MỘ 02', row: 1, type: 'con', x: 131.0, y: 212.0, width: 81, height: 127, locked: false },
-        { id: 'm1_03', name: 'MỘ BÀ', row: 1, type: 'ongba', x: 273.5, y: 192.0, width: 89, height: 147, locked: false },
-        { id: 'm1_04', name: 'MỘ ÔNG', row: 1, type: 'ongba', x: 372.5, y: 192.0, width: 89, height: 147, locked: false },
-        { id: 'm1_05', name: 'MỘ 05', row: 1, type: 'con', x: 523.0, y: 212.0, width: 81, height: 127, locked: false },
-        { id: 'm1_06', name: 'MỘ 06', row: 1, type: 'con', x: 614.0, y: 212.0, width: 81, height: 127, locked: false },
+        // HÀNG 1 (6 MỘ): Sân lễ bái trước lăng rộng 80cm (Y = 112..192). Chân hàng phẳng dóng Y = 339cm
+        { id: 'm1_01', name: 'MỘ 01', row: 1, type: 'con', x: 37.5, y: 212.0, width: 81, height: 127, locked: false },
+        { id: 'm1_02', name: 'MỘ 02', row: 1, type: 'con', x: 128.5, y: 212.0, width: 81, height: 127, locked: false },
+        { id: 'm1_03', name: 'MỘ BÀ', row: 1, type: 'ongba', x: 270.5, y: 192.0, width: 89, height: 147, locked: false },
+        { id: 'm1_04', name: 'MỘ ÔNG', row: 1, type: 'ongba', x: 375.5, y: 192.0, width: 89, height: 147, locked: false },
+        { id: 'm1_05', name: 'MỘ 05', row: 1, type: 'con', x: 525.5, y: 212.0, width: 81, height: 127, locked: false },
+        { id: 'm1_06', name: 'MỘ 06', row: 1, type: 'con', x: 616.5, y: 212.0, width: 81, height: 127, locked: false },
 
-        // HÀNG 2 (6 MỘ): Cách Hàng 1 đúng 30cm đá (Y = 369cm). Khe mép đá các cặp đều 10cm, dóng chân phẳng Y = 496cm
-        { id: 'm2_07', name: 'MỘ 07', row: 2, type: 'con', x: 40.0, y: 369.0, width: 81, height: 127, locked: false },
-        { id: 'm2_08', name: 'MỘ 08', row: 2, type: 'con', x: 131.0, y: 369.0, width: 81, height: 127, locked: false },
-        { id: 'm2_09', name: 'MỘ 09', row: 2, type: 'con', x: 281.5, y: 369.0, width: 81, height: 127, locked: false },
-        { id: 'm2_10', name: 'MỘ 10', row: 2, type: 'con', x: 372.5, y: 369.0, width: 81, height: 127, locked: false },
-        { id: 'm2_11', name: 'MỘ 11', row: 2, type: 'con', x: 543.0, y: 389.0, width: 61, height: 107, locked: false },
-        { id: 'm2_12', name: 'MỘ 12', row: 2, type: 'con', x: 614.0, y: 389.0, width: 61, height: 107, locked: false },
+        // HÀNG 2 (6 MỘ): Cách Hàng 1 đúng 30cm đá (Y = 369cm), dóng chân phẳng Y = 496cm
+        { id: 'm2_07', name: 'MỘ 07', row: 2, type: 'con', x: 37.5, y: 369.0, width: 81, height: 127, locked: false },
+        { id: 'm2_08', name: 'MỘ 08', row: 2, type: 'con', x: 128.5, y: 369.0, width: 81, height: 127, locked: false },
+        { id: 'm2_09', name: 'MỘ 09', row: 2, type: 'con', x: 278.5, y: 369.0, width: 81, height: 127, locked: false },
+        { id: 'm2_10', name: 'MỘ 10', row: 2, type: 'con', x: 375.5, y: 369.0, width: 81, height: 127, locked: false },
+        { id: 'm2_11', name: 'MỘ 11', row: 2, type: 'con', x: 565.5, y: 389.0, width: 61, height: 107, locked: false },
+        { id: 'm2_12', name: 'MỘ 12', row: 2, type: 'con', x: 636.5, y: 389.0, width: 61, height: 107, locked: false },
 
-        // HÀNG 3 (6 MỘ): Toàn bộ 61x107cm. Cách Hàng 2 đúng 30cm đá (Y = 526..633cm). Khe mép đá các cặp đều 10cm
-        { id: 'm3_13', name: 'MỘ 13', row: 3, type: 'chau', x: 60.0, y: 526.0, width: 61, height: 107, locked: false },
-        { id: 'm3_14', name: 'MỘ 14', row: 3, type: 'chau', x: 131.0, y: 526.0, width: 61, height: 107, locked: false },
-        { id: 'm3_15', name: 'MỘ 15', row: 3, type: 'chau', x: 301.5, y: 526.0, width: 61, height: 107, locked: false },
-        { id: 'm3_16', name: 'MỘ 16', row: 3, type: 'chau', x: 372.5, y: 526.0, width: 61, height: 107, locked: false },
-        { id: 'm3_17', name: 'MỘ 17', row: 3, type: 'chau', x: 543.0, y: 526.0, width: 61, height: 107, locked: false },
-        { id: 'm3_18', name: 'MỘ 18', row: 3, type: 'chau', x: 614.0, y: 526.0, width: 61, height: 107, locked: false },
+        // HÀNG 3 (6 MỘ): Toàn bộ 61×107cm. Cách Hàng 2 đúng 30cm đá (Y = 526..633cm)
+        { id: 'm3_13', name: 'MỘ 13', row: 3, type: 'chau', x: 37.5, y: 526.0, width: 61, height: 107, locked: false },
+        { id: 'm3_14', name: 'MỘ 14', row: 3, type: 'chau', x: 108.5, y: 526.0, width: 61, height: 107, locked: false },
+        { id: 'm3_15', name: 'MỘ 15', row: 3, type: 'chau', x: 298.5, y: 526.0, width: 61, height: 107, locked: false },
+        { id: 'm3_16', name: 'MỘ 16', row: 3, type: 'chau', x: 375.5, y: 526.0, width: 61, height: 107, locked: false },
+        { id: 'm3_17', name: 'MỘ 17', row: 3, type: 'chau', x: 565.5, y: 526.0, width: 61, height: 107, locked: false },
+        { id: 'm3_18', name: 'MỘ 18', row: 3, type: 'chau', x: 636.5, y: 526.0, width: 61, height: 107, locked: false },
 
-        // HÀNG 4 (6 MỘ): Toàn bộ 61x107cm. Cách Hàng 3 đúng 30cm đá (Y = 663..770cm). Khe mép đá các cặp đều 10cm
-        { id: 'm4_19', name: 'MỘ 19', row: 4, type: 'chau', x: 60.0, y: 663.0, width: 61, height: 107, locked: false },
-        { id: 'm4_20', name: 'MỘ 20', row: 4, type: 'chau', x: 131.0, y: 663.0, width: 61, height: 107, locked: false },
-        { id: 'm4_21', name: 'MỘ 21', row: 4, type: 'chau', x: 301.5, y: 663.0, width: 61, height: 107, locked: false },
-        { id: 'm4_22', name: 'MỘ 22', row: 4, type: 'chau', x: 372.5, y: 663.0, width: 61, height: 107, locked: false },
-        { id: 'm4_23', name: 'MỘ 23', row: 4, type: 'chau', x: 543.0, y: 663.0, width: 61, height: 107, locked: false },
-        { id: 'm4_24', name: 'MỘ 24', row: 4, type: 'chau', x: 614.0, y: 663.0, width: 61, height: 107, locked: false },
+        // HÀNG 4 (6 MỘ): Toàn bộ 61×107cm. Cách Hàng 3 đúng 30cm đá (Y = 663..770cm)
+        { id: 'm4_19', name: 'MỘ 19', row: 4, type: 'chau', x: 37.5, y: 663.0, width: 61, height: 107, locked: false },
+        { id: 'm4_20', name: 'MỘ 20', row: 4, type: 'chau', x: 108.5, y: 663.0, width: 61, height: 107, locked: false },
+        { id: 'm4_21', name: 'MỘ 21', row: 4, type: 'chau', x: 298.5, y: 663.0, width: 61, height: 107, locked: false },
+        { id: 'm4_22', name: 'MỘ 22', row: 4, type: 'chau', x: 375.5, y: 663.0, width: 61, height: 107, locked: false },
+        { id: 'm4_23', name: 'MỘ 23', row: 4, type: 'chau', x: 565.5, y: 663.0, width: 61, height: 107, locked: false },
+        { id: 'm4_24', name: 'MỘ 24', row: 4, type: 'chau', x: 636.5, y: 663.0, width: 61, height: 107, locked: false },
 
-        // HÀNG 5 (5 MỘ): Cách Hàng 4 đúng 30cm đá (Y = 800..907cm).
-        { id: 'm5_25', name: 'MỘ 25', row: 5, type: 'chau', x: 60.0, y: 800.0, width: 61, height: 107, locked: false },
-        { id: 'm5_26', name: 'MỘ 26', row: 5, type: 'chau', x: 131.0, y: 800.0, width: 61, height: 107, locked: false },
-        { id: 'm5_27', name: 'MỘ 27', row: 5, type: 'chau', x: 301.5, y: 800.0, width: 61, height: 107, locked: false },
-        { id: 'm5_28', name: 'MỘ 28', row: 5, type: 'chau', x: 372.5, y: 800.0, width: 61, height: 107, locked: false },
-        // Ngôi mộ mới thêm vào giữa Mộ 24 và Mộ 31 ở hàng dọc bên phải (cách Mộ 24 đúng 30cm, cách Mộ 31 đúng 30cm)
-        { id: 'm5_29', name: 'MỘ 29', row: 5, type: 'chau', x: 614.0, y: 800.0, width: 61, height: 107, locked: false },
+        // HÀNG 5 (5 MỘ): Cách Hàng 4 đúng 30cm đá (Y = 800..907cm)
+        { id: 'm5_25', name: 'MỘ 25', row: 5, type: 'chau', x: 37.5, y: 800.0, width: 61, height: 107, locked: false },
+        { id: 'm5_26', name: 'MỘ 26', row: 5, type: 'chau', x: 108.5, y: 800.0, width: 61, height: 107, locked: false },
+        { id: 'm5_27', name: 'MỘ 27', row: 5, type: 'chau', x: 298.5, y: 800.0, width: 61, height: 107, locked: false },
+        { id: 'm5_28', name: 'MỘ 28', row: 5, type: 'chau', x: 375.5, y: 800.0, width: 61, height: 107, locked: false },
+        { id: 'm5_29', name: 'MỘ 29', row: 5, type: 'chau', x: 636.5, y: 800.0, width: 61, height: 107, locked: false },
 
-        // HÀNG 6 (3 MỘ): Cặp mộ bên phải chuyển xuống hàng dưới + Mộ bé ở góc trái cửa vào
-        { id: 'm6_30', name: 'MỘ 30', row: 6, type: 'chau', x: 543.0, y: 937.0, width: 61, height: 107, locked: false },
-        { id: 'm6_31', name: 'MỘ 31', row: 6, type: 'chau', x: 614.0, y: 937.0, width: 61, height: 107, locked: false },
-
-        // MỘ NHỎ GÓC DƯỚI BÊN TRÁI CỬA VÀO: Kích thước 47×89cm, cách tường trái 8cm (X = 25+8 = 33.0cm), cách tường trước 8cm (Y = 1075-8-89 = 978.0cm)
-        { id: 'm_nho_goc', name: 'MỘ NHỎ', row: 6, type: 'monho', x: 33.0, y: 978.0, width: 47, height: 89, locked: false }
+        // HÀNG 6 (6 MỘ NGANG CUỐN THƯ): Bên trái có MỘ NHỎ + 2 mộ cạnh; Bên phải có 3 mộ
+        { id: 'm_nho_goc', name: 'MỘ NHỎ', row: 6, type: 'monho', x: 37.5, y: 955.0, width: 47, height: 89, locked: false },
+        { id: 'm6_30', name: 'MỘ 30', row: 6, type: 'chau', x: 108.5, y: 937.0, width: 61, height: 107, locked: false },
+        { id: 'm6_31', name: 'MỘ 31', row: 6, type: 'chau', x: 179.5, y: 937.0, width: 61, height: 107, locked: false },
+        { id: 'm6_32', name: 'MỘ 32', row: 6, type: 'chau', x: 494.5, y: 937.0, width: 61, height: 107, locked: false },
+        { id: 'm6_33', name: 'MỘ 33', row: 6, type: 'chau', x: 565.5, y: 937.0, width: 61, height: 107, locked: false },
+        { id: 'm6_34', name: 'MỘ 34', row: 6, type: 'chau', x: 636.5, y: 937.0, width: 61, height: 107, locked: false }
       ];
 
     const PRESET_735_1100 = PRESET_735_1100_PDF2026;
@@ -5748,17 +5942,16 @@
       }
 
       // D. TƯỜNG RÀO ĐÁ (Thụt 5cm) & RANH GIỚI ĐẤT & CỔNG
-      // 4 góc phủ bì rào đá (5..730, 5..1095)
-      pts.push({ x: 5, y: 5, type: 'corner', label: 'Góc Phủ Bì Rào Hậu Tả (5, 5)' });
-      pts.push({ x: 730, y: 5, type: 'corner', label: 'Góc Phủ Bì Rào Hậu Hữu (730, 5)' });
-      pts.push({ x: 5, y: 1095, type: 'corner', label: 'Góc Phủ Bì Rào Tiền Tả (5, 1095)' });
-      pts.push({ x: 730, y: 1095, type: 'corner', label: 'Góc Phủ Bì Rào Tiền Hữu (730, 1095)' });
+      const _ibSnap = getInnerBounds();
+      pts.push({ x: _ibSnap.leftOuter, y: _ibSnap.topOuter, type: 'corner', label: `Góc Phủ Bì Rào Hậu Tả (${_ibSnap.leftOuter}, ${_ibSnap.topOuter})` });
+      pts.push({ x: _ibSnap.rightOuter, y: _ibSnap.topOuter, type: 'corner', label: `Góc Phủ Bì Rào Hậu Hữu (${_ibSnap.rightOuter}, ${_ibSnap.topOuter})` });
+      pts.push({ x: _ibSnap.leftOuter, y: _ibSnap.bottomOuter, type: 'corner', label: `Góc Phủ Bì Rào Tiền Tả (${_ibSnap.leftOuter}, ${_ibSnap.bottomOuter})` });
+      pts.push({ x: _ibSnap.rightOuter, y: _ibSnap.bottomOuter, type: 'corner', label: `Góc Phủ Bì Rào Tiền Hữu (${_ibSnap.rightOuter}, ${_ibSnap.bottomOuter})` });
 
-      // 4 góc lọt lòng trong rào đá (25..710, 25..1075)
-      pts.push({ x: 25, y: 25, type: 'corner', label: 'Mép Trong Rào Hậu Tả (25, 25)' });
-      pts.push({ x: 710, y: 25, type: 'corner', label: 'Mép Trong Rào Hậu Hữu (710, 25)' });
-      pts.push({ x: 25, y: 1075, type: 'corner', label: 'Mép Trong Rào Tiền Tả (25, 1075)' });
-      pts.push({ x: 710, y: 1075, type: 'corner', label: 'Mép Trong Rào Tiền Hữu (710, 1075)' });
+      pts.push({ x: _ibSnap.leftInner, y: _ibSnap.topInner, type: 'corner', label: `Mép Trong Rào Hậu Tả (${_ibSnap.leftInner}, ${_ibSnap.topInner})` });
+      pts.push({ x: _ibSnap.rightInner, y: _ibSnap.topInner, type: 'corner', label: `Mép Trong Rào Hậu Hữu (${_ibSnap.rightInner}, ${_ibSnap.topInner})` });
+      pts.push({ x: _ibSnap.leftInner, y: _ibSnap.bottomInner, type: 'corner', label: `Mép Trong Rào Tiền Tả (${_ibSnap.leftInner}, ${_ibSnap.bottomInner})` });
+      pts.push({ x: _ibSnap.rightInner, y: _ibSnap.bottomInner, type: 'corner', label: `Mép Trong Rào Tiền Hữu (${_ibSnap.rightInner}, ${_ibSnap.bottomInner})` });
 
       // 4 góc ranh giới đất khu lăng mộ (0..735, 0..1100)
       pts.push({ x: 0, y: 0, type: 'corner', label: 'Mốc Ranh Đất Hậu Tả (0, 0)' });
@@ -5784,10 +5977,10 @@
       pts.push({ x: siteWidth/2, y: 0, type: 'axis', label: 'Đầu Trục Tim Chính (X=367.5)' });
       pts.push({ x: siteWidth/2, y: siteHeight, type: 'axis', label: 'Cuối Trục Tim Chính (X=367.5)' });
 
-      pts.push({ x: 242.75, y: 112, type: 'axis', label: 'Đầu Trục Thần Đạo Tả (X=242.75)' });
-      pts.push({ x: 242.75, y: 1075, type: 'axis', label: 'Cuối Trục Thần Đạo Tả (X=242.75)' });
-      pts.push({ x: 492.25, y: 112, type: 'axis', label: 'Đầu Trục Thần Đạo Hữu (X=492.25)' });
-      pts.push({ x: 492.25, y: 1075, type: 'axis', label: 'Cuối Trục Thần Đạo Hữu (X=492.25)' });
+      pts.push({ x: 240.0, y: 112, type: 'axis', label: 'Đầu Trục Thần Đạo Tả (X=240.0)' });
+      pts.push({ x: 240.0, y: 1075, type: 'axis', label: 'Cuối Trục Thần Đạo Tả (X=240.0)' });
+      pts.push({ x: 495.0, y: 112, type: 'axis', label: 'Đầu Trục Thần Đạo Hữu (X=495.0)' });
+      pts.push({ x: 495.0, y: 1075, type: 'axis', label: 'Cuối Trục Thần Đạo Hữu (X=495.0)' });
 
       // Điểm giao Trục Tim với các hàng mộ 1 đến 7
       const rowYCenters = [147, 301, 455, 609, 763, 917, 1045];
@@ -6021,8 +6214,8 @@
           html += `
             <rect id="rect_mong_langTho" x="${mongLtX}" y="0" width="165" height="130" fill="${hatchFill}" 
               stroke="${mongStroke}" stroke-width="${mongStrokeW}" stroke-dasharray="${mongDash}"/>
-            <text x="${mongLtX + 165/2}" y="32" fill="${isFoundationMode ? '#fbbf24' : '#38bdf8'}" 
-              font-size="9" font-weight="800" text-anchor="middle">MÓNG LỒI LĂNG (165 × 130cm)</text>
+            <text x="${mongLtX + 165/2}" y="123" fill="${isFoundationMode ? '#fbbf24' : '#38bdf8'}" 
+              font-size="8.2" font-weight="800" text-anchor="middle">MÓNG LỒI LĂNG (165 × 130cm)</text>
           `;
 
           // C. Móng tường 2 bên (rộng 25cm: Trái X = 0..25; Phải X = 710..735)
@@ -6049,8 +6242,8 @@
 
           if (isFoundationMode) {
             html += `
-              <text x="140" y="32" fill="#fbbf24" font-size="9" font-weight="800" text-anchor="middle">MÓNG ĐẰNG LĂNG RỘNG 40cm</text>
-              <text x="${siteWidth - 140}" y="32" fill="#fbbf24" font-size="9" font-weight="800" text-anchor="middle">MÓNG ĐẰNG LĂNG RỘNG 40cm</text>
+              <text x="165" y="37" fill="#fbbf24" font-size="7.8" font-weight="800" text-anchor="middle">MÓNG ĐẰNG LĂNG RỘNG 40cm</text>
+              <text x="${siteWidth - 165}" y="37" fill="#fbbf24" font-size="7.8" font-weight="800" text-anchor="middle">MÓNG ĐẰNG LĂNG RỘNG 40cm</text>
               <text x="12.5" y="${siteHeight/2}" fill="#38bdf8" font-size="8.5" font-weight="800" text-anchor="middle" transform="rotate(-90 12.5 ${siteHeight/2})">MÓNG TƯỜNG TẢ RỘNG 25cm</text>
               <text x="${siteWidth - 12.5}" y="${siteHeight/2}" fill="#38bdf8" font-size="8.5" font-weight="800" text-anchor="middle" transform="rotate(90 ${siteWidth - 12.5} ${siteHeight/2})">MÓNG TƯỜNG HỮU RỘNG 25cm</text>
               <text x="140" y="${siteHeight - 12}" fill="#fbbf24" font-size="8.5" font-weight="800" text-anchor="middle">MÓNG TIỀN TẢ RỘNG 30cm</text>
@@ -6059,89 +6252,90 @@
           }
         }
 
-        // 2. THÂN TƯỜNG RÀO ĐÁ XUNG QUANH (DÀY 20cm, THỤT VÀO 5cm MỖI BÊN)
+        // 2. THÂN TƯỜNG RÀO ĐÁ XUNG QUANH (DÀY 20cm, ĐẶT GIỮA MÓNG 2 BÊN => LÒNG TRONG ĐÚNG 6.90m)
         const wallOpacity = (isFoundationMode && !showStoneGraves) ? 0.35 : 1.0;
         const wThick = 20;
+        const ib = getInnerBounds();
 
-        // A. Tường rào đá bên Tả (Trái: X = 5..25cm, Y = 5..1095cm, Dài 10.90m)
+        // A. Tường rào đá bên Tả (Trái: X = 2.5..22.5cm, Y = 5..1095cm, Dài 10.90m)
+        const wallTaLen = ib.bottomOuter - ib.topOuter;
         html += `
           <g id="wall_ta_group" class="wall-clickable ${isTaSelected ? 'wall-highlight-active' : ''}" onclick="selectWall('tuongTa', event)">
-            <title>TƯỜNG RÀO ĐÁ BÊN TẢ (Dày 20cm, Dài 10.90m • Thụt lề móng 5cm) - Nhấp để xem chi tiết</title>
-            <rect id="rect_wall_ta" x="5" y="5" width="${wThick}" height="1090" 
+            <title>TƯỜNG RÀO ĐÁ BÊN TẢ (Dày 20cm, X=2.5..22.5cm • Lòng trong 6.90m) - Nhấp để xem chi tiết</title>
+            <rect id="rect_wall_ta" x="${ib.leftOuter}" y="${ib.topOuter}" width="${wThick}" height="${wallTaLen}" 
               fill="${isTaSelected ? 'rgba(251, 191, 36, 0.25)' : '#1e293b'}" 
               stroke="${isTaSelected ? '#fbbf24' : '#64748b'}" stroke-width="${isTaSelected ? 3.5 : 1.8}" opacity="${wallOpacity}"/>
-            <rect x="5" y="5" width="${wThick}" height="1090" fill="url(#cadHatchWall)" pointer-events="none" opacity="${isTaSelected ? 0.2 : wallOpacity}"/>
-            <text x="15" y="${siteHeight/2}" fill="${isTaSelected ? '#fbbf24' : '#cbd5e1'}" font-size="8.5" font-weight="800" 
-              text-anchor="middle" transform="rotate(-90 15 ${siteHeight/2})" opacity="${wallOpacity}">TƯỜNG RÀO ĐÁ TẢ (20cm)</text>
+            <rect x="${ib.leftOuter}" y="${ib.topOuter}" width="${wThick}" height="${wallTaLen}" fill="url(#cadHatchWall)" pointer-events="none" opacity="${isTaSelected ? 0.2 : wallOpacity}"/>
+            <text x="${ib.leftOuter + 10}" y="${siteHeight/2}" fill="${isTaSelected ? '#fbbf24' : '#cbd5e1'}" font-size="8.5" font-weight="800" 
+              text-anchor="middle" transform="rotate(-90 ${ib.leftOuter + 10} ${siteHeight/2})" opacity="${wallOpacity}">TƯỜNG RÀO ĐÁ TẢ (20cm)</text>
           </g>
         `;
 
-        // B. Tường rào đá bên Hữu (Phải: X = siteWidth-25 .. siteWidth-5)
-        const wallHuuX = siteWidth - 25;
-        const wallHuuLen = siteHeight - 10;
+        // B. Tường rào đá bên Hữu (Phải: X = 712.5..732.5cm)
+        const wallHuuX = ib.rightInner;
+        const wallHuuLen = wallTaLen;
         html += `
           <g id="wall_huu_group" class="wall-clickable ${isHuuSelected ? 'wall-highlight-active' : ''}" onclick="selectWall('tuongHuu', event)">
-            <title>TƯỜNG RÀO ĐÁ BÊN HỮU (Dày 20cm • Thụt lề móng 5cm) - Nhấp để xem chi tiết</title>
-            <rect id="rect_wall_huu" x="${wallHuuX}" y="5" width="${wThick}" height="${wallHuuLen}" 
+            <title>TƯỜNG RÀO ĐÁ BÊN HỮU (Dày 20cm, X=712.5..732.5cm • Lòng trong 6.90m) - Nhấp để xem chi tiết</title>
+            <rect id="rect_wall_huu" x="${wallHuuX}" y="${ib.topOuter}" width="${wThick}" height="${wallHuuLen}" 
               fill="${isHuuSelected ? 'rgba(251, 191, 36, 0.25)' : '#1e293b'}" 
               stroke="${isHuuSelected ? '#fbbf24' : '#64748b'}" stroke-width="${isHuuSelected ? 3.5 : 1.8}" opacity="${wallOpacity}"/>
-            <rect x="${wallHuuX}" y="5" width="${wThick}" height="${wallHuuLen}" fill="url(#cadHatchWall)" pointer-events="none" opacity="${isHuuSelected ? 0.2 : wallOpacity}"/>
+            <rect x="${wallHuuX}" y="${ib.topOuter}" width="${wThick}" height="${wallHuuLen}" fill="url(#cadHatchWall)" pointer-events="none" opacity="${isHuuSelected ? 0.2 : wallOpacity}"/>
             <text x="${wallHuuX + 10}" y="${siteHeight/2}" fill="${isHuuSelected ? '#fbbf24' : '#cbd5e1'}" font-size="8.5" font-weight="800" 
               text-anchor="middle" transform="rotate(90 ${wallHuuX + 10} ${siteHeight/2})" opacity="${wallOpacity}">TƯỜNG RÀO ĐÁ HỮU (20cm)</text>
           </g>
         `;
 
         // C. Tường rào đá đằng sau 2 bên cánh lăng (Y = 5..25cm)
-        const rWallStart = lt.x + lt.width; // 107.5 + 520 = 627.5cm
-        const rWallWidth = 730 - rWallStart; // 730 - 627.5 = 102.5cm
-        const lWallWidth = lt.x - 5;        // 107.5 - 5 = 102.5cm
+        const rWallStart = lt.x + lt.width; // 627.5cm
+        const rWallWidth = ib.rightOuter - rWallStart; // 105.0cm (lòng trong 85cm)
+        const lWallWidth = lt.x - ib.leftOuter;        // 105.0cm (lòng trong 85cm)
         html += `
           <g id="wall_hau_group" class="wall-clickable ${isHauSelected ? 'wall-highlight-active' : ''}" onclick="selectWall('tuongHau', event)">
-            <title>TƯỜNG RÀO ĐÁ ĐẰNG SAU 2 BÊN CÁNH LĂNG (102.5cm mỗi bên) - Nhấp để xem chi tiết</title>
-            <!-- Đoạn sau cánh Tả: X = 5..107.5 -->
-            <rect x="5" y="5" width="${lWallWidth}" height="${wThick}" fill="${isHauSelected ? 'rgba(251, 191, 36, 0.25)' : '#1e293b'}" 
+            <title>TƯỜNG RÀO ĐÁ ĐẰNG SAU 2 BÊN CÁNH LĂNG (Lòng trong 85cm mỗi bên) - Nhấp để xem chi tiết</title>
+            <rect x="${ib.leftOuter}" y="${ib.topOuter}" width="${lWallWidth}" height="${wThick}" fill="${isHauSelected ? 'rgba(251, 191, 36, 0.25)' : '#1e293b'}" 
               stroke="${isHauSelected ? '#fbbf24' : '#64748b'}" stroke-width="${isHauSelected ? 3.5 : 1.8}" opacity="${wallOpacity}"/>
-            <rect x="5" y="5" width="${lWallWidth}" height="${wThick}" fill="url(#cadHatchWall)" pointer-events="none" opacity="${isHauSelected ? 0.2 : wallOpacity}"/>
-            <text x="${5 + lWallWidth / 2}" y="19" fill="${isHauSelected ? '#fbbf24' : '#cbd5e1'}" font-size="8" font-weight="700" text-anchor="middle" opacity="${wallOpacity}">TƯỜNG ${(lWallWidth - wThick).toFixed(0)}cm</text>
+            <rect x="${ib.leftOuter}" y="${ib.topOuter}" width="${lWallWidth}" height="${wThick}" fill="url(#cadHatchWall)" pointer-events="none" opacity="${isHauSelected ? 0.2 : wallOpacity}"/>
+            <text x="${ib.leftOuter + lWallWidth / 2}" y="19" fill="${isHauSelected ? '#fbbf24' : '#cbd5e1'}" font-size="8" font-weight="700" text-anchor="middle" opacity="${wallOpacity}">TƯỜNG ${(lWallWidth - wThick).toFixed(0)}cm</text>
 
-            <!-- Đoạn sau cánh Hữu: X = 627.5..730 -->
-            <rect x="${rWallStart}" y="5" width="${rWallWidth}" height="${wThick}" fill="${isHauSelected ? 'rgba(251, 191, 36, 0.25)' : '#1e293b'}" 
+            <rect x="${rWallStart}" y="${ib.topOuter}" width="${rWallWidth}" height="${wThick}" fill="${isHauSelected ? 'rgba(251, 191, 36, 0.25)' : '#1e293b'}" 
               stroke="${isHauSelected ? '#fbbf24' : '#64748b'}" stroke-width="${isHauSelected ? 3.5 : 1.8}" opacity="${wallOpacity}"/>
-            <rect x="${rWallStart}" y="5" width="${rWallWidth}" height="${wThick}" fill="url(#cadHatchWall)" pointer-events="none" opacity="${isHauSelected ? 0.2 : wallOpacity}"/>
+            <rect x="${rWallStart}" y="${ib.topOuter}" width="${rWallWidth}" height="${wThick}" fill="url(#cadHatchWall)" pointer-events="none" opacity="${isHauSelected ? 0.2 : wallOpacity}"/>
             <text x="${rWallStart + rWallWidth / 2}" y="19" fill="${isHauSelected ? '#fbbf24' : '#cbd5e1'}" font-size="8" font-weight="700" text-anchor="middle" opacity="${wallOpacity}">TƯỜNG ${(rWallWidth - wThick).toFixed(0)}cm</text>
           </g>
         `;
 
         // D. TƯỜNG RÀO ĐÁ MẶT TIỀN TRƯỚC (Y = 1075..1095cm)
+        const fWallLStart = ib.leftOuter + 30;
+        const fWallLWidth = 282.5 - fWallLStart; // 250.0cm chuẩn chẵn
+        const fWallRStart = 452.5;
+        const fWallRWidth = (ib.rightOuter - 30) - fWallRStart; // 250.0cm chuẩn chẵn
         const frontWallSegments = [
-          { x: 35.0, w: 247.5 },  // Tường trước Tả
-          { x: 452.5, w: 247.5 }  // Tường trước Hữu
+          { x: fWallLStart, w: fWallLWidth },
+          { x: fWallRStart, w: fWallRWidth }
         ];
         html += `
           <g id="wall_tien_group" class="wall-clickable ${isTienSelected ? 'wall-highlight-active' : ''}" onclick="selectWall('tuongTien', event)">
-            <title>TƯỜNG RÀO ĐÁ MẶT TIỀN ĐẰNG CỔNG (247.5cm mỗi bên • Thụt móng 5cm) - Nhấp để xem chi tiết</title>
+            <title>TƯỜNG RÀO ĐÁ MẶT TIỀN ĐẰNG CỔNG (${fWallLWidth.toFixed(0)}cm mỗi bên) - Nhấp để xem chi tiết</title>
         `;
         frontWallSegments.forEach(seg => {
           html += `
-            <rect x="${seg.x}" y="1075" width="${seg.w}" height="${wThick}" 
+            <rect x="${seg.x}" y="${ib.bottomInner}" width="${seg.w}" height="${wThick}" 
               fill="${isTienSelected ? 'rgba(251, 191, 36, 0.25)' : '#1e293b'}" 
               stroke="${isTienSelected ? '#fbbf24' : '#64748b'}" stroke-width="${isTienSelected ? 3.5 : 1.8}" opacity="${wallOpacity}"/>
-            <rect x="${seg.x}" y="1075" width="${seg.w}" height="${wThick}" fill="url(#cadHatchWall)" pointer-events="none" opacity="${isTienSelected ? 0.2 : wallOpacity}"/>
+            <rect x="${seg.x}" y="${ib.bottomInner}" width="${seg.w}" height="${wThick}" fill="url(#cadHatchWall)" pointer-events="none" opacity="${isTienSelected ? 0.2 : wallOpacity}"/>
           `;
         });
         html += `</g>`;
 
         // 3. HỆ THỐNG TRỤ ĐÁ: 2 CỘT CỔNG CHÍNH (30×30) VÀ 4 TRỤ GÓC (30×30 / 25×25)
         const pillars = [
-          // 2 Cột Cổng chính (30×30cm, Y = 1065..1095cm)
           { id: 'p_main_L', x: 282.5, y: 1065, w: 30, h: 30, name: 'Cột Cổng Chính Tả (Trụ Cái 30×30)', color: '#f59e0b', strokeW: 2.2 },
           { id: 'p_main_R', x: 422.5, y: 1065, w: 30, h: 30, name: 'Cột Cổng Chính Hữu (Trụ Cái 30×30)', color: '#f59e0b', strokeW: 2.2 },
-
-          // 4 Trụ Góc (thụt 5cm theo rào đá)
-          { id: 'p_corner_TL', x: 5, y: 5, w: 25, h: 25, name: 'Trụ Góc Hậu Tả (25×25)', color: '#64748b', strokeW: 1.5 },
-          { id: 'p_corner_TR', x: 705, y: 5, w: 25, h: 25, name: 'Trụ Góc Hậu Hữu (25×25)', color: '#64748b', strokeW: 1.5 },
-          { id: 'p_corner_BL', x: 5, y: 1065, w: 30, h: 30, name: 'Trụ Góc Tiền Tả (30×30)', color: '#64748b', strokeW: 1.8 },
-          { id: 'p_corner_BR', x: 695, y: 1065, w: 30, h: 30, name: 'Trụ Góc Tiền Hữu (30×30)', color: '#64748b', strokeW: 1.8 }
+          { id: 'p_corner_TL', x: ib.leftOuter, y: ib.topOuter, w: 25, h: 25, name: 'Trụ Góc Hậu Tả (25×25)', color: '#64748b', strokeW: 1.5 },
+          { id: 'p_corner_TR', x: ib.rightOuter - 25, y: ib.topOuter, w: 25, h: 25, name: 'Trụ Góc Hậu Hữu (25×25)', color: '#64748b', strokeW: 1.5 },
+          { id: 'p_corner_BL', x: ib.leftOuter, y: 1065, w: 30, h: 30, name: 'Trụ Góc Tiền Tả (30×30)', color: '#64748b', strokeW: 1.8 },
+          { id: 'p_corner_BR', x: ib.rightOuter - 30, y: 1065, w: 30, h: 30, name: 'Trụ Góc Tiền Hữu (30×30)', color: '#64748b', strokeW: 1.8 }
         ];
 
         pillars.forEach(p => {
@@ -6161,11 +6355,11 @@
           <rect x="312.5" y="1075" width="110" height="${wThick}" fill="rgba(16, 185, 129, 0.08)" stroke="#10b981" stroke-width="1.2" stroke-dasharray="3 2"/>
           <line x1="312.5" y1="1095" x2="422.5" y2="1095" stroke="#10b981" stroke-width="1.5" stroke-dasharray="4 2"/>
 
-          <!-- Nhãn Cổng Chính đặt gọn gàng trong khoảng trống thông thoáng giữa Cuốn Thư và Cổng (Y = 1030..1056) -->
+          <!-- Nhãn Cổng Chính đặt sát mép trên cửa cổng (Y = 1044..1068), không chắn kích thước -->
           <g class="gate-portal-badge" onclick="selectWall('tuongTien', event)" style="cursor:pointer;">
             <title>CỔNG CHÍNH (110cm) - Lỗ Ban Cung Đăng Khoa - Nhấp để xem chi tiết</title>
-            <rect x="${(siteWidth - 110)/2}" y="1030" width="110" height="26" rx="4" fill="rgba(16, 185, 129, 0.16)" stroke="#10b981" stroke-width="1.4" stroke-dasharray="3 2"/>
-            <text x="${siteWidth/2}" y="1047" fill="#34d399" font-size="10" font-weight="800" text-anchor="middle" letter-spacing="0.5">CỔNG CHÍNH (110cm)</text>
+            <rect x="${(siteWidth - 110)/2}" y="1046" width="110" height="22" rx="4" fill="rgba(16, 185, 129, 0.16)" stroke="#10b981" stroke-width="1.3" stroke-dasharray="3 2"/>
+            <text x="${siteWidth/2}" y="1061" fill="#34d399" font-size="9.5" font-weight="800" text-anchor="middle" letter-spacing="0.4">CỔNG CHÍNH (110cm)</text>
           </g>
         `;
 
@@ -6199,10 +6393,11 @@
             <rect id="rect_langTho_center" x="${centerLoiX}" y="${lt.y}" width="${lt.centerWidth}" height="${lt.height}"
               fill="${isLtSelected ? 'rgba(251, 191, 36, 0.25)' : '#1e293b'}" stroke="${isLtSelected ? '#fbbf24' : '#f59e0b'}" stroke-width="${isLtSelected ? 3.5 : 2.0}" rx="3"/>
             <text x="${midCenterX}" y="${lt.y + 26}" fill="#fbbf24" font-size="10" font-weight="900" text-anchor="middle">LĂNG THỜ GIA TỘC</text>
+            ${!isFoundationMode ? `
             <text x="${midCenterX}" y="${lt.y + 42}" fill="#fef08a" font-size="8.2" font-family="'Consolas', monospace" font-weight="700" text-anchor="middle">Khám: ${lt.centerWidth} × ${lt.height} cm</text>
             <text x="${midCenterX}" y="${lt.y + 58}" fill="#38bdf8" font-size="7.8" font-weight="700" text-anchor="middle">Quý Tử (Lỗ Ban 38.8)</text>
             <text x="${midCenterX}" y="${lt.y + 74}" fill="#34d399" font-size="7.8" font-family="'Consolas', monospace" font-weight="700" text-anchor="middle">Móng lồi: 165 × 130 cm</text>
-            <text x="${midCenterX}" y="${lt.y + 90}" fill="#94a3b8" font-size="7.2" font-weight="600" text-anchor="middle">Tựa rào đá sau (Y = 5cm)</text>
+            <text x="${midCenterX}" y="${lt.y + 90}" fill="#94a3b8" font-size="7.2" font-weight="600" text-anchor="middle">Tựa rào đá sau (Y = 5cm)</text>` : ''}
           </g>
         `;
 
@@ -6222,7 +6417,7 @@
         const frontLtY = lt.y + lt.height; // 5 + 107 = 112cm
         const sanLeDepth = 80; // Chuẩn 80cm (Y = 112..192)
         html += `
-          <rect x="25" y="${frontLtY}" width="${siteWidth - 50}" height="${sanLeDepth}" fill="rgba(245, 158, 11, 0.06)" stroke="rgba(245, 158, 11, 0.35)" stroke-dasharray="4 3"/>
+          <rect x="${ib.leftInner}" y="${frontLtY}" width="${ib.rightInner - ib.leftInner}" height="${sanLeDepth}" fill="rgba(245, 158, 11, 0.06)" stroke="rgba(245, 158, 11, 0.35)" stroke-dasharray="4 3"/>
           <g class="san-le-badge" style="cursor:pointer;" onclick="selectLangTho(event)">
             <title>SÂN LỄ BÁI TRƯỚC LĂNG THỜ (Rộng 80cm, Y = 112..192cm) - Nhấp để xem chi tiết</title>
             <rect x="${(siteWidth - 220)/2}" y="142" width="220" height="26" rx="13" fill="rgba(245, 158, 11, 0.06)" stroke="#f59e0b" stroke-width="1.1" stroke-dasharray="4 3" opacity="0.75"/>
@@ -6245,20 +6440,20 @@
         }
 
         const cX = siteWidth / 2; // 367.5cm (Trục tâm lăng mộ đối xứng hoàn hảo)
-        const startY = langTho.y + langTho.height; // 5 + 107 = 112cm (Mặt trước lồi lăng thờ)
-        const endY = 1075; // Mép trong rào đá trước
+        const startY = langTho.y + langTho.height; // 112cm
+        const endY = 907; // Kết thúc vùng 5 hàng mộ đôi trước Minh Đường & Cuốn Thư
 
-        // TRỤC THẦN ĐẠO TẢ (Bên trái: Giữa Cột 2 X=212.0 và Cột 3 Mộ Bà X=273.5)
-        const leftBoxX = 212.0;
-        const leftBoxW = 61.5;
-        const leftAisleX = 242.75; // Tim trục Thần Đạo Tả
+        // TRỤC THẦN ĐẠO TẢ (H1: X=209.5..270.5 = 61cm; H2: 69cm; H3-5: X=169.5..298.5 = 129cm -> Tim X=240.0)
+        const leftBoxX = 209.5;
+        const leftBoxW = 61.0;
+        const leftAisleX = 240.0;
 
-        // TRỤC THẦN ĐẠO HỮU (Bên phải: Giữa Cột 4 Mộ Ông X=461.5 và Cột 5 X=523.0)
-        const rightBoxX = 461.5;
-        const rightBoxW = 61.5;
-        const rightAisleX = 492.25; // Tim trục Thần Đạo Hữu
+        // TRỤC THẦN ĐẠO HỮU (H1: X=464.5..525.5 = 61cm; H2: 109cm; H3-5: 129cm -> Tim X=495.0)
+        const rightBoxX = 464.5;
+        const rightBoxW = 61.0;
+        const rightAisleX = 495.0;
 
-        const midY = (startY + endY) / 2; // ~593.5cm
+        const midY = 579.5; // Trung điểm H3
 
         // Helper vẽ nhãn đo kích thước các trục chuẩn CAD
         function drawAxisDimTag(x1, y1, x2, y2, text, color = '#dc2626', isBold = false) {
@@ -6296,8 +6491,8 @@
               transform="rotate(-90 ${leftAisleX} ${midY})" letter-spacing="1.2">
               TRỤC THẦN ĐẠO TẢ
             </text>
-            <text x="${leftAisleX}" y="${startY + 14}" fill="#fbbf24" font-size="7.5" font-family="'Consolas', monospace" font-weight="700" text-anchor="middle">↔ 61.5cm</text>
-            <text x="${leftAisleX}" y="${endY - 10}" fill="#fbbf24" font-size="7.5" font-family="'Consolas', monospace" font-weight="700" text-anchor="middle">↔ 61.5cm</text>
+            <text x="${leftAisleX}" y="${startY + 14}" fill="#fbbf24" font-size="7.5" font-family="'Consolas', monospace" font-weight="700" text-anchor="middle">61..129cm</text>
+            <text x="${leftAisleX}" y="${endY - 10}" fill="#fbbf24" font-size="7.5" font-family="'Consolas', monospace" font-weight="700" text-anchor="middle">↔ 129cm</text>
           </g>
 
           <!-- ============================================================== -->
@@ -6315,8 +6510,8 @@
               transform="rotate(-90 ${rightAisleX} ${midY})" letter-spacing="1.2">
               TRỤC THẦN ĐẠO HỮU
             </text>
-            <text x="${rightAisleX}" y="${startY + 14}" fill="#fbbf24" font-size="7.5" font-family="'Consolas', monospace" font-weight="700" text-anchor="middle">↔ 61.5cm</text>
-            <text x="${rightAisleX}" y="${endY - 10}" fill="#fbbf24" font-size="7.5" font-family="'Consolas', monospace" font-weight="700" text-anchor="middle">↔ 61.5cm</text>
+            <text x="${rightAisleX}" y="${startY + 14}" fill="#fbbf24" font-size="7.5" font-family="'Consolas', monospace" font-weight="700" text-anchor="middle">61..129cm</text>
+            <text x="${rightAisleX}" y="${endY - 10}" fill="#fbbf24" font-size="7.5" font-family="'Consolas', monospace" font-weight="700" text-anchor="middle">↔ 129cm</text>
           </g>
 
           <!-- ============================================================== -->
@@ -6334,12 +6529,12 @@
             </text>
           </g>
 
-          <!-- Nhãn giữa Trục Tim -->
+          <!-- Nhãn giữa Trục Tim nằm gọn trong Hàng 3 (tránh đè số 16cm) -->
           <g class="sacred-tim-mid">
-            <rect class="sacred-label-bg" x="${cX - 8}" y="${midY - 80}" width="16" height="160" fill="#070d19" stroke="#ef4444" stroke-width="0.8" rx="3" opacity="0.95"/>
-            <text x="${cX}" y="${midY}" fill="#f87171" font-size="8.2" font-weight="800" text-anchor="middle" dominant-baseline="central"
-              transform="rotate(-90 ${cX} ${midY})" letter-spacing="1.2">
-              TRỤC TIM (367.5cm) • ĐỐI XỨNG LĂNG MỘ
+            <rect class="sacred-label-bg" x="${cX - 7.5}" y="${midY - 46}" width="15" height="92" fill="#070d19" stroke="#ef4444" stroke-width="0.8" rx="3" opacity="0.95"/>
+            <text x="${cX}" y="${midY}" fill="#f87171" font-size="7.6" font-weight="800" text-anchor="middle" dominant-baseline="central"
+              transform="rotate(-90 ${cX} ${midY})" letter-spacing="0.6">
+              TRỤC TIM (367.5cm)
             </text>
           </g>
 
@@ -6363,7 +6558,7 @@
           showSacredAxis = !showSacredAxis;
         }
         renderSacredAxis();
-        showToast(showSacredAxis ? 'Hiện Trục Tim & 2 Trục Thần Đạo 61.5cm' : 'Ẩn Trục Tim & Thần Đạo');
+        showToast(showSacredAxis ? 'Hiện Trục Tim & 2 Trục Thần Đạo' : 'Ẩn Trục Tim & Thần Đạo');
       }
 
       // VẼ CUỐN THƯ ĐÁ
@@ -6396,10 +6591,11 @@
           html += `
             <rect id="rect_mong_cuonThu" x="${mongX}" y="${mongY}" width="${mongW}" height="${mongH}"
               fill="${mongFill}" stroke="${mongStroke}" stroke-width="1.6" stroke-dasharray="${mongDash}" rx="3" pointer-events="none"/>
-            <text x="${mongX + mongW/2}" y="${mongY + mongH/2 + 3}" fill="${isFoundationMode ? '#fbbf24' : '#38bdf8'}" 
-              font-size="8.5" font-family="'Consolas', monospace" font-weight="700" text-anchor="middle" pointer-events="none">
+            ${isFoundationMode ? `
+            <text x="${mongX + mongW/2}" y="${mongY + mongH/2 + 3}" fill="#fbbf24" 
+              font-size="8.5" font-family="'Consolas', monospace" font-weight="800" text-anchor="middle" pointer-events="none">
               MÓNG CUỐN THƯ (${mongW} × ${mongH}cm)
-            </text>
+            </text>` : ''}
           `;
         }
 
@@ -6422,10 +6618,11 @@
               fill="none" stroke="rgba(251, 191, 36, 0.45)" stroke-width="0.8" rx="2" pointer-events="none"/>
             
             <!-- Chữ nhãn cuốn thư rõ ràng, không tràn -->
+            ${!isFoundationMode ? `
             <text id="text_cuonThu" x="${daX + daW/2}" y="${daY + 13}"
               fill="#ffffff" font-size="9.5" font-weight="800" text-anchor="middle" letter-spacing="0.4" pointer-events="none">
               CUỐN THƯ ĐÁ (${daW}×${daH})
-            </text>
+            </text>` : ''}
             <text id="text_cuonThu_sub" x="${daX + daW/2}" y="${daY + 28}"
               fill="#fbbf24" font-size="7.5" font-family="'Consolas', monospace" font-weight="700" text-anchor="middle" pointer-events="none">
               Móng: ${mongW}×${mongH} | Vượng Đinh
@@ -6622,33 +6819,49 @@
       let graveHtml = '';
       let selHtml = '';
 
+      // 1. MÓNG MỘ BÊ TÔNG ÂM (TỰ ĐỘNG GỘP MÓNG CHUNG CHO CẶP MỘ ĐÔI / NHÓM LIỀN KỀ)
+      if (showMongAm) {
+        const mongStroke = isFoundationMode ? '#f59e0b' : 'rgba(56, 189, 248, 0.55)';
+        const mongStrokeW = isFoundationMode ? 1.85 : 1.25;
+        const mongDash = isFoundationMode ? 'none' : '4 2.5';
+        const mongFill = isFoundationMode ? 'url(#cadHatchMong)' : 'none';
+        const groups = computeFoundationGroups(graves);
+
+        groups.forEach((grp, gIdx) => {
+          mongHtml += `
+            <rect id="rect_mong_grp_${gIdx}" class="mong-group-rect" x="${grp.x}" y="${grp.y}" width="${grp.width}" height="${grp.height}"
+              fill="${mongFill}" stroke="${mongStroke}" stroke-width="${mongStrokeW}" stroke-dasharray="${mongDash}" rx="2.5"/>
+          `;
+          if (grp.isShared) {
+            // Vẽ nét chỉ tim phân định nhẹ nhàng trong cặp móng chung để thợ xây dễ định vị mép đá
+            for (let k = 0; k < grp.members.length - 1; k++) {
+              const mA = grp.members[k];
+              const mB = grp.members[k + 1];
+              const midSplitX = ((mA.x + mA.width) + mB.x) / 2;
+              mongHtml += `
+                <line class="mong-inner-split" x1="${midSplitX}" y1="${grp.y}" x2="${midSplitX}" y2="${grp.y + grp.height}"
+                  stroke="rgba(148, 163, 184, 0.25)" stroke-width="0.65" stroke-dasharray="2 2"/>
+              `;
+            }
+          }
+          if (isFoundationMode) {
+            const lblPrefix = grp.members.length === 3 ? 'MÓNG 3' : (grp.isShared ? 'MÓNG ĐÔI' : 'MÓNG');
+            mongHtml += `
+              <text class="mong-group-label" x="${grp.x + grp.width/2}" y="${grp.y + grp.height * 0.62}" fill="#fbbf24"
+                font-size="${grp.width <= 70 ? 6.8 : 8.2}" font-family="'Consolas',monospace" font-weight="800" text-anchor="middle" pointer-events="none">
+                ${lblPrefix} ${grp.width.toFixed(0)}×${grp.height.toFixed(0)}
+              </text>
+            `;
+          }
+        });
+      }
+
       graves.forEach(g => {
         const isSelected = (g.id === selectedGraveId);
         const mongW = g.width + mongOffset * 2; // +20cm mỗi chiều khi mongOffset = 10
         const mongH = g.height + mongOffset * 2;
         const mongX = g.x - mongOffset;
         const mongY = g.y - mongOffset;
-
-        // 1. MÓNG MỘ BÊ TÔNG ÂM
-        if (showMongAm) {
-          const mongStroke = isFoundationMode ? '#f59e0b' : 'rgba(56, 189, 248, 0.45)';
-          const mongStrokeW = isFoundationMode ? 1.8 : 1.2;
-          const mongDash = isFoundationMode ? 'none' : '4 3';
-          const mongFill = isFoundationMode ? 'url(#cadHatchMong)' : 'none';
-
-          mongHtml += `
-            <rect id="rect_mong_${g.id}" x="${mongX}" y="${mongY}" width="${mongW}" height="${mongH}"
-              fill="${mongFill}" stroke="${mongStroke}" stroke-width="${mongStrokeW}" stroke-dasharray="${mongDash}" rx="2"/>
-          `;
-
-          if (isFoundationMode) {
-            mongHtml += `
-              <text x="${mongX + mongW/2}" y="${mongY + mongH/2 + 3}" fill="#fbbf24" font-size="8" font-family="'Consolas',monospace" font-weight="700" text-anchor="middle" pointer-events="none">
-                ${mongW}×${mongH}
-              </text>
-            `;
-          }
-        }
 
         // 2. KHỐI MỘ ĐÁ
         const stoneOpacity = (!showStoneGraves || isFoundationMode) ? 0.28 : 1.0;
@@ -6689,11 +6902,12 @@
               font-size="${g.width <= 55 ? 7.5 : (g.width < 75 ? 9.5 : 10.5)}" font-weight="800" text-anchor="middle" pointer-events="none">
               ${g.name}
             </text>
+            ${!isFoundationMode ? `
             <text id="text_size_${g.id}" x="${g.x + g.width/2}" y="${g.width <= 55 ? (g.y + 34) : (g.y + 42)}"
               fill="${isCon81 ? '#fde68a' : '#94a3b8'}" font-size="${g.width <= 55 ? 7.0 : 8.5}" font-family="'Consolas', monospace" font-weight="600" text-anchor="middle" pointer-events="none">
               Đá ${g.width}×${g.height}
-            </text>
-            ${(isSelected || showMongText) ? `
+            </text>` : ''}
+            ${(!isFoundationMode && (isSelected || showMongText)) ? `
             <text id="text_mong_${g.id}" x="${g.x + g.width/2}" y="${g.width <= 55 ? (g.y + 47) : (g.y + 58)}"
               fill="#fbbf24" font-size="${g.width <= 55 ? 6.8 : 8.0}" font-family="'Consolas', monospace" font-weight="700" text-anchor="middle" pointer-events="none">
               Móng ${mongW}×${mongH}
@@ -6869,41 +7083,45 @@
         const dB = document.getElementById('dispGapBottom');
         const dAxis = document.getElementById('dispAxisDist');
 
+        const _ibSide = getInnerBounds();
         if (g.id === 'tuongTa' || g.id === 'tuongDa') {
-          html += drawDimensionSegment(25, 50, 107.5, 50, 'Cách Lăng: 82.5cm', 'horizontal', '#fbbf24');
-          html += drawDimensionSegment(25, 260, 39.0, 260, 'Cách Mộ 01: 14.0cm', 'horizontal', '#38bdf8');
-          html += drawDimensionSegment(20, 574, 61.0, 574, 'Cách Mộ H3: 41.0cm', 'horizontal', '#38bdf8');
-          html += drawDimensionSegment(20, 1030, 30.0, 1030, 'Cách Mộ Nhỏ: 10.0cm', 'horizontal', '#10b981');
-          html += drawDimensionSegment(25, 990, cuonThu.x, 990, `Cách Cuốn Thư: ${(cuonThu.x - 25).toFixed(1)}cm`, 'horizontal', '#10b981');
+          html += drawDimensionSegment(_ibSide.leftInner, 50, langTho.x, 50, `Cách Lăng: ${(langTho.x - _ibSide.leftInner).toFixed(1)}cm`, 'horizontal', '#fbbf24');
+          html += drawDimensionSegment(_ibSide.leftInner, 260, 37.5, 260, 'Đá cách rào: 15.0cm (Móng 5cm)', 'horizontal', '#38bdf8');
+          html += drawDimensionSegment(_ibSide.leftInner, 574, 37.5, 574, 'H3 cách rào: 15.0cm (Móng 5cm)', 'horizontal', '#38bdf8');
+          html += drawDimensionSegment(_ibSide.leftInner, 1000, 37.5, 1000, 'Mộ Nhỏ: 15.0cm (Móng 5cm)', 'horizontal', '#10b981');
+          html += drawDimensionSegment(_ibSide.leftInner, 995, cuonThu.x, 995, `Cách Cuốn Thư: ${(cuonThu.x - _ibSide.leftInner).toFixed(1)}cm`, 'horizontal', '#10b981');
 
           if (dL) dL.textContent = 'Bề dày: 20.0 cm';
-          if (dR) dR.textContent = 'Cách Mộ 01: 19.0 cm';
+          if (dR) dR.textContent = 'Móng cách rào: 5.0 cm (Đá 15cm)';
           if (dT) dT.textContent = 'Móng sau: 40 cm';
           if (dB) dB.textContent = 'Móng trước: 30 cm';
-          if (dAxis) dAxis.textContent = 'Cách Trục Giữa: 347.5 cm';
+          if (dAxis) dAxis.textContent = 'Lòng trong ngang: 6.90 m';
         }
 
         if (g.id === 'tuongHuu' || g.id === 'tuongDa') {
-          html += drawDimensionSegment(627.5, 50, 710, 50, 'Cách Lăng: 82.5cm', 'horizontal', '#fbbf24');
-          html += drawDimensionSegment(697.0, 260, 715, 260, 'Cách Mộ 06: 18.0cm', 'horizontal', '#38bdf8');
-          html += drawDimensionSegment(674.0, 574, 715, 574, 'Cách Mộ H3: 41.0cm', 'horizontal', '#38bdf8');
-          html += drawDimensionSegment(cuonThu.x + cuonThu.width, 990, 710, 990, `Cách Cuốn Thư: ${(710 - (cuonThu.x + cuonThu.width)).toFixed(1)}cm`, 'horizontal', '#10b981');
+          html += drawDimensionSegment(langTho.x + langTho.width, 50, _ibSide.rightInner, 50, `Cách Lăng: ${(_ibSide.rightInner - (langTho.x + langTho.width)).toFixed(1)}cm`, 'horizontal', '#fbbf24');
+          html += drawDimensionSegment(697.5, 260, _ibSide.rightInner, 260, 'Đá cách rào: 15.0cm (Móng 5cm)', 'horizontal', '#38bdf8');
+          html += drawDimensionSegment(697.5, 574, _ibSide.rightInner, 574, 'H3 cách rào: 15.0cm (Móng 5cm)', 'horizontal', '#38bdf8');
+          html += drawDimensionSegment(cuonThu.x + cuonThu.width, 995, _ibSide.rightInner, 995, `Cách Cuốn Thư: ${(_ibSide.rightInner - (cuonThu.x + cuonThu.width)).toFixed(1)}cm`, 'horizontal', '#10b981');
 
-          if (dL) dL.textContent = 'Cách Mộ 06: 18.0 cm';
+          if (dL) dL.textContent = 'Móng cách rào: 5.0 cm (Đá 15cm)';
           if (dR) dR.textContent = 'Bề dày: 20.0 cm';
           if (dT) dT.textContent = 'Móng sau: 40 cm';
           if (dB) dB.textContent = 'Móng trước: 30 cm';
-          if (dAxis) dAxis.textContent = 'Cách Trục Giữa: 347.5 cm';
+          if (dAxis) dAxis.textContent = 'Lòng trong ngang: 6.90 m';
         }
 
         if (g.id === 'tuongTien' || g.id === 'tuongDa') {
           html += drawDimensionSegment(367.5, cuonThu.y + cuonThu.height, 367.5, siteHeight - wallThickness, `Lối Vào Cổng: ${(siteHeight - wallThickness - (cuonThu.y + cuonThu.height)).toFixed(1)}cm`, 'vertical', '#10b981');
+          const _ibFr = getInnerBounds();
+          const _fwL = (282.5 - (_ibFr.leftOuter + 30)).toFixed(1);
+          const _fwR = ((_ibFr.rightOuter - 30) - 452.5).toFixed(1);
           html += drawDimensionSegment(312.5, 1090, 422.5, 1090, 'Cổng Chính: 110.0cm', 'horizontal', '#f59e0b');
-          html += drawDimensionSegment(30.0, 1090, 282.5, 1090, 'Tường Tả: 252.5cm', 'horizontal', '#38bdf8');
-          html += drawDimensionSegment(452.5, 1090, 705.0, 1090, 'Tường Hữu: 252.5cm', 'horizontal', '#38bdf8');
+          html += drawDimensionSegment(_ibFr.leftOuter + 30, 1090, 282.5, 1090, `Tường Tả: ${_fwL}cm`, 'horizontal', '#38bdf8');
+          html += drawDimensionSegment(452.5, 1090, _ibFr.rightOuter - 30, 1090, `Tường Hữu: ${_fwR}cm`, 'horizontal', '#38bdf8');
 
-          if (dL) dL.textContent = 'Tường Tả: 252.5 cm';
-          if (dR) dR.textContent = 'Tường Hữu: 252.5 cm';
+          if (dL) dL.textContent = `Tường Tả: ${_fwL} cm`;
+          if (dR) dR.textContent = `Tường Hữu: ${_fwR} cm`;
           if (dT) dT.textContent = 'Lối vào: 70.0 cm';
           if (dB) dB.textContent = 'Phủ bì: 11.0 m';
           if (dAxis) dAxis.textContent = 'Cổng Chính rộng 110cm';
@@ -6933,21 +7151,21 @@
         const dB = document.getElementById('dispGapBottom');
         const dAxis = document.getElementById('dispAxisDist');
 
-        const distLeft = langTho.x - 25; // 82.5cm ra mép trong rào đá Tả
-        const distRight = (siteWidth - 25) - (langTho.x + langTho.width);
-        const frontY = langTho.y + langTho.height; // 107cm
-        const distToRow1 = 187.0 - frontY; // 80.0cm
+        const _ibLt = getInnerBounds();
+        const distLeft = langTho.x - _ibLt.leftInner;
+        const distRight = _ibLt.rightInner - (langTho.x + langTho.width);
+        const frontY = langTho.y + langTho.height; // 112cm
+        const distToRow1 = 192.0 - frontY; // 80.0cm
 
         if (dL) dL.textContent = `${distLeft.toFixed(1)} cm (Tường Tả)`;
         if (dR) dR.textContent = `${distRight.toFixed(1)} cm (Tường Hữu)`;
-        if (dT) dT.textContent = '0 cm (Tựa sát móng)';
+        if (dT) dT.textContent = '0 cm (Tựa sát rào)';
         if (dB) dB.textContent = `${distToRow1.toFixed(1)} cm (Sân Lễ H1)`;
         if (dAxis) dAxis.textContent = 'Chính giữa Trục Tâm';
 
-        const innerR = siteWidth - 25;
-        html += drawDimensionSegment(25, 50, langTho.x, 50, `Cách Tường Tả: ${distLeft.toFixed(1)}cm`, 'horizontal', '#fbbf24');
-        html += drawDimensionSegment(langTho.x + langTho.width, 50, innerR, 50, `Cách Tường Hữu: ${distRight.toFixed(1)}cm`, 'horizontal', '#fbbf24');
-        html += drawDimensionSegment(siteWidth / 2, frontY, siteWidth / 2, 187.0, `Sân Lễ Bái: ${distToRow1.toFixed(1)}cm`, 'vertical', '#f59e0b');
+        html += drawDimensionSegment(_ibLt.leftInner, 50, langTho.x, 50, `Cách Tường Tả: ${distLeft.toFixed(1)}cm`, 'horizontal', '#fbbf24');
+        html += drawDimensionSegment(langTho.x + langTho.width, 50, _ibLt.rightInner, 50, `Cách Tường Hữu: ${distRight.toFixed(1)}cm`, 'horizontal', '#fbbf24');
+        html += drawDimensionSegment(siteWidth / 2, frontY, siteWidth / 2, 192.0, `Sân Lễ Bái: ${distToRow1.toFixed(1)}cm`, 'vertical', '#f59e0b');
 
         layer.innerHTML = html;
         return;
@@ -6961,22 +7179,22 @@
         const dB = document.getElementById('dispGapBottom');
         const dAxis = document.getElementById('dispAxisDist');
 
-        const innerR = siteWidth - 25;
-        const distL = cuonThu.x - 25;
-        const distR = innerR - (cuonThu.x + cuonThu.width);
-        const distTop = Math.max(0, cuonThu.y - 902.0);
-        const distBot = fixedElements.gateFacade.y - (cuonThu.y + cuonThu.height);
+        const _ibCt = getInnerBounds();
+        const distL = cuonThu.x - _ibCt.leftInner;
+        const distR = _ibCt.rightInner - (cuonThu.x + cuonThu.width);
+        const distTop = Math.max(0, cuonThu.y - 907.0);
+        const distBot = _ibCt.bottomInner - (cuonThu.y + cuonThu.height);
 
         if (dL) dL.textContent = `${distL.toFixed(1)} cm (Tường Tả)`;
         if (dR) dR.textContent = `${distR.toFixed(1)} cm (Tường Hữu)`;
-        if (dT) dT.textContent = `${distTop.toFixed(1)} cm (Sân Chờ)`;
+        if (dT) dT.textContent = `${distTop.toFixed(1)} cm (H5 → Cuốn Thư)`;
         if (dB) dB.textContent = `${distBot.toFixed(1)} cm (Lối Vào Cổng)`;
         if (dAxis) dAxis.textContent = 'Chính giữa Trục Tâm';
 
-        html += drawDimensionSegment(25, cuonThu.y + cuonThu.height/2, cuonThu.x, cuonThu.y + cuonThu.height/2, `Tường Tả: ${distL.toFixed(1)}cm`, 'horizontal', '#fbbf24');
-        html += drawDimensionSegment(cuonThu.x + cuonThu.width, cuonThu.y + cuonThu.height/2, innerR, cuonThu.y + cuonThu.height/2, `Tường Hữu: ${distR.toFixed(1)}cm`, 'horizontal', '#fbbf24');
-        html += drawDimensionSegment(siteWidth/2, 902.0, siteWidth/2, cuonThu.y, `Sân Chờ: ${distTop.toFixed(1)}cm`, 'vertical', '#10b981');
-        html += drawDimensionSegment(siteWidth/2, cuonThu.y + cuonThu.height, siteWidth/2, fixedElements.gateFacade.y, `Lối Vào Cổng: ${distBot.toFixed(1)}cm`, 'vertical', '#f59e0b');
+        html += drawDimensionSegment(_ibCt.leftInner, cuonThu.y + cuonThu.height/2, cuonThu.x, cuonThu.y + cuonThu.height/2, `Tường Tả: ${distL.toFixed(1)}cm`, 'horizontal', '#fbbf24');
+        html += drawDimensionSegment(cuonThu.x + cuonThu.width, cuonThu.y + cuonThu.height/2, _ibCt.rightInner, cuonThu.y + cuonThu.height/2, `Tường Hữu: ${distR.toFixed(1)}cm`, 'horizontal', '#fbbf24');
+        html += drawDimensionSegment(siteWidth/2, 907.0, siteWidth/2, cuonThu.y, `H5→CT: ${distTop.toFixed(1)}cm`, 'vertical', '#10b981');
+        html += drawDimensionSegment(siteWidth/2, cuonThu.y + cuonThu.height, siteWidth/2, _ibCt.bottomInner, `Cách Cổng: ${distBot.toFixed(1)}cm`, 'vertical', '#f59e0b');
 
         layer.innerHTML = html;
         return;
@@ -6989,8 +7207,9 @@
       const centerY = g.y + g.height / 2;
       const centerX = g.x + g.width / 2;
 
-      const distToLeftWall = Math.max(0, g.x - 25); // Khoảng cách từ mép trái mộ đến tường rào trái (X = 25)
-      const distToRightWall = Math.max(0, (siteWidth - 25) - (g.x + g.width)); // Mép trong rào Hữu = siteWidth - 25
+      const _ibG = getInnerBounds();
+      const distToLeftWall = Math.max(0, g.x - _ibG.leftInner);
+      const distToRightWall = Math.max(0, _ibG.rightInner - (g.x + g.width));
 
       const dL = document.getElementById('dispGapLeft');
       const dR = document.getElementById('dispGapRight');
@@ -7146,11 +7365,12 @@
         // - Mép trong rào đá Hữu: X = 710cm
         // - Mép trong rào đá Tiền: Y = 1075cm
         // - Khám lăng thờ kết thúc: Y = 112cm
-        const distToLeftWall = Math.max(0, g.x - 25);
-        const distToRightWall = Math.max(0, (siteWidth - 25) - (g.x + g.width));
-        const ltBottom = 112; // Khám lăng kết thúc tại Y = 112cm
+        const _ibCalc = getInnerBounds();
+        const distToLeftWall = Math.max(0, g.x - _ibCalc.leftInner);
+        const distToRightWall = Math.max(0, _ibCalc.rightInner - (g.x + g.width));
+        const ltBottom = 112;
         const distToLangTho = Math.max(0, g.y - ltBottom);
-        const distToFrontWall = Math.max(0, 1075 - (g.y + g.height));
+        const distToFrontWall = Math.max(0, _ibCalc.bottomInner - (g.y + g.height));
 
       let nearestLeft = null, minLeftGap = Infinity;
       let nearestRight = null, minRightGap = Infinity;
@@ -7319,6 +7539,8 @@
         `;
       }
 
+      const ibClear = getInnerBounds();
+
       // Nhóm các ngôi mộ theo từng hàng (Hàng 1 đến Hàng 5)
       const rowMap = {};
       graves.forEach(g => {
@@ -7327,92 +7549,105 @@
         rowMap[g.row].push(g);
       });
 
-      // VỊ TRÍ HÀNH LANG KÍCH THƯỚC NGANG (ĐẶT TẠI LỐI ĐI 30cm GIỮA CÁC HÀNG - TUYỆT ĐỐI KHÔNG ĐÈ LÊN MỘ!)
+      // VỊ TRÍ HÀNH LANG KÍCH THƯỚC NGANG (NẰM GIỮA KHE HỞ 30cm GIỮA CÁC HÀNG - KHÔNG ĐÈ LÊN MỘ)
       const rowDimYMap = {
-        1: 354.0, // Walkway giữa Hàng 1 và Hàng 2 (Y = 339..369)
-        2: 511.0, // Walkway giữa Hàng 2 và Hàng 3 (Y = 496..526)
-        3: 648.0, // Walkway giữa Hàng 3 và Hàng 4 (Y = 633..663)
-        4: 785.0, // Walkway giữa Hàng 4 và Hàng 5 (Y = 770..800)
-        5: 930.0  // Sân chờ trước Cuốn Thư (Y = 907..970)
+        1: 354.0,
+        2: 511.0,
+        3: 648.0,
+        4: 785.0,
+        5: 922.0
       };
 
-      // 1. KHOẢNG CÁCH HÀNG NGANG TỪNG HÀNG MỘ (TỪ TƯỜNG TRÁI QUA CÁC MỘ ĐẾN TƯỜNG PHẢI)
+      // 1. KHOẢNG CÁCH HÀNG NGANG TỪNG HÀNG MỘ (H1..H5)
       Object.keys(rowMap).forEach(rowNum => {
         const rowGraves = rowMap[rowNum].sort((a,b) => a.x - b.x);
         if (rowGraves.length === 0) return;
 
         const yDim = rowDimYMap[rowNum] || (rowGraves[0].y + rowGraves[0].height + 15);
 
-        // A. Từ mép trong rào đá Tả (X = 25cm) đến mép Mộ đầu tiên bên trái
-        const leftWallGap = rowGraves[0].x - 25;
+        // A. Từ mép trong tường rào Tả (X = 22.5cm) đến mép đá mộ đầu tiên (móng 5cm + vỉa 10cm = 15cm)
+        const leftWallGap = rowGraves[0].x - ibClear.leftInner;
         if (leftWallGap > 0) {
-          // Đường dóng từ góc mộ xuống đường kích thước
           html += `<line x1="${rowGraves[0].x}" y1="${rowGraves[0].y + rowGraves[0].height}" x2="${rowGraves[0].x}" y2="${yDim + 4}" stroke="#475569" stroke-width="0.7" stroke-dasharray="2 2" pointer-events="none"/>`;
-          html += drawGapDim(25, yDim, rowGraves[0].x, yDim, `${leftWallGap.toFixed(1)}cm`, 'horizontal', '#38bdf8');
+          html += drawGapDim(ibClear.leftInner, yDim, rowGraves[0].x, yDim, `${leftWallGap.toFixed(0)}`, 'horizontal', '#10b981');
         }
 
-        // B. Khoảng cách giữa các ngôi mộ liên tiếp trong hàng (offset xen kẽ tránh chồng nhãn)
+        // B. Khoảng cách giữa các ngôi mộ liên tiếp trong hàng
         for (let i = 0; i < rowGraves.length - 1; i++) {
           const g1 = rowGraves[i];
           const g2 = rowGraves[i+1];
           const gap = g2.x - (g1.x + g1.width);
           if (gap > 0) {
             let isAisle = false;
-            let labelText = gap < 14 ? `${gap.toFixed(0)}` : `${gap.toFixed(1)}cm`;
+            let labelText = gap < 18 ? `${gap.toFixed(0)}cm` : `${gap.toFixed(1)}cm`;
             let color = '#38bdf8';
 
             if (gap >= 9.0 && gap <= 11.0) {
-              labelText = '10cm';
+              labelText = '10';
               color = '#f59e0b';
               isAisle = true;
-            } else if (gap >= 19.0 && gap <= 21.0) {
-              labelText = '20cm';
-              color = '#f59e0b';
+            } else if (gap >= 15.0 && gap <= 17.5) {
+              labelText = '16cm';
+              color = '#f43f5e';
               isAisle = true;
-            } else if (gap >= 320 && gap <= 360) {
-              labelText = `${gap.toFixed(0)}`;
-              color = '#10b981';
-              isAisle = true;
-            } else if (gap >= 58 && gap <= 115) {
-              labelText = `${gap.toFixed(1)}`;
+            } else if (gap >= 58 && gap <= 215) {
+              labelText = `${gap.toFixed(0)}cm`;
               color = '#0ea5e9';
               isAisle = true;
             }
 
-            // Xen kẽ nhãn lên/xuống — khe 10/20cm đẩy xa hơn vì nền to
-            const badgeOff = (gap >= 9 && gap <= 21) ? ((i % 2 === 0) ? -12 : 12) : ((gap < 25) ? ((i % 2 === 0) ? -9 : 9) : 0);
+            const badgeOff = (gap >= 9 && gap <= 18) ? ((i % 2 === 0) ? -9 : 9) : 0;
             html += drawGapDim(g1.x + g1.width, yDim, g2.x, yDim, labelText, 'horizontal', color, isAisle, badgeOff);
           }
         }
 
-        // C. Từ ngôi mộ cuối cùng bên phải đến mép trong rào đá Hữu (X = 710cm)
+        // C. Từ ngôi mộ cuối cùng bên phải đến mép trong rào đá Hữu (X = 712.5cm)
         const lastG = rowGraves[rowGraves.length - 1];
-        const innerRight = siteWidth - 25;
-        const rightWallGap = innerRight - (lastG.x + lastG.width);
+        const rightWallGap = ibClear.rightInner - (lastG.x + lastG.width);
         if (rightWallGap > 0) {
           html += `<line x1="${lastG.x + lastG.width}" y1="${lastG.y + lastG.height}" x2="${lastG.x + lastG.width}" y2="${yDim + 4}" stroke="#475569" stroke-width="0.7" stroke-dasharray="2 2" pointer-events="none"/>`;
-          html += drawGapDim(lastG.x + lastG.width, yDim, innerRight, yDim, `${rightWallGap.toFixed(1)}cm`, 'horizontal', '#38bdf8');
+          html += drawGapDim(lastG.x + lastG.width, yDim, ibClear.rightInner, yDim, `${rightWallGap.toFixed(0)}`, 'horizontal', '#10b981');
         }
       });
 
-      // 2. KHOẢNG CÁCH DỌC NỘI KHU GIỮA CÁC HÀNG VÀ CÁC KHU CHỨC NĂNG
-      // A. Thông số kích thước Sân Lễ Bái (80cm từ khám lăng thờ Y=112 đến mép Hàng 1 Y=192 theo yêu cầu)
-      html += drawGapDim(180, 112, 180, 192, 'Sân Lễ: 80cm', 'vertical', '#f59e0b', true);
-
-      // C. Khoảng cách từ Hàng 4 xuống Cuốn Thư đá (Y = 770 đến Y = 985: đúng 215.0cm)
-      html += drawGapDim(332, 770, 332, 985, 'Cách Cuốn Thư: 215.0cm', 'vertical', '#f59e0b', true);
-
-      // D. Khoảng cách từ Cuốn Thư đá ra mép trong cổng ra vào (Y = 1005 đến Y = 1075: đúng chuẩn 70.0cm theo yêu cầu)
-      html += drawGapDim(367.5, 1005, 367.5, 1075, 'Cách Cổng: 70.0cm', 'vertical', '#10b981', true);
-
-
-
-      // F. Mộ bé góc tiền tả (50×81cm)
-      const mGoc = graves.find(x => x.id === 'm_nho_goc');
-      if (mGoc) {
-        html += drawGapDim(25, mGoc.y + mGoc.height/2, mGoc.x, mGoc.y + mGoc.height/2, '10cm', 'horizontal', '#10b981');
-        html += drawGapDim(mGoc.x + mGoc.width/2, mGoc.y + mGoc.height, mGoc.x + mGoc.width/2, 1075, '10cm', 'vertical', '#10b981');
+      // 1B. KHOẢNG CÁCH HÀNG 6 (NGANG CUỐN THƯ: MỘ NHỎ + 2 MỘ TRÁI | CUỐN THƯ | 3 MỘ PHẢI)
+      const row6Graves = graves.filter(g => g.row === 6 || g.id === 'm_nho_goc').sort((a,b) => a.x - b.x);
+      if (row6Graves.length > 0) {
+        const yDim6 = 1058.5; // Dải đo phía dưới chân Hàng 6 (Y = 1044..1075)
+        const first6 = row6Graves[0];
+        const leftGap6 = first6.x - ibClear.leftInner;
+        if (leftGap6 > 0) {
+          html += drawGapDim(ibClear.leftInner, yDim6, first6.x, yDim6, `${leftGap6.toFixed(0)}`, 'horizontal', '#10b981');
+        }
+        // Đo lần lượt từng khe Hàng 6 qua Cuốn Thư (vẽ qua chính giữa Y=995 ở 2 khe giáp Cuốn Thư)
+        for (let i = 0; i < row6Graves.length - 1; i++) {
+          const g1 = row6Graves[i];
+          const g2 = row6Graves[i + 1];
+          const x1 = g1.x + g1.width;
+          const x2 = g2.x;
+          if (x1 < cuonThu.x && x2 > (cuonThu.x + cuonThu.width)) {
+            const gapCTLeft = cuonThu.x - x1;
+            const gapCTRight = x2 - (cuonThu.x + cuonThu.width);
+            html += drawGapDim(x1, 995, cuonThu.x, 995, `${gapCTLeft.toFixed(1)}cm`, 'horizontal', '#f59e0b', true);
+            html += drawGapDim(cuonThu.x + cuonThu.width, 995, x2, 995, `${gapCTRight.toFixed(1)}cm`, 'horizontal', '#f59e0b', true);
+          } else {
+            const gSpan = x2 - x1;
+            const lbl = gSpan < 14 ? `${gSpan.toFixed(0)}` : `${gSpan.toFixed(0)}cm`;
+            const clr = gSpan <= 11 ? '#f59e0b' : '#38bdf8';
+            html += drawGapDim(x1, yDim6, x2, yDim6, lbl, 'horizontal', clr, true, i % 2 === 0 ? -7 : 7);
+          }
+        }
+        const last6 = row6Graves[row6Graves.length - 1];
+        const rightGap6 = ibClear.rightInner - (last6.x + last6.width);
+        if (rightGap6 > 0) {
+          html += drawGapDim(last6.x + last6.width, yDim6, ibClear.rightInner, yDim6, `${rightGap6.toFixed(0)}`, 'horizontal', '#10b981');
+        }
       }
+
+      // 2. KHOẢNG CÁCH DỌC NỘI KHU GIỮA CÁC HÀNG VÀ CÁC KHU CHỨC NĂNG
+      html += drawGapDim(180, 112, 180, 192, 'Sân Lễ: 80cm', 'vertical', '#f59e0b', true);
+      html += drawGapDim(367.5, 907, 367.5, cuonThu.y, `H5→CT: ${(cuonThu.y - 907).toFixed(0)}cm`, 'vertical', '#f59e0b', true);
+      html += drawGapDim(367.5, cuonThu.y + cuonThu.height, 367.5, 1044, `Trước CT: ${(1044 - (cuonThu.y + cuonThu.height)).toFixed(0)}cm`, 'vertical', '#10b981', true);
 
       layer.innerHTML = html;
     }
@@ -7467,34 +7702,38 @@
         // 1. CHUỖI KÍCH THƯỚC ĐẦU BẢN VẼ (PHÍA TRÊN - BỀ RỘNG 7.35m)
         // (Theo yêu cầu: Chi tiết các khoảng + CHỈ 1 THÔNG SỐ PHỦ BÌ)
         // ==============================================================
-        const topDimY1 = -38; // Tầng 1: Chi tiết phân đoạn cấu kiện
-        const topDimY2 = -72; // Tầng 2: Thông số Phủ bì duy nhất
+        const ibDim = getInnerBounds();
+        const topDimY1 = -36; // Tầng 1: Chi tiết phân đoạn cấu kiện
+        const topDimY2 = -64; // Tầng 2: Lòng trong sử dụng 6.90m (690 cm)
+        const topDimY3 = -92; // Tầng 3: Thông số Phủ bì khu đất 7.35m (735 cm)
         const ltX = (siteWidth - 520) / 2; // 107.5
         const ltR = ltX + 520;             // 627.5
 
-        // Đường dóng nét đứt gọn gàng, thoáng đãng
         html += `
-          <line x1="0" y1="0" x2="0" y2="${topDimY2 - 8}" stroke="#475569" stroke-width="0.8" stroke-dasharray="2 2"/>
-          <line x1="${siteWidth}" y1="0" x2="${siteWidth}" y2="${topDimY2 - 8}" stroke="#475569" stroke-width="0.8" stroke-dasharray="2 2"/>
-          <line x1="5" y1="5" x2="5" y2="${topDimY1 - 6}" stroke="#475569" stroke-width="0.8" stroke-dasharray="2 2"/>
-          <line x1="730" y1="5" x2="730" y2="${topDimY1 - 6}" stroke="#475569" stroke-width="0.8" stroke-dasharray="2 2"/>
-          <line x1="25" y1="5" x2="25" y2="${topDimY1 - 6}" stroke="#475569" stroke-width="0.8" stroke-dasharray="2 2"/>
-          <line x1="710" y1="5" x2="710" y2="${topDimY1 - 6}" stroke="#475569" stroke-width="0.8" stroke-dasharray="2 2"/>
+          <line x1="0" y1="0" x2="0" y2="${topDimY3 - 8}" stroke="#475569" stroke-width="0.8" stroke-dasharray="2 2"/>
+          <line x1="${siteWidth}" y1="0" x2="${siteWidth}" y2="${topDimY3 - 8}" stroke="#475569" stroke-width="0.8" stroke-dasharray="2 2"/>
+          <line x1="${ibDim.leftOuter}" y1="5" x2="${ibDim.leftOuter}" y2="${topDimY1 - 6}" stroke="#475569" stroke-width="0.8" stroke-dasharray="2 2"/>
+          <line x1="${ibDim.rightOuter}" y1="5" x2="${ibDim.rightOuter}" y2="${topDimY1 - 6}" stroke="#475569" stroke-width="0.8" stroke-dasharray="2 2"/>
+          <line x1="${ibDim.leftInner}" y1="5" x2="${ibDim.leftInner}" y2="${topDimY2 - 6}" stroke="#10b981" stroke-width="0.8" stroke-dasharray="2 2"/>
+          <line x1="${ibDim.rightInner}" y1="5" x2="${ibDim.rightInner}" y2="${topDimY2 - 6}" stroke="#10b981" stroke-width="0.8" stroke-dasharray="2 2"/>
           <line x1="${ltX}" y1="5" x2="${ltX}" y2="${topDimY1 - 6}" stroke="#475569" stroke-width="0.8" stroke-dasharray="2 2"/>
           <line x1="${ltR}" y1="5" x2="${ltR}" y2="${topDimY1 - 6}" stroke="#475569" stroke-width="0.8" stroke-dasharray="2 2"/>
         `;
 
-        // Tầng 1: Chi tiết phân đoạn rào đá & lăng
-        html += drawCadDim(0, topDimY1, 5, topDimY1, '5', 'horizontal');
-        html += drawCadDim(5, topDimY1, 25, topDimY1, '20', 'horizontal');
-        html += drawCadDim(25, topDimY1, ltX, topDimY1, 'Tường 82.5', 'horizontal');
+        // Tầng 1: Chi tiết phân đoạn tường sau & cánh lăng
+        html += drawCadDim(0, topDimY1, ibDim.leftOuter, topDimY1, `${ibDim.leftOuter}`, 'horizontal');
+        html += drawCadDim(ibDim.leftOuter, topDimY1, ibDim.leftInner, topDimY1, '20', 'horizontal');
+        html += drawCadDim(ibDim.leftInner, topDimY1, ltX, topDimY1, `Tường ${(ltX - ibDim.leftInner).toFixed(0)}`, 'horizontal');
         html += drawCadDim(ltX, topDimY1, ltR, topDimY1, 'Lăng Thờ: 520 cm', 'horizontal', '#0ea5e9');
-        html += drawCadDim(ltR, topDimY1, 710, topDimY1, 'Tường 82.5', 'horizontal');
-        html += drawCadDim(710, topDimY1, 730, topDimY1, '20', 'horizontal');
-        html += drawCadDim(730, topDimY1, 735, topDimY1, '5', 'horizontal');
+        html += drawCadDim(ltR, topDimY1, ibDim.rightInner, topDimY1, `Tường ${(ibDim.rightInner - ltR).toFixed(0)}`, 'horizontal');
+        html += drawCadDim(ibDim.rightInner, topDimY1, ibDim.rightOuter, topDimY1, '20', 'horizontal');
+        html += drawCadDim(ibDim.rightOuter, topDimY1, siteWidth, topDimY1, `${ibDim.leftOuter}`, 'horizontal');
 
-        // Tầng 2: Thông số Phủ bì duy nhất
-        html += drawCadDim(0, topDimY2, siteWidth, topDimY2, 'PHỦ BÌ KHU ĐẤT: 7.35m (735 cm)', 'horizontal', '#f59e0b', true);
+        // Tầng 2: Lòng trong sử dụng sau trừ tường rào (690 cm)
+        html += drawCadDim(ibDim.leftInner, topDimY2, ibDim.rightInner, topDimY2, `LÒNG TRONG SỬ DỤNG: ${((ibDim.rightInner - ibDim.leftInner)/100).toFixed(2)}m (${(ibDim.rightInner - ibDim.leftInner).toFixed(0)} cm)`, 'horizontal', '#10b981', true);
+
+        // Tầng 3: Phủ bì khu đất (735 cm)
+        html += drawCadDim(0, topDimY3, siteWidth, topDimY3, 'PHỦ BÌ KHU ĐẤT: 7.35m (735 cm)', 'horizontal', '#f59e0b', true);
 
         // ==============================================================
         // 2. CHUỖI KÍCH THƯỚC ĐÁY BẢN VẼ (MẶT TIỀN CỔNG ĐÁ)
@@ -7503,7 +7742,9 @@
         const botDimY1 = siteHeight + 25; // Tầng 1: Chi tiết mặt tiền
         const botDimY2 = siteHeight + 58; // Tầng 2: Thông số Phủ bì duy nhất
 
-        const facadeBreakPoints = [0, 5.0, 35.0, 282.5, 312.5, 422.5, 452.5, 695.0, 725.0, 735.0];
+        const cLT = ibDim.leftOuter + 30;
+        const cRT = ibDim.rightOuter - 30;
+        const facadeBreakPoints = [0, ibDim.leftOuter, cLT, 282.5, 312.5, 422.5, 452.5, cRT, ibDim.rightOuter, siteWidth];
         facadeBreakPoints.forEach(bx => {
           html += `<line x1="${bx}" y1="${siteHeight}" x2="${bx}" y2="${botDimY1 + 6}" stroke="#475569" stroke-width="0.8" stroke-dasharray="2 2"/>`;
         });
@@ -7512,16 +7753,16 @@
           <line x1="${siteWidth}" y1="${siteHeight}" x2="${siteWidth}" y2="${botDimY2 + 8}" stroke="#475569" stroke-width="0.8" stroke-dasharray="2 2"/>
         `;
 
-        // Tầng 1: Phân đoạn chi tiết mặt tiền
-        html += drawCadDim(0, botDimY1, 5.0, botDimY1, '5', 'horizontal');
-        html += drawCadDim(5.0, botDimY1, 35.0, botDimY1, 'Trụ 30', 'horizontal');
-        html += drawCadDim(35.0, botDimY1, 282.5, botDimY1, 'Tường 247.5', 'horizontal');
+        // Tầng 1: Phân đoạn chi tiết mặt tiền (Tường 250cm mỗi bên)
+        html += drawCadDim(0, botDimY1, ibDim.leftOuter, botDimY1, `${ibDim.leftOuter}`, 'horizontal');
+        html += drawCadDim(ibDim.leftOuter, botDimY1, cLT, botDimY1, '30', 'horizontal');
+        html += drawCadDim(cLT, botDimY1, 282.5, botDimY1, `Tường ${(282.5 - cLT).toFixed(0)}`, 'horizontal');
         html += drawCadDim(282.5, botDimY1, 312.5, botDimY1, '30', 'horizontal', '#f59e0b');
         html += drawCadDim(312.5, botDimY1, 422.5, botDimY1, 'Cổng 110cm', 'horizontal', '#10b981');
         html += drawCadDim(422.5, botDimY1, 452.5, botDimY1, '30', 'horizontal', '#f59e0b');
-        html += drawCadDim(452.5, botDimY1, 695.0, botDimY1, 'Tường 247.5', 'horizontal');
-        html += drawCadDim(695.0, botDimY1, 725.0, botDimY1, 'Trụ 30', 'horizontal');
-        html += drawCadDim(725.0, botDimY1, 735.0, botDimY1, '5', 'horizontal');
+        html += drawCadDim(452.5, botDimY1, cRT, botDimY1, `Tường ${(cRT - 452.5).toFixed(0)}`, 'horizontal');
+        html += drawCadDim(cRT, botDimY1, ibDim.rightOuter, botDimY1, '30', 'horizontal');
+        html += drawCadDim(ibDim.rightOuter, botDimY1, siteWidth, botDimY1, `${ibDim.leftOuter}`, 'horizontal');
 
         // Tầng 2: Thông số Phủ bì duy nhất
         html += drawCadDim(0, botDimY2, siteWidth, botDimY2, 'PHỦ BÌ MẶT TIỀN: 7.35m (735 cm)', 'horizontal', '#f59e0b', true);
@@ -7550,13 +7791,13 @@
           <line x1="0" y1="770" x2="${leftDimX1 - 6}" y2="770" stroke="#475569" stroke-width="0.8" stroke-dasharray="2 2"/>
           <line x1="0" y1="800" x2="${leftDimX1 - 6}" y2="800" stroke="#475569" stroke-width="0.8" stroke-dasharray="2 2"/>
           <line x1="0" y1="907" x2="${leftDimX1 - 6}" y2="907" stroke="#475569" stroke-width="0.8" stroke-dasharray="2 2"/>
-          <line x1="0" y1="985" x2="${leftDimX1 - 6}" y2="985" stroke="#475569" stroke-width="0.8" stroke-dasharray="2 2"/>
-          <line x1="0" y1="1005" x2="${leftDimX1 - 6}" y2="1005" stroke="#475569" stroke-width="0.8" stroke-dasharray="2 2"/>
+          <line x1="0" y1="937" x2="${leftDimX1 - 6}" y2="937" stroke="#475569" stroke-width="0.8" stroke-dasharray="2 2"/>
+          <line x1="0" y1="1044" x2="${leftDimX1 - 6}" y2="1044" stroke="#475569" stroke-width="0.8" stroke-dasharray="2 2"/>
           <line x1="0" y1="1075" x2="${leftDimX1 - 6}" y2="1075" stroke="#475569" stroke-width="0.8" stroke-dasharray="2 2"/>
           <line x1="0" y1="1095" x2="${leftDimX1 - 6}" y2="1095" stroke="#475569" stroke-width="0.8" stroke-dasharray="2 2"/>
         `;
 
-        // Tầng 1: Phân đoạn chi tiết
+        // Tầng 1: Phân đoạn chi tiết chiều dọc (6 hàng mộ chuẩn)
         html += drawCadDim(leftDimX1, 0, leftDimX1, 5, '5', 'vertical');
         html += drawCadDim(leftDimX1, 5, leftDimX1, 112, 'Lăng 107', 'vertical');
         html += drawCadDim(leftDimX1, 112, leftDimX1, 192, 'Sân 80', 'vertical', '#f59e0b');
@@ -7569,9 +7810,9 @@
         html += drawCadDim(leftDimX1, 663, leftDimX1, 770, 'H4: 107', 'vertical');
         html += drawCadDim(leftDimX1, 770, leftDimX1, 800, '30', 'vertical', '#38bdf8');
         html += drawCadDim(leftDimX1, 800, leftDimX1, 907, 'H5: 107', 'vertical');
-        html += drawCadDim(leftDimX1, 907, leftDimX1, 985, 'Lối 78', 'vertical', '#10b981');
-        html += drawCadDim(leftDimX1, 985, leftDimX1, 1005, 'Thư 20', 'vertical', '#f59e0b');
-        html += drawCadDim(leftDimX1, 1005, leftDimX1, 1075, 'Cổng 70', 'vertical', '#10b981');
+        html += drawCadDim(leftDimX1, 907, leftDimX1, 937, '30', 'vertical', '#38bdf8');
+        html += drawCadDim(leftDimX1, 937, leftDimX1, 1044, 'H6: 107', 'vertical');
+        html += drawCadDim(leftDimX1, 1044, leftDimX1, 1075, '31', 'vertical', '#10b981');
         html += drawCadDim(leftDimX1, 1075, leftDimX1, 1095, '20', 'vertical');
         html += drawCadDim(leftDimX1, 1095, leftDimX1, 1100, '5', 'vertical');
 
@@ -7587,12 +7828,12 @@
         html += `
           <line x1="${siteWidth}" y1="0" x2="${rightDimX1 + 6}" y2="0" stroke="#475569" stroke-width="0.8" stroke-dasharray="2 2"/>
           <line x1="${siteWidth}" y1="192" x2="${rightDimX1 + 6}" y2="192" stroke="#475569" stroke-width="0.8" stroke-dasharray="2 2"/>
-          <line x1="${siteWidth}" y1="907" x2="${rightDimX1 + 6}" y2="907" stroke="#475569" stroke-width="0.8" stroke-dasharray="2 2"/>
+          <line x1="${siteWidth}" y1="1044" x2="${rightDimX1 + 6}" y2="1044" stroke="#475569" stroke-width="0.8" stroke-dasharray="2 2"/>
           <line x1="${siteWidth}" y1="${siteHeight}" x2="${rightDimX1 + 6}" y2="${siteHeight}" stroke="#475569" stroke-width="0.8" stroke-dasharray="2 2"/>
         `;
         html += drawCadDim(rightDimX1, 0, rightDimX1, 192, 'Lăng & Sân Lễ: 192cm', 'vertical', '#f59e0b');
-        html += drawCadDim(rightDimX1, 192, rightDimX1, 907, '5 Hàng Mộ Gia Tộc: 715cm', 'vertical', '#0ea5e9');
-        html += drawCadDim(rightDimX1, 907, rightDimX1, siteHeight, 'Cuốn Thư & Cổng: 193cm', 'vertical', '#10b981');
+        html += drawCadDim(rightDimX1, 192, rightDimX1, 1044, '6 Hàng Mộ Gia Tộc: 852cm', 'vertical', '#0ea5e9');
+        html += drawCadDim(rightDimX1, 1044, rightDimX1, siteHeight, 'Cổng:56', 'vertical', '#10b981');
 
         layer.innerHTML = html;
       }
@@ -7795,6 +8036,7 @@
         const isCon81 = (g.width === 81 && g.height === 127);
         let typeBadge = '<span style="color:#38bdf8;">Con</span>';
         if (g.type === 'ongba') typeBadge = '<span style="color:#34d399; font-weight:800;">Ông Bà</span>';
+        else if (g.type === 'monho') typeBadge = '<span style="color:#f472b6; font-weight:700;">Nhỏ</span>';
         else if (isCon81) typeBadge = '<span style="color:#fbbf24; font-weight:700;">Con 81</span>';
         else if (g.type === 'cho') typeBadge = '<span style="color:#c084fc;">Chờ</span>';
 
@@ -8306,56 +8548,56 @@
         const leftCluster = r.filter(g => (g.x + g.width/2) < cX);
         const rightCluster = r.filter(g => (g.x + g.width/2) >= cX);
 
-        // Cánh trái: Cặp cách nhau đúng 10cm theo mép đá
+        // Cánh trái: Giáp rào móng 5cm (X=37.5), khe cặp 10cm, hàng giữa cách 16cm
         if (leftCluster.length === 3) {
-          if (leftCluster[2].type === 'ongba' || leftCluster[2].width === 89) {
-            // Hàng 1: Mộ 01 (40.0), Mộ 02 (131.0, khe 10cm), Mộ Bà (273.5)
-            leftCluster[0].x = 40.0;
-            leftCluster[1].x = 131.0;
-            leftCluster[2].x = 273.5;
+          if (leftCluster[0].id === 'm_nho_goc' || leftCluster[0].width === 47) {
+            leftCluster[0].x = 37.5;
+            leftCluster[1].x = 108.5;
+            leftCluster[2].x = 179.5;
+          } else if (leftCluster[2].type === 'ongba' || leftCluster[2].width === 89) {
+            leftCluster[0].x = 37.5;
+            leftCluster[1].x = 128.5;
+            leftCluster[2].x = 270.5;
           } else if (leftCluster[0].width === 81) {
-            // Hàng 2: Mộ 07 (40.0), Mộ 08 (131.0, khe 10cm), Mộ 09 (281.5)
-            leftCluster[0].x = 40.0;
-            leftCluster[1].x = 131.0;
-            leftCluster[2].x = 281.5;
+            leftCluster[0].x = 37.5;
+            leftCluster[1].x = 128.5;
+            leftCluster[2].x = 278.5;
           } else {
-            // Hàng 3, 4: Mộ 13/19 (60.0), Mộ 14/20 (131.0, khe 10cm), Mộ 15/21 (301.5)
-            leftCluster[0].x = 60.0;
-            leftCluster[1].x = 131.0;
-            leftCluster[2].x = 301.5;
+            leftCluster[0].x = 37.5;
+            leftCluster[1].x = 108.5;
+            leftCluster[2].x = 298.5;
           }
         } else if (leftCluster.length === 2) {
-          // Hàng 5: Mộ 25 (60.0), Mộ 26 (131.0, khe 10cm)
-          leftCluster[0].x = 60.0;
-          leftCluster[1].x = 131.0;
-        } else if (leftCluster.length === 1) {
-          if (leftCluster[0].id === 'm_nho_goc') {
-            leftCluster[0].x = 40.0;
-          }
+          leftCluster[0].x = 37.5;
+          leftCluster[1].x = 108.5;
+        } else if (leftCluster.length === 1 && leftCluster[0].id === 'm_nho_goc') {
+          leftCluster[0].x = 37.5;
         }
 
-        // Cánh phải: Cặp cách nhau đúng 10cm theo mép đá
+        // Cánh phải: Mộ ngoài cùng sát rào móng 5cm (mép phải 697.5), giữa X=375.5
         if (rightCluster.length === 3) {
-          if (rightCluster[0].type === 'ongba' || rightCluster[0].width === 89) {
-            // Hàng 1: Mộ Ông (372.5, khe giữa 10cm), Mộ 05 (523.0), Mộ 06 (614.0, khe 10cm)
-            rightCluster[0].x = 372.5;
-            rightCluster[1].x = 523.0;
-            rightCluster[2].x = 614.0;
+          if (rightCluster[0].row === 6 || r[0].y >= 920) {
+            rightCluster[0].x = 494.5;
+            rightCluster[1].x = 565.5;
+            rightCluster[2].x = 636.5;
+          } else if (rightCluster[0].type === 'ongba' || rightCluster[0].width === 89) {
+            rightCluster[0].x = 375.5;
+            rightCluster[1].x = 525.5;
+            rightCluster[2].x = 616.5;
           } else if (rightCluster[0].width === 81) {
-            // Hàng 2: Mộ 10 (372.5, khe giữa 10cm), Mộ 11 (543.0), Mộ 12 (614.0, khe 10cm)
-            rightCluster[0].x = 372.5;
-            rightCluster[1].x = 543.0;
-            rightCluster[2].x = 614.0;
+            rightCluster[0].x = 375.5;
+            rightCluster[1].x = 565.5;
+            rightCluster[2].x = 636.5;
           } else {
-            // Hàng 3, 4: Mộ 16/22 (372.5, khe giữa 10cm), Mộ 17/23 (543.0), Mộ 18/24 (614.0, khe 10cm)
-            rightCluster[0].x = 372.5;
-            rightCluster[1].x = 543.0;
-            rightCluster[2].x = 614.0;
+            rightCluster[0].x = 375.5;
+            rightCluster[1].x = 565.5;
+            rightCluster[2].x = 636.5;
           }
         } else if (rightCluster.length === 2) {
-          // Hàng 5: Mộ 27 (543.0), Mộ 28 (614.0, khe 10cm)
-          rightCluster[0].x = 543.0;
-          rightCluster[1].x = 614.0;
+          rightCluster[0].x = 565.5;
+          rightCluster[1].x = 636.5;
+        } else if (rightCluster.length === 1) {
+          rightCluster[0].x = 636.5;
         }
       });
 
@@ -8367,28 +8609,26 @@
       saveState();
       graves.forEach(g => {
         if (g.row === 1) {
-          g.y = (g.type === 'ongba') ? 187.0 : 207.0; // Chân phẳng Y=334; Mộ Ông Bà (147cm) ở Y=187, cách lăng đúng 80cm làm sân lễ
+          g.y = (g.type === 'ongba') ? 192.0 : 212.0; // Chân phẳng Y=339; sân lễ 80cm (112..192)
         } else if (g.row === 2) {
-          if (g.id === 'm2_11' || g.id === 'm2_12') {
-            g.y = 384.0; // Đáy Y=491, cách Hàng 3 Y=521 đúng 30cm
-          } else {
-            g.y = 364.0; // 334 + 30cm cự ly đá
-          }
+          g.y = (g.id === 'm2_11' || g.id === 'm2_12') ? 389.0 : 369.0; // Chân phẳng Y=496
         } else if (g.row === 3) {
-          g.y = 521.0; // 491 + 30cm cự ly đá
+          g.y = 526.0;
         } else if (g.row === 4) {
-          g.y = 658.0; // 628 + 30cm cự ly đá
+          g.y = 663.0;
         } else if (g.row === 5) {
-          g.y = 795.0; // 765 + 30cm cự ly đá
+          g.y = 800.0;
         } else if (g.id === 'm_nho_goc') {
-          g.width = 50;
-          g.height = 80;
-          g.x = 40.0;
-          g.y = 990.0;
+          g.width = 47;
+          g.height = 89;
+          g.x = 37.5;
+          g.y = 955.0; // Chân dóng phẳng Y=1044
+        } else if (g.row === 6) {
+          g.y = 937.0; // Chân dóng phẳng Y=1044
         }
       });
       renderAll();
-      showToast('↕ Đã căn 5 hàng mộ cách đều nhau đúng 30cm (tính đá) theo bản vẽ PDF!');
+      showToast('↕ Đã căn 6 hàng mộ cách đều nhau đúng 30cm (tính đá) chuẩn quy hoạch!');
     }
 
     function autoFlareRow5() {
@@ -8713,10 +8953,10 @@
         fixedElements.cuonThu.x = cuonThu.x;
         fixedElements.cuonThu.y = 985;
         const drName = document.getElementById('titleBlockDrawingName');
-        if (drName) drName.textContent = 'BẢN VẼ: MẶT BẰNG QUY HOẠCH 32 ngôi mộ (7.35m × 11.00m)';
+        if (drName) drName.textContent = 'BẢN VẼ: MẶT BẰNG QUY HOẠCH 35 NGÔI MỘ (7.35m × 11.00m)';
         const prName = document.getElementById('titleBlockProjName');
         if (prName) prName.textContent = 'DỰ ÁN: QUY HOẠCH KHU LĂNG MỘ ĐÁ GIA TỘC (7.35m × 11.00m)';
-        showToast('Đã tải: ★ Mẫu Chuẩn PDF 2026 - 32 ngôi mộ (Từng Cặp Cách Nhau 10cm, Trục Thần Đạo 61.5cm)');
+        showToast('Đã tải: ★ Mẫu Chuẩn 35 Ngôi Mộ (Lòng 6.9m, Móng sát rào 5cm, Móng đôi +30cm)');
       } else if (key === 'preset735_old') {
         siteWidth = 735;
         siteHeight = 1100;
@@ -9750,162 +9990,164 @@
         rowsHtml += `
           <tr style="background:#fef3c7; font-weight:800;">
             <td style="text-align:center;">★</td>
-            <td style="color:#b45309;">LĂNG THỜ ĐÁ (KHÁM LỒI)</td>
-            <td style="text-align:center;">Chính Tâm Hậu</td>
-            <td style="text-align:center; font-family:'Consolas',monospace;">${ltCenterW} × ${ltCenterH}</td>
+            <td style="color:#b45309;">LĂNG THỜ (5.2m)</td>
+            <td style="text-align:center;">Tâm Hậu</td>
+            <td style="text-align:center; font-family:'Consolas',monospace;">${ltCenterW}×${ltCenterH}</td>
             <td style="text-align:center; font-weight:800; color:#b45309; font-family:'Consolas',monospace;">${ltMongW} × ${ltMongD}</td>
             <td style="text-align:center; font-family:'Consolas',monospace;">${ltMongX}</td>
             <td style="text-align:center; font-family:'Consolas',monospace;">0.0</td>
-            <td style="font-size:9.5px;">Móng lồi BTCT 165×130 | Dãy 40cm</td>
-            <td style="font-size:10px; font-weight:700; color:#0369a1;">BTCT Mác 250, đổ liền khối móng dãy</td>
+            <td style="font-size:8.1px;">Lồi 165×130 | Dãy 40cm</td>
+            <td style="font-size:8.1px; font-weight:700; color:#0369a1;">BTCT Mác 250, đổ liền dãy sau</td>
           </tr>
         `;
       } else {
         rowsHtml += `
           <tr style="background:#f8fafc; font-weight:800;">
             <td style="text-align:center;">★</td>
-            <td style="color:#0f172a;">LĂNG THỜ ĐÁ (CÁNH 5.20m)</td>
-            <td style="text-align:center;">Chính Tâm Hậu</td>
-            <td style="text-align:center; font-family:'Consolas',monospace;">${ltCenterW} × ${ltCenterH} (Khám)</td>
+            <td style="color:#0f172a;">LĂNG THỜ (5.2m)</td>
+            <td style="text-align:center;">Tâm Hậu</td>
+            <td style="text-align:center; font-family:'Consolas',monospace;">${ltCenterW}×${ltCenterH}</td>
             <td style="text-align:center; color:#0369a1; font-family:'Consolas',monospace;">${ltMongW} × ${ltMongD}</td>
             <td style="text-align:center; font-family:'Consolas',monospace;">${langTho.x.toFixed(1)}</td>
             <td style="text-align:center; font-family:'Consolas',monospace;">${langTho.y.toFixed(1)}</td>
-            <td style="font-size:9.5px;">Tựa rào đá sau Y=5cm | Cánh 520cm</td>
-            <td style="font-size:10px; color:#b45309;">Quý Tử (Lỗ Ban 38.8)</td>
+            <td style="font-size:8.1px;">Tựa rào Y=5 | Cánh 520cm</td>
+            <td style="font-size:8.2px; color:#b45309;">Cung QUÝ TỬ (Lỗ Ban 38.8)</td>
           </tr>
         `;
       }
 
       // 2. DÒNG ĐẶC BIỆT: CUỐN THƯ ĐÁ NGUYÊN KHỐI
+      const ibSheet = getInnerBounds();
       const ctDaW = cuonThu.width || 147;
       const ctDaH = cuonThu.height || 20;
       const ctMongW = cuonThu.mongWidth || 167;
       const ctMongH = cuonThu.mongHeight || 40;
       const ctMongX = cuonThu.mongX ? cuonThu.mongX.toFixed(1) : ((siteWidth - ctMongW)/2).toFixed(1);
       const ctMongY = cuonThu.mongY ? cuonThu.mongY.toFixed(1) : (cuonThu.y - 10).toFixed(1);
-      const ctDistLeft = (cuonThu.x - 25).toFixed(1);
-      const ctDistRight = (710 - (cuonThu.x + ctDaW)).toFixed(1);
+      const ctDistLeft = (cuonThu.x - ibSheet.leftInner).toFixed(1);
+      const ctDistRight = (ibSheet.rightInner - (cuonThu.x + ctDaW)).toFixed(1);
       if (isFound) {
         rowsHtml += `
           <tr style="background:#fef3c7; font-weight:800;">
             <td style="text-align:center;">★★</td>
-            <td style="color:#b45309;">CUỐN THƯ ĐÁ (147×20cm)</td>
+            <td style="color:#b45309;">CUỐN THƯ ĐÁ</td>
             <td style="text-align:center;">Trước Cổng</td>
-            <td style="text-align:center; font-family:'Consolas',monospace;">${ctDaW} × ${ctDaH}</td>
+            <td style="text-align:center; font-family:'Consolas',monospace;">${ctDaW}×${ctDaH}</td>
             <td style="text-align:center; font-weight:800; color:#b45309; font-family:'Consolas',monospace;">${ctMongW} × ${ctMongH}</td>
             <td style="text-align:center; font-family:'Consolas',monospace;">${ctMongX}</td>
             <td style="text-align:center; font-family:'Consolas',monospace;">${ctMongY}</td>
-            <td style="font-size:9.5px;">Vỉa móng 10cm mỗi bên (167×40)</td>
-            <td style="font-size:10px; font-weight:700; color:#0369a1;">BTCT Mác 250, sâu 50-70cm</td>
+            <td style="font-size:8.1px;">Vỉa 10cm mỗi bên (167×40)</td>
+            <td style="font-size:8.2px; font-weight:700; color:#0369a1;">BTCT Mác 250, sâu 50-70cm</td>
           </tr>
         `;
       } else {
         rowsHtml += `
           <tr style="background:#f8fafc; font-weight:800;">
             <td style="text-align:center;">★★</td>
-            <td style="color:#0f172a;">CUỐN THƯ ĐÁ (147×20cm)</td>
+            <td style="color:#0f172a;">CUỐN THƯ ĐÁ</td>
             <td style="text-align:center;">Trước Cổng</td>
-            <td style="text-align:center; font-family:'Consolas',monospace;">${ctDaW} × ${ctDaH}</td>
+            <td style="text-align:center; font-family:'Consolas',monospace;">${ctDaW}×${ctDaH}</td>
             <td style="text-align:center; color:#0369a1; font-family:'Consolas',monospace;">${ctMongW} × ${ctMongH}</td>
             <td style="text-align:center; font-family:'Consolas',monospace;">${cuonThu.x.toFixed(1)}</td>
             <td style="text-align:center; font-family:'Consolas',monospace;">${cuonThu.y.toFixed(1)}</td>
-            <td style="font-size:9.5px;">Tả: ${ctDistLeft}cm | Hữu: ${ctDistRight}cm</td>
-            <td style="font-size:10px; color:#b45309;">Vượng Đinh - Tiến Bảo</td>
+            <td style="font-size:8.2px;">Tả:${ctDistLeft} | Hữu:${ctDistRight}</td>
+            <td style="font-size:8.2px; color:#b45309;">Vượng Đinh - Tiến Bảo</td>
           </tr>
         `;
       }
 
-      // 3. TOÀN BỘ 32 ngôi mộ THEO THỰC TẾ
+      // 3. TOÀN BỘ 35 NGÔI MỘ THEO THỰC TẾ + MÓNG CHUNG CẶP ĐÔI
       const sorted = [...graves].sort((a,b) => {
         if (a.row !== b.row) return a.row - b.row;
         return a.x - b.x;
       });
+      const mongGroups = computeFoundationGroups(sorted);
+      const groupByMemberId = {};
+      mongGroups.forEach(grp => grp.members.forEach(m => { groupByMemberId[m.id] = grp; }));
 
       sorted.forEach((g, idx) => {
         const mongW = g.width + mongOffset * 2;
         const mongH = g.height + mongOffset * 2;
         const mongX = (g.x - mongOffset).toFixed(1);
         const mongY = (g.y - mongOffset).toFixed(1);
-        // Khoảng cách thực tế đến mép trong rào đá (Tả X = 25cm, Hữu X = 710cm)
-        const distLeft = (g.x - 25).toFixed(1);
-        const distRight = (710 - (g.x + g.width)).toFixed(1);
+        const distLeft = (g.x - ibSheet.leftInner).toFixed(1);
+        const distRight = (ibSheet.rightInner - (g.x + g.width)).toFixed(1);
 
-        let rowDesc = `Hàng ${g.row}`;
-        if (g.row === 1) rowDesc = g.type === 'ongba' ? (g.name.includes('BÀ') ? 'H1 (Mộ Bà)' : (g.name.includes('ÔNG') ? 'H1 (Mộ Ông)' : 'H1 (Mộ Ông/Bà)')) : 'H1 (Con)';
-        else if (g.row === 6 || g.id === 'm_nho_goc') rowDesc = 'Góc tiền tả';
+        const grp = groupByMemberId[g.id];
+        const mongDisplay = (grp && grp.isShared)
+          ? `${mongW}×${mongH} <span style="font-weight:600; color:#475569;">(${grp.width.toFixed(0)}×${grp.height.toFixed(0)} chung)</span>`
+          : `${mongW}×${mongH}`;
 
-        let phongThuy = 'Cung Quý Tử - Quan Lộc';
-        if (g.type === 'ongba') phongThuy = 'Thêm Đinh - Đại Cát (89×147)';
-        else if (g.width === 81) phongThuy = 'Tài Chí - Đăng Khoa (81×127)';
-        else if (g.width === 61) phongThuy = 'Quan Lộc - Quý Tử (61×107)';
-        else if (g.width === 50) phongThuy = 'Cung Vượng & Cung Đinh (50×81)';
+        let rowDesc = `H${g.row}`;
+        if (g.row === 1) rowDesc = g.type === 'ongba' ? (g.name.includes('BÀ') ? 'H1 (Mộ Bà)' : (g.name.includes('ÔNG') ? 'H1 (Mộ Ông)' : 'H1 (Ông/Bà)')) : 'H1 (Con)';
+        else if (g.id === 'm_nho_goc') rowDesc = 'H6 (Góc Tả)';
+        else if (g.row === 6) rowDesc = g.x < 367.5 ? 'H6 (Trái)' : 'H6 (Phải)';
 
+        const cl = calculateGraveClearances(g);
+        let noteSpec = '';
         if (isFound) {
-          // Bảng cho bản vẽ móng thi công
-          rowsHtml += `
-            <tr>
-              <td style="text-align:center; font-weight:700;">${idx + 1}</td>
-              <td style="font-weight:700;">${g.name}</td>
-              <td style="text-align:center;">${rowDesc}</td>
-              <td style="text-align:center; font-family:'Consolas',monospace;">${g.width} × ${g.height}</td>
-              <td style="text-align:center; font-weight:800; color:#b45309; font-family:'Consolas',monospace;">${mongW} × ${mongH}</td>
-              <td style="text-align:center; font-family:'Consolas',monospace;">${mongX}</td>
-              <td style="text-align:center; font-family:'Consolas',monospace;">${mongY}</td>
-              <td style="font-size:9.5px;">Vỉa móng 10cm mỗi bên (+20cm)</td>
-              <td style="font-size:10px; font-weight:600; color:#0369a1;">BTCT Mác 250, sâu 50-70cm</td>
-            </tr>
-          `;
+          noteSpec = (grp && grp.isShared)
+            ? `Móng ${grp.members.length === 3 ? 'bộ 3' : 'đôi'}: +${grp.totalOverhang.toFixed(0)}cm (${grp.width.toFixed(0)}×${grp.height.toFixed(0)})`
+            : 'Móng đơn (+20cm | vỉa 10cm)';
         } else {
-          rowsHtml += `
-            <tr>
-              <td style="text-align:center; font-weight:700;">${idx + 1}</td>
-              <td style="font-weight:700;">${g.name}</td>
-              <td style="text-align:center;">${rowDesc}</td>
-              <td style="text-align:center; font-weight:700; font-family:'Consolas',monospace;">${g.width} × ${g.height}</td>
-              <td style="text-align:center; color:#0369a1; font-family:'Consolas',monospace;">${mongW} × ${mongH}</td>
-              <td style="text-align:center; font-family:'Consolas',monospace;">${g.x.toFixed(1)}</td>
-              <td style="text-align:center; font-family:'Consolas',monospace;">${g.y.toFixed(1)}</td>
-              <td style="font-size:9.5px;">Tả: ${distLeft}cm | Hữu: ${distRight}cm</td>
-              <td style="font-size:10px;">${phongThuy}</td>
-            </tr>
-          `;
+          const lbW = getLoBanCung(g.width);
+          const lbL = getLoBanCung(g.height);
+          noteSpec = `${lbW.name} × ${lbL.name}`;
         }
+
+        const pairOrAxisInfo = isFound
+          ? `BTCT Mác 250 (50-70cm)`
+          : `Tả:${distLeft} | Hữu:${distRight}`;
+
+        rowsHtml += `
+          <tr>
+            <td style="text-align:center; font-weight:700;">${idx + 1}</td>
+            <td style="font-weight:800;">${g.name}</td>
+            <td style="text-align:center;">${rowDesc}</td>
+            <td style="text-align:center; font-weight:700; font-family:'Consolas',monospace;">${g.width}×${g.height}</td>
+            <td style="text-align:center; font-weight:700; color:${isFound ? '#b45309' : '#0369a1'}; font-family:'Consolas',monospace;">${mongDisplay}</td>
+            <td style="text-align:center; font-family:'Consolas',monospace; font-weight:700;">${isFound ? mongX : g.x.toFixed(1)}</td>
+            <td style="text-align:center; font-family:'Consolas',monospace; font-weight:700;">${isFound ? mongY : g.y.toFixed(1)}</td>
+            <td style="font-size:8.2px; font-family:'Consolas',monospace;">${pairOrAxisInfo}</td>
+            <td style="font-size:8.2px;">${noteSpec}</td>
+          </tr>
+        `;
       });
 
       const sheetTitle = isFound
-        ? 'BẢNG THỐNG KÊ MÓNG & BÊ TÔNG KHU LĂNG MỘ (7.35m × 11.00m)'
-        : 'BẢNG TỌA ĐỘ & THÔNG SỐ KỸ THUẬT KHU LĂNG MỘ ĐÁ GIA TỘC (7.35m × 11.00m)';
+        ? `BẢNG THỐNG KÊ TỌA ĐỘ MÓNG & BÊ TÔNG (${sorted.length} MỘ · 7.35m × 11.00m)`
+        : `BẢNG TỌA ĐỘ ĐỊNH VỊ & THÔNG SỐ THI CÔNG (${sorted.length} MỘ · LÒNG TRONG 6.90m)`;
 
-      const col4Header = isFound ? 'KÍCH THƯỚC ĐÁ' : 'KÍCH THƯỚC ĐÁ (cm)';
-      const col5Header = isFound ? 'KÍCH THƯỚC MÓNG (+20cm)' : 'KÍCH THƯỚC MÓNG (cm)';
-      const col6Header = isFound ? 'MÓNG X (cm)' : 'TỌA ĐỘ X (cm)';
-      const col7Header = isFound ? 'MÓNG Y (cm)' : 'TỌA ĐỘ Y (cm)';
-      const col8Header = isFound ? 'QUY CÁCH VỈA MÓNG' : 'CỰ LY TƯỜNG (cm)';
-      const col9Header = isFound ? 'KẾT CẤU BÊ TÔNG MÓNG' : 'CUNG PHONG THỦY (LỖ BAN)';
+      const col4Header = 'ĐÁ (cm)';
+      const col5Header = 'MÓNG ĐƠN / CHUNG';
+      const col6Header = isFound ? 'MÓNG X' : 'ĐÁ X (cm)';
+      const col7Header = isFound ? 'MÓNG Y' : 'ĐÁ Y (cm)';
+      const col8Header = isFound ? 'KẾT CẤU BÊ TÔNG MÓNG' : 'CỰ LY TƯỜNG TẢ-HỮU (cm)';
+      const col9Header = isFound ? 'QUY CÁCH ĐỔ MÓNG' : 'CUNG LỖ BAN (38.8cm)';
 
       container.innerHTML = `
         <div class="print-sheet-inner">
           <div style="display:flex; justify-content:space-between; align-items:baseline; flex-wrap:nowrap; border-bottom:1.5px solid #000; padding-bottom:2px; margin-bottom:4px;">
-            <div style="font-size:11.0px; font-weight:900; text-transform:uppercase; color:#000; letter-spacing:0.2px; white-space:nowrap; flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis;">
+            <div style="font-size:10.5px; font-weight:900; text-transform:uppercase; color:#000; letter-spacing:0.2px; white-space:nowrap; flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis;">
               ${sheetTitle}
             </div>
-            <div style="text-align:right; font-size:8.8px; white-space:nowrap; flex-shrink:0; margin-left:10px; color:#334155;">
-              <strong>Ngày lập:</strong> ${new Date().toLocaleDateString('vi-VN')} | <strong>Thiết kế:</strong> Thìn Đỗ (0888819957)
+            <div style="text-align:right; font-size:8.5px; white-space:nowrap; flex-shrink:0; margin-left:8px; color:#334155;">
+              <strong>Ngày:</strong> ${new Date().toLocaleDateString('vi-VN')} | <strong>Thiết kế:</strong> Thìn Đỗ (0888819957)
             </div>
           </div>
 
-          <table class="print-table" style="width:100%; border-collapse:collapse; font-size:8.4px; margin-bottom:6px;">
+          <table class="print-table" style="width:100%; border-collapse:collapse; margin-bottom:5px;">
             <thead>
               <tr style="background:#f1f5f9; border-top:1px solid #000; border-bottom:1px solid #000;">
-                <th style="padding:2px 3px; text-align:center; width:28px;">STT</th>
-                <th style="padding:2px 3px; text-align:left;">TÊN MỘ / CẤU KIỆN</th>
-                <th style="padding:2px 3px; text-align:center; width:65px;">VỊ TRÍ</th>
-                <th style="padding:2px 3px; text-align:center; width:85px;">${col4Header}</th>
-                <th style="padding:2px 3px; text-align:center; width:95px; color:#b45309;">${col5Header}</th>
-                <th style="padding:2px 3px; text-align:center; width:65px;">${col6Header}</th>
-                <th style="padding:2px 3px; text-align:center; width:65px;">${col7Header}</th>
-                <th style="padding:2px 3px; text-align:left;">${col8Header}</th>
-                <th style="padding:2px 3px; text-align:left;">${col9Header}</th>
+                <th style="width:26px; text-align:center;">STT</th>
+                <th style="width:72px; text-align:left;">MỘ / CẤU KIỆN</th>
+                <th style="width:62px; text-align:center;">VỊ TRÍ</th>
+                <th style="width:52px; text-align:center;">${col4Header}</th>
+                <th style="width:118px; text-align:center; color:#b45309;">${col5Header}</th>
+                <th style="width:46px; text-align:center;">${col6Header}</th>
+                <th style="width:46px; text-align:center;">${col7Header}</th>
+                <th style="width:118px; text-align:left;">${col8Header}</th>
+                <th style="text-align:left;">${col9Header}</th>
               </tr>
             </thead>
             <tbody>
@@ -9913,34 +10155,27 @@
             </tbody>
           </table>
 
-          <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; font-size:9.0px; border-top:1px dashed #94a3b8; padding-top:4px; margin-top:2px; line-height:1.26;">
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; font-size:8.4px; border-top:1px dashed #64748b; padding-top:4px; margin-top:2px; line-height:1.25;">
             <div>
-              <div style="font-weight:800; margin-bottom:2px; text-transform:uppercase; color:#0f172a; font-size:9.5px;">1. QUY CÁCH KẾT CẤU MÓNG THI CÔNG</div>
-              <div>• Dãy móng đằng lăng: <strong>rộng 40cm</strong> chạy suốt ngang 7.35m (Y = 0 đến Y = 40cm).</div>
-              <div>• Móng 2 bên: <strong>rộng 25cm</strong> (Trái: X = 0..25cm; Phải: X = 710..735cm).</div>
-              <div>• Móng trước mặt tiền cổng: <strong>rộng 30cm</strong> (Y = 1070 đến Y = 1100cm).</div>
-              <div>• Hệ cột cổng: <strong>2 Trụ Cổng Chính (30×30) & 2 Trụ Góc Tiền (30×30)</strong> vuông vắn vững chãi.</div>
-              <div>• Móng phần lồi lăng thờ: <strong>1.65m ngang × 1.30m sâu</strong> (tâm đối xứng X = 367.5cm).</div>
-              <div>• Móng cuốn thư: <strong>167cm × 40cm</strong>. Móng mộ: <strong>tăng 20cm so với đá</strong> (vỉa 10cm mỗi bên).</div>
-              <div>• Tường rào đá dựng thụt vào trong 5cm mỗi bên: Phủ bì đá <strong>7.25m × 10.90m</strong>, lọt lòng <strong>6.85m × 10.50m</strong>.</div>
+              <div style="font-weight:900; margin-bottom:1.5px; text-transform:uppercase; color:#0f172a; font-size:8.8px;">1. QUY CÁCH KẾT CẤU & MÓNG THI CÔNG</div>
+              <div>• Đất tổng thể: <strong>7.35m × 11.00m</strong>. Tường đá dày 20cm: Lòng trong ngang <strong>6.90m (X=22.5..712.5)</strong>, dọc <strong>10.50m</strong>.</div>
+              <div>• Giằng móng: Hậu <strong>40cm</strong>, 2 bên <strong>25cm</strong> (X=0..25 & 710..735), Tiền cổng <strong>30cm</strong> (Y=1070..1100).</div>
+              <div>• Hai dãy giáp tường: Mép móng cách mép trong rào đá <strong>5cm</strong> (X=27.5 & 707.5), đá cách rào <strong>15cm</strong>.</div>
+              <div>• Móng mộ: dài hơn đá <strong>20cm mỗi chiều</strong> (+10cm vỉa); cặp đôi khe 10cm đổ <strong>móng chung +30cm</strong>.</div>
+              <div>• Riêng 2 hàng giữa: Khe hở giữa đá <strong>16cm</strong> (X=359.5..375.5), tâm đối xứng <strong>X=367.5cm</strong>.</div>
             </div>
             <div>
-              <div style="font-weight:800; margin-bottom:2px; text-transform:uppercase; color:#0f172a; font-size:9.5px;">2. THÔNG SỐ VẬT LIỆU & LƯU Ý KỸ THUẬT</div>
-              <div>• Thân lăng thờ: dài 5.20m, khám lồi 150×107cm (Y = 5..112cm), cánh dày 25cm, tựa rào sau (Y = 5cm).</div>
-              <div>• Sân lễ bái trước lăng thờ: rộng chuẩn mực <strong>80.0cm</strong> (Y = 112..192cm).</div>
-              <div>• Cuốn thư đá nguyên khối: <strong>147cm × 20cm</strong> (X = 294..441, Y = 970..990).</div>
-              <div>• Hai Trục Thần Đạo song hành rộng <strong>61.5cm tối ưu</strong> (Tả: X = 212.0..273.5, Hữu: X = 461.5..523.0).</div>
-              <div>• Đường Trục Tim chính tâm đối xứng lăng mộ: <strong>X = 367.5cm</strong> chạy xuyên suốt toàn khu.</div>
-              <div>• Hai đoạn tường rào đá sau 2 bên cánh lăng: <strong>dài 102.5cm mỗi bên</strong> (dày 20cm).</div>
-              <div>• Bê tông móng: Mác 250 (đá 1x2, cát vàng, xi măng PCB40), đổ liền khối chống lún nứt.</div>
-              <div>• Thước Lỗ Ban áp dụng: 38.8cm âm trạch chuẩn mực.</div>
+              <div style="font-weight:900; margin-bottom:1.5px; text-transform:uppercase; color:#0f172a; font-size:8.8px;">2. BỐ TRÍ MỘ & THÔNG SỐ THI CÔNG CHUẨN</div>
+              <div>• Lăng thờ cánh <strong>5.20m</strong> (Khám 150×107cm, móng lồi 165×130cm), tựa rào hậu Y=5cm; Sân lễ <strong>80cm</strong>.</div>
+              <div>• Hàng 1–5 cách đều <strong>30cm đá</strong> (móng cách 10cm); tách 3 dãy bởi 2 <strong>Trục Thần Đạo</strong> (61..129cm).</div>
+              <div>• Hàng 6 ngang Cuốn Thư (147×20cm, móng 167×40cm): Trái <strong>Mộ Nhỏ + 2 mộ</strong>, Phải <strong>3 mộ</strong>, cách Cuốn Thư <strong>53.5cm</strong>.</div>
+              <div>• Bê tông móng Mác 250 (BTCT liền khối), Lỗ Ban âm trạch <strong>38.8cm</strong> toàn khu (<strong>${sorted.length} ngôi mộ</strong>).</div>
             </div>
           </div>
 
-          <div style="display:flex; justify-content:flex-end; margin-top:8px; padding:0 25px;">
-            <div style="text-align:right;">
-              <div style="font-weight:700; font-size:12.5px; color:#0f172a; font-family:'Times New Roman', serif; letter-spacing:0.3px;">Thiết kế: Thìn Đỗ (0888819957)</div>
-            </div>
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-top:4px; padding:0 10px;">
+            <div style="font-size:8.0px; color:#475569;"><em>Ghi chú: Tọa độ X, Y tính từ góc ngoài trên-trái (0, 0) khu đất; bản in vừa khít A4 Trang 1 (Sơ đồ) & Trang 2 (Bảng tọa độ).</em></div>
+            <div style="font-weight:800; font-size:10.5px; color:#0f172a; font-family:'Times New Roman', serif; white-space:nowrap;">Thiết kế: Thìn Đỗ (0888819957)</div>
           </div>
         </div>
       `;
@@ -10054,9 +10289,18 @@
         isFoundationMode = prevFoundationMode;
         showStoneGraves = prevShowStoneGraves;
         showGraveCoords = prevShowGraveCoords;
-      showAllLabels = prevShowAllLabels;
-      renderGraves();
-      renderCuonThu();
+        showAllLabels = prevShowAllLabels;
+        if (hatchPattern) {
+          hatchPattern.setAttribute('width', '8');
+          hatchPattern.setAttribute('height', '8');
+          while (hatchPattern.firstChild) hatchPattern.removeChild(hatchPattern.firstChild);
+          const rl = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+          rl.setAttribute('x1', '0'); rl.setAttribute('y1', '0'); rl.setAttribute('x2', '0'); rl.setAttribute('y2', '8');
+          rl.setAttribute('stroke', '#475569'); rl.setAttribute('stroke-width', '0.65');
+          hatchPattern.appendChild(rl);
+        }
+        renderGraves();
+        renderCuonThu();
         applyViewBox();
         renderAll();
       }
@@ -10084,10 +10328,7 @@
     }
 
     window.addEventListener('beforeprint', () => {
-      const techSheet = document.getElementById('printTechnicalSheet');
-      if (techSheet) {
-        renderPrintTechnicalSheet(isFoundationMode ? 'foundation' : 'full');
-      }
+      showAllLabels = true;
       currentZoom = 1.0;
       panOffset = { x: 0, y: 0 };
       onlySelectedDim = false; // BẮT BUỘC FALSE ĐỂ XUẤT ĐẦY ĐỦ MỌI KHOẢNG CÁCH CẤU KIỆN & CÁC TRỤC
@@ -10097,6 +10338,10 @@
       selectedGraveId = null;
       applyViewBox();
       renderAll();
+      const techSheet = document.getElementById('printTechnicalSheet');
+      if (techSheet) {
+        renderPrintTechnicalSheet(isFoundationMode ? 'foundation' : (document.body.classList.contains('print-mode-color-art') ? 'color_art' : 'full'));
+      }
     });
 
     function exportSVGVector() {
@@ -10169,11 +10414,12 @@
       csv += 'STT,Chỉ Tiêu Quy Hoạch,Giá Trị Kỹ Thuật,Đơn Vị,Đánh Giá Phong Thủy\n';
       csv += `1,Chiều rộng phủ bì,${(siteWidth/100).toFixed(2)},m,Đoạn tường trước và sau\n`;
       csv += `2,Chiều dài phủ bì,${(siteHeight/100).toFixed(2)},m,Đoạn tường tả và hữu\n`;
-      csv += `3,Kích thước lọt lòng,${((siteWidth - wallThickness*2)/100).toFixed(2)} × ${((siteHeight - wallThickness*2)/100).toFixed(2)},m,Diện tích sử dụng nội bộ\n`;
+      const _ibEx = getInnerBounds();
+      csv += `3,Kích thước lòng trong,${((_ibEx.rightInner - _ibEx.leftInner)/100).toFixed(2)} × ${((_ibEx.bottomInner - _ibEx.topInner)/100).toFixed(2)},m,Diện tích sử dụng nội bộ sau trừ rào\n`;
       csv += `4,Độ dày tường bao,${wallThickness},cm,Tường đá kín bao bọc tàng phong\n`;
-      csv += `5,Hành lang Trục Thần Đạo,61.5,cm,Lối đi xuyên suốt tụ khí\n`;
-      csv += `6,Mật độ xây dựng,${density.toFixed(1)},%,Chuẩn phong thủy âm trạch (Dưới 42%)\n`;
-      csv += `7,Tổng số ngôi mộ quy hoạch,${graves.length},Ngôi,Bố trí 5 hàng đối xứng\n\n`;
+      csv += `5,Hành lang Trục Thần Đạo,61..129,cm,Lối đi xuyên suốt tụ khí\n`;
+      csv += `6,Mật độ xây dựng,${density.toFixed(1)},%,Chuẩn phong thủy âm trạch\n`;
+      csv += `7,Tổng số ngôi mộ quy hoạch,${graves.length},Ngôi,Bố trí 6 hàng (35 ngôi)\n\n`;
 
       // BẢNG 2: DANH MỤC CHI TIẾT CÁC NGÔI MỘ
       csv += '=== BẢNG 2: BẢNG KÊ CHI TIẾT THÔNG SỐ TOÀN BỘ CÁC NGÔI MỘ ===\n';
@@ -10351,7 +10597,7 @@
             4. <strong>Khoảng trống dự phòng 1.7m:</strong> Phía cuối hai bên cuốn thư chừa lại khoảng đất trống rộng ~1.7m để dự phòng quy hoạch thêm hàng mộ cho các thế hệ tương lai.
           </p>
 
-          <h2>CHƯƠNG III: BẢNG TỔNG HỢP DANH MỤC THÔNG SỐ 32 ngôi mộ</h2>
+          <h2>CHƯƠNG III: BẢNG TỔNG HỢP DANH MỤC THÔNG SỐ ${graves.length} NGÔI MỘ</h2>
           <table>
             <thead>
               <tr>
@@ -10524,37 +10770,43 @@
       const issues = [];
       let passedCount = 0;
 
-      // 1. Kiểm tra thông thoáng khe trục tâm 10cm và 2 trục thần đạo tả hữu
+      const _ibChk = getInnerBounds();
+      // 1. Kiểm tra khe giữa 2 hàng giữa (16cm: X=359.5..375.5) không bị lấn đè
       let centerBlocked = false;
       graves.forEach(g => {
-        // Khe giữa trục tâm X: 362.5..372.5 không bị đè chéo
-        if (g.x < 372.5 && (g.x + g.width) > 362.5 && g.id !== 'm1_03' && g.id !== 'm1_04' && g.id !== 'm2_09' && g.id !== 'm2_10' && g.id !== 'm3_15' && g.id !== 'm3_16' && g.id !== 'm4_21' && g.id !== 'm4_22') {
+        if (g.x < 375.5 && (g.x + g.width) > 359.5) {
           centerBlocked = true;
-          issues.push(`⚠️ Cảnh báo: Ngôi ${g.name} đang lấn vào khe đối xứng trục tâm.`);
+          issues.push(`⚠️ Cảnh báo: Ngôi ${g.name} đang lấn vào khe giữa 16cm (359.5..375.5).`);
         }
       });
       if (!centerBlocked) passedCount++;
 
-      // 2. Kiểm tra khoảng hở lùi tường bao >= 20cm
+      // 2. Kiểm tra móng mộ cách mép trong tường rào đá >= 5cm (đá >= 15cm)
       let wallConflict = false;
       graves.forEach(g => {
-        if (g.x < wallThickness || (g.x + g.width) > (siteWidth - wallThickness) || g.y < wallThickness || (g.y + g.height) > (siteHeight - wallThickness)) {
+        const mL = g.x - mongOffset;
+        const mR = g.x + g.width + mongOffset;
+        const mT = g.y - mongOffset;
+        const mB = g.y + g.height + mongOffset;
+        if (mL < _ibChk.leftInner + 4.9 || mR > _ibChk.rightInner - 4.9 || mT < _ibChk.topInner || mB > _ibChk.bottomInner) {
           wallConflict = true;
-          issues.push(`❌ Lỗi: Ngôi ${g.name} chạm hoặc lấn vào tường bao khuôn viên đất.`);
+          issues.push(`❌ Lỗi: Móng ${g.name} vi phạm cự ly tối thiểu 5cm tới tường rào đá.`);
         }
       });
       if (!wallConflict) passedCount++;
 
-      // 3. Kiểm tra đè móng âm giữa các mộ
+      // 3. Kiểm tra xung đột móng âm ngoài nhóm cặp đôi/bộ 3 (cho phép gộp móng chung +30cm trong cùng 1 hàng)
       let mongConflict = false;
       for (let i = 0; i < graves.length; i++) {
         for (let j = i + 1; j < graves.length; j++) {
           const g1 = graves[i], g2 = graves[j];
+          const samePair = (g1.row === g2.row) && (Math.max(g1.x - (g2.x + g2.width), g2.x - (g1.x + g1.width)) <= mongOffset * 2);
+          if (samePair) continue; // Móng đôi / bộ 3 chung hợp lệ
           const m1X = g1.x - mongOffset, m1Y = g1.y - mongOffset, m1W = g1.width + mongOffset*2, m1H = g1.height + mongOffset*2;
           const m2X = g2.x - mongOffset, m2Y = g2.y - mongOffset, m2W = g2.width + mongOffset*2, m2H = g2.height + mongOffset*2;
           if (m1X < m2X + m2W && m1X + m1W > m2X && m1Y < m2Y + m2H && m1Y + m1H > m2Y) {
             mongConflict = true;
-            issues.push(`⚠️ Cảnh báo móng âm: Móng của ${g1.name} và ${g2.name} đang chạm đè lên nhau.`);
+            issues.push(`⚠️ Cảnh báo móng âm: Móng của ${g1.name} và ${g2.name} đang chạm đè ngoài cặp đôi.`);
           }
         }
       }
@@ -10663,14 +10915,15 @@
         const mongH = g.height + mongOffset * 2;
         const isSel = (g.id === selectedGraveId);
 
-        let pairGap = '10cm';
-        if (g.id === 'm_nho_goc') pairGap = 'Góc 20cm';
+        const _grpM = computeFoundationGroups(sorted).find(gr => gr.members.some(m => m.id === g.id));
+        let pairGap = (_grpM && _grpM.isShared) ? (`${_grpM.width.toFixed(0)}×${_grpM.height.toFixed(0)} chung`) : 'Móng đơn';
+        if (g.id === 'm_nho_goc') pairGap = 'Đơn (cách rào 5cm)';
 
         let phongThuy = 'Cung Quý Tử - Quan Lộc';
         if (g.type === 'ongba') phongThuy = 'Thêm Đinh - Đại Cát (89×147)';
         else if (g.width === 81) phongThuy = 'Tài Chí - Đăng Khoa (81×127)';
         else if (g.width === 61) phongThuy = 'Quan Lộc - Quý Tử (61×107)';
-        else if (g.width === 50) phongThuy = 'Nạp Âm Tiền Trạch (50×80)';
+        else if (g.width === 47) phongThuy = 'Cung Vượng - Đại Cát (47×89)';
 
         html += `
           <tr style="cursor:pointer; background:${isSel ? 'rgba(14, 165, 233, 0.22)' : 'transparent'}; transition:background 0.15s ease;"
@@ -10762,13 +11015,32 @@
           startSpotlight(true);
         }
       }
-      // Tự động tải Mẫu Chuẩn PDF 2026 (32 ngôi mộ, từng cặp cách nhau đúng 10cm, Trục Thần Đạo 61.5cm)
+      // Tự động tải Mẫu Chuẩn 35 Ngôi Mộ (Lòng trong 6.90m, móng sát rào 5cm, giữa 16cm)
       loadPreset('preset2026_pdf');
 
       applyViewBox();
       updateSidebarToggleUI();
       renderAll();
-      showToast('★ Lăng Mộ Đá Hoàng Gia · 29 Mộ · Trục Thần Đạo 61.5cm sẵn sàng');
+      if (window.location.search.includes('printmode=')) {
+        const pm = window.location.search.includes('printmode=foundation') ? 'foundation'
+                 : (window.location.search.includes('printmode=color_art') ? 'color_art' : 'full');
+        showAllLabels = true;
+        onlySelectedDim = false;
+        showGraveCoords = false;
+        showSacredAxis = true;
+        showSiteDims = true;
+        selectedGraveId = null;
+        isFoundationMode = (pm === 'foundation');
+        showStoneGraves = !isFoundationMode;
+        if (pm === 'color_art') document.body.classList.add('print-mode-color-art');
+        currentZoom = 1.0;
+        panOffset = { x: 0, y: 0 };
+        applyViewBox();
+        renderAll();
+        renderPrintTechnicalSheet(pm);
+      } else {
+        showToast('★ Lăng Mộ Đá Hoàng Gia · 35 Ngôi Mộ · Lòng Trong 6.90m sẵn sàng');
+      }
       if (typeof initClippyAssistant === 'function') initClippyAssistant();
       // Mặc định thu nhỏ Kẹp Giấy để giao diện thoáng
       if (typeof minimizeClippyAssistant === 'function') minimizeClippyAssistant();
@@ -11690,11 +11962,11 @@
         if (!isMeasureMode || !g) return false;
 
         if (currentMeasureType === 'wall') {
-          // Đo nhanh cự ly ra rào đá thụt 5cm (Tả X=25, Hữu X=710, Tiền Y=1075, Lăng Y=112)
-          const distTa = Math.max(0, g.x - 25);
-          const distHuu = Math.max(0, 710 - (g.x + g.width));
-          const distTien = Math.max(0, 1075 - (g.y + g.height));
-          const distHau = (g.row === 1) ? Math.max(0, g.y - 112) : Math.max(0, g.y - 25);
+          const _ibSm = getInnerBounds();
+          const distTa = Math.max(0, g.x - _ibSm.leftInner);
+          const distHuu = Math.max(0, _ibSm.rightInner - (g.x + g.width));
+          const distTien = Math.max(0, _ibSm.bottomInner - (g.y + g.height));
+          const distHau = (g.row === 1) ? Math.max(0, g.y - 112) : Math.max(0, g.y - _ibSm.topInner);
 
           // Cập nhật hiển thị kết quả
           const distEl = document.getElementById('calibratorDist');
@@ -11708,7 +11980,7 @@
             lbEl.className = `loban-badge ${lb.isGood ? 'loban-good' : 'loban-bad'}`;
           }
           // Vẽ 4 tia đo ra tường
-          measurePoint1 = { x: 25, y: g.y + g.height/2 };
+          measurePoint1 = { x: _ibSm.leftInner, y: g.y + g.height/2 };
           measurePoint2 = { x: g.x, y: g.y + g.height/2 };
           updateMeasure(measurePoint1, measurePoint2, true);
           showToast(`📐 Cự ly ${g.name}: Cách rào Tả ${distTa.toFixed(1)}cm, rào Hữu ${distHuu.toFixed(1)}cm`);
@@ -11795,7 +12067,7 @@
         graves.forEach(g => { graveArea += (g.width * g.height) / 10000; });
         const langArea = (520 * 107) / 10000;
         const cuonThuArea = (147 * 20) / 10000;
-        const wallArea = (725 * 1090 - 685 * 1050) / 10000; // Tường đá dày 20cm
+        const wallArea = (730 * 1090 - 690 * 1050) / 10000; // Tường đá dày 20cm (Lòng trong 6.90m)
         const totalStoneArea = graveArea + langArea + cuonThuArea + wallArea;
 
         // Ước tính thể tích đá khối và tải trọng
@@ -11838,10 +12110,10 @@
         const auditItems = [
           { name: 'Khu đất phủ bì móng', val: 735, desc: 'Chiều rộng đất (7.35m)' },
           { name: 'Khu đất chiều dài', val: 1100, desc: 'Chiều dài đất (11.00m)' },
-          { name: 'Phủ bì rào đá ngang', val: 725, desc: 'Rào đá thụt 5cm mỗi bên' },
-          { name: 'Phủ bì rào đá dọc', val: 1090, desc: 'Rào đá thụt 5cm mỗi bên' },
-          { name: 'Lọt lòng rào đá ngang', val: 685, desc: 'Lọt lòng trong tường đá' },
-          { name: 'Lọt lòng rào đá dọc', val: 1050, desc: 'Lọt lòng dọc tường đá' },
+          { name: 'Phủ bì rào đá ngang', val: 730, desc: 'Rào đá cân giữa móng 25cm (thụt 2.5cm)' },
+          { name: 'Phủ bì rào đá dọc', val: 1090, desc: 'Rào đá thụt 5cm sau/trước' },
+          { name: 'Lòng trong rào đá ngang', val: 690, desc: 'Bề ngang sử dụng còn 6.90m' },
+          { name: 'Lòng trong rào đá dọc', val: 1050, desc: 'Lòng trong dọc tường đá' },
           { name: 'Lăng thờ khám giữa lồi', val: 107, desc: 'Chiều sâu khám lồi lăng chính' },
           { name: 'Lăng thờ khám giữa rộng', val: 150, desc: 'Chiều rộng khám lăng' },
           { name: 'Tổng thân lăng thờ', val: 520, desc: 'Tổng chiều dài thân lăng' },
@@ -12207,8 +12479,9 @@
       const w = g.width || 0, h = g.height || 0;
       const lbW = (typeof getLoBanCung === 'function') ? getLoBanCung(w) : { name: '—', isGood: true };
       const lbH = (typeof getLoBanCung === 'function') ? getLoBanCung(h) : { name: '—', isGood: true };
-      const distL = Math.max(0, (g.x || 0) - 25).toFixed(1);
-      const distR = Math.max(0, 710 - ((g.x || 0) + w)).toFixed(1);
+      const _ibIns = getInnerBounds();
+      const distL = Math.max(0, (g.x || 0) - _ibIns.leftInner).toFixed(1);
+      const distR = Math.max(0, _ibIns.rightInner - ((g.x || 0) + w)).toFixed(1);
       const distT = Math.max(0, (g.y || 0) - 112).toFixed(1);
       const distB = Math.max(0, 1075 - ((g.y || 0) + h)).toFixed(1);
 
