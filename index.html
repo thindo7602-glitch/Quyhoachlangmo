@@ -4168,25 +4168,24 @@
       .print-table {
         width: 100% !important;
         border-collapse: collapse !important;
-        table-layout: fixed !important;
+        table-layout: auto !important;
       }
 
       .print-table th,
       .print-table td {
-        border: 0.8px solid #1e293b !important;
-        padding: 1.8px 2.6px !important;
+        border: 0.9px solid #1e293b !important;
+        padding: 2.8px 2px !important;
         color: #000000 !important;
-        line-height: 1.15 !important;
-        font-size: 8.4px !important;
+        line-height: 1.24 !important;
+        font-size: 13px !important;
         white-space: nowrap !important;
-        overflow: hidden !important;
-        text-overflow: ellipsis !important;
       }
 
       .print-table th {
-        background-color: #f1f5f9 !important;
+        background-color: #e2e8f0 !important;
         font-weight: 800 !important;
-        font-size: 8.3px !important;
+        font-size: 11px !important;
+        padding: 4px 2px !important;
       }
     }
   </style>
@@ -10853,7 +10852,7 @@
             <td style="text-align:center; font-family:'Consolas',monospace;">${ltMongX}</td>
             <td style="text-align:center; font-family:'Consolas',monospace;">${ltMongY}</td>
             <td style="font-size:8.1px;">Lồi 165×130 | Dãy 40cm</td>
-            <td style="font-size:8.1px; font-weight:700; color:#0369a1;">BTCT Mác 250, đổ liền dãy sau</td>
+            <td style="font-weight:700; color:#0369a1;">BTCT M250</td>
           </tr>
         `;
       } else {
@@ -10863,11 +10862,11 @@
             <td style="color:#0f172a;">LĂNG THỜ 5.2M</td>
             <td style="text-align:center;">Tâm Hậu</td>
             <td style="text-align:center; font-family:'Consolas',monospace;">${ltCenterW}×${ltCenterH}</td>
-            <td style="text-align:center; color:#0369a1; font-family:'Consolas',monospace;">${ltMongW} × ${ltMongD}</td>
+            <td style="text-align:center; color:#0369a1; font-family:'Consolas',monospace;">${ltMongW}×${ltMongD}</td>
             <td style="text-align:center; font-family:'Consolas',monospace;">${langTho.x.toFixed(1)}</td>
             <td style="text-align:center; font-family:'Consolas',monospace;">${toGateY(langTho.y, ltCenterH).toFixed(1)}</td>
-            <td style="font-size:8.1px;">Tựa rào Y=5 | Cánh 520cm</td>
-            <td style="font-size:8.2px; color:#b45309;">Cung QUÝ TỬ (Lỗ Ban 38.8)</td>
+            <td>Y=5 | Cánh 520</td>
+            <td style="color:#b45309;">Quý Tử</td>
           </tr>
         `;
       }
@@ -10887,13 +10886,13 @@
           <tr style="background:#fef3c7; font-weight:800;">
             <td style="text-align:center;">★★</td>
             <td style="color:#b45309;">CUỐN THƯ ĐÁ</td>
-            <td style="text-align:center;">Trước Cổng</td>
+            <td style="text-align:center;">Cổng</td>
             <td style="text-align:center; font-family:'Consolas',monospace;">${ctDaW}×${ctDaH}</td>
-            <td style="text-align:center; font-weight:800; color:#b45309; font-family:'Consolas',monospace;">${ctMongW} × ${ctMongH}</td>
+            <td style="text-align:center; font-weight:800; color:#b45309; font-family:'Consolas',monospace;">${ctMongW}×${ctMongH}</td>
             <td style="text-align:center; font-family:'Consolas',monospace;">${ctMongX}</td>
             <td style="text-align:center; font-family:'Consolas',monospace;">${ctMongY}</td>
-            <td style="font-size:8.1px;">Vỉa 10cm (167×40cm)</td>
-            <td style="font-size:8.2px; font-weight:700; color:#0369a1;">BTCT Mác 250, sâu 50-70cm</td>
+            <td>Vỉa 10 (167×40)</td>
+            <td style="font-weight:700; color:#0369a1;">M250 (50-70)</td>
           </tr>
         `;
       } else {
@@ -10901,13 +10900,13 @@
           <tr style="background:#f8fafc; font-weight:800;">
             <td style="text-align:center;">★★</td>
             <td style="color:#0f172a;">CUỐN THƯ ĐÁ</td>
-            <td style="text-align:center;">Trước Cổng</td>
+            <td style="text-align:center;">Cổng</td>
             <td style="text-align:center; font-family:'Consolas',monospace;">${ctDaW}×${ctDaH}</td>
-            <td style="text-align:center; color:#0369a1; font-family:'Consolas',monospace;">${ctMongW} × ${ctMongH}</td>
+            <td style="text-align:center; color:#0369a1; font-family:'Consolas',monospace;">${ctMongW}×${ctMongH}</td>
             <td style="text-align:center; font-family:'Consolas',monospace;">${cuonThu.x.toFixed(1)}</td>
             <td style="text-align:center; font-family:'Consolas',monospace;">${toGateY(cuonThu.y, ctDaH).toFixed(1)}</td>
-            <td style="font-size:8.2px;">Tả:${ctDistLeft} | Hữu:${ctDistRight}</td>
-            <td style="font-size:8.2px; color:#b45309;">Vượng Đinh - Tiến Bảo</td>
+            <td>${ctDistLeft} | ${ctDistRight}</td>
+            <td style="color:#b45309;">Vượng-Tiến Bảo</td>
           </tr>
         `;
       }
@@ -10939,34 +10938,34 @@
         const mongDisplay = _mdS.noMong
           ? '<span style="color:#64748b;">—</span>'
           : ((grp && grp.isShared)
-            ? `${mongW}×${mongH} <span style="font-weight:600; color:#475569;">(${grp.width.toFixed(0)}×${grp.height.toFixed(0)} chung)</span>`
+            ? `${mongW}×${mongH} <span style="font-weight:600; color:#475569;">(${grp.width.toFixed(0)})</span>`
             : `${mongW}×${mongH}`);
 
         let rowDesc = `H${g.row}`;
-        if (g.row === 1) rowDesc = g.type === 'ongba' ? (g.name.includes('BÀ') ? 'H1 (Mộ Bà)' : (g.name.includes('ÔNG') ? 'H1 (Mộ Ông)' : 'H1 (Ông/Bà)')) : 'H1 (Con)';
-        else if (g.id === 'm_nho_goc') rowDesc = 'H6 (Góc Tả)';
-        else if (g.row === 6) rowDesc = g.x < 367.5 ? 'H6 (Trái)' : 'H6 (Phải)';
+        if (g.row === 1) rowDesc = g.type === 'ongba' ? (g.name.includes('BÀ') ? 'H1(Bà)' : (g.name.includes('ÔNG') ? 'H1(Ông)' : 'H1(Ô/B)')) : 'H1(Con)';
+        else if (g.id === 'm_nho_goc') rowDesc = 'H6(Tả)';
+        else if (g.row === 6) rowDesc = g.x < 367.5 ? 'H6(Trái)' : 'H6(Phải)';
 
         let noteSpec = '';
         if (isFound) {
           if (_mdS.noMong) {
-            noteSpec = 'Không móng | Cách trước 7cm';
+            noteSpec = 'Trước 7cm';
           } else if (_mdS.tier === 'vault90') {
-            noteSpec = _isLoneV90 ? 'Hố 55×87 | 4 thành 20cm' : 'Hố 55×87 | Thành 20 | Giữa 30';
+            noteSpec = _isLoneV90 ? '4 thành 20' : 'T.20 | G.30';
           } else {
             noteSpec = (grp && grp.isShared)
-              ? `Móng ${grp.members.length === 3 ? 'bộ 3' : 'đôi'}: ${grp.width.toFixed(0)}×${grp.height.toFixed(0)} (+20)`
-              : 'Móng đơn (+20cm | vỉa 10cm)';
+              ? `Đôi ${grp.width.toFixed(0)}×${grp.height.toFixed(0)}`
+              : 'Đơn (+20)';
           }
         } else {
-          const lbW = getLoBanCung(g.width);
-          const lbL = getLoBanCung(g.height);
-          noteSpec = `${lbW.name} × ${lbL.name}`;
+          const lbW = getLoBanCung(g.width).name.replace('Cung ', '').replace(' (Cát)', '');
+          const lbL = getLoBanCung(g.height).name.replace('Cung ', '').replace(' (Cát)', '');
+          noteSpec = `${lbW}×${lbL}`;
         }
 
         const pairOrAxisInfo = isFound
-          ? (_mdS.noMong ? 'Đặt nền tự nhiên' : (_mdS.isVault ? `Hố ${_mdS.pitW}×${_mdS.pitH} • BTCT Mác 250` : 'BTCT Mác 250'))
-          : (g.id === 'm_nho_goc' ? `Tả:5 | Tiền:7 | M28:10` : `Tả:${distLeft} | Hữu:${distRight}`);
+          ? (_mdS.noMong ? 'Nền tự nhiên' : (_mdS.isVault ? `${_mdS.pitW}×${_mdS.pitH} • M250` : 'BTCT M250'))
+          : (g.id === 'm_nho_goc' ? `T:5 | M28:10` : `${distLeft} | ${distRight}`);
 
         rowsHtml += `
           <tr>
@@ -10977,45 +10976,45 @@
             <td style="text-align:center; font-weight:700; color:${isFound ? '#b45309' : '#0369a1'}; font-family:'Consolas',monospace;">${mongDisplay}</td>
             <td style="text-align:center; font-family:'Consolas',monospace; font-weight:700;">${isFound ? mongX : g.x.toFixed(1)}</td>
             <td style="text-align:center; font-family:'Consolas',monospace; font-weight:700;">${isFound ? mongY : toGateY(g.y, g.height).toFixed(1)}</td>
-            <td style="font-size:8.2px; font-family:'Consolas',monospace;">${pairOrAxisInfo}</td>
-            <td style="font-size:8.2px;">${noteSpec}</td>
+            <td style="font-family:'Consolas',monospace;">${pairOrAxisInfo}</td>
+            <td>${noteSpec}</td>
           </tr>
         `;
       });
 
       const sheetTitle = isFound
-        ? `BẢNG THỐNG KÊ TỌA ĐỘ MÓNG & BÊ TÔNG (${sorted.length} MỘ · 7.35m × 11.00m)`
-        : `BẢNG TỌA ĐỘ ĐỊNH VỊ & THÔNG SỐ THI CÔNG (${sorted.length} MỘ · LÒNG TRONG 6.80m)`;
+        ? `BẢNG TỌA ĐỘ MÓNG & BÊ TÔNG (${sorted.length} MỘ · 7.35×11m)`
+        : `BẢNG TỌA ĐỘ ĐỊNH VỊ (${sorted.length} MỘ · LÒNG TRONG 6.80M)`;
 
       const col4Header = 'ĐÁ (cm)';
-      const col5Header = 'MÓNG ĐƠN / CHUNG';
-      const col6Header = isFound ? 'MÓNG X' : 'ĐÁ X (cm)';
-      const col7Header = isFound ? 'MÓNG Y' : 'ĐÁ Y (cm)';
-      const col8Header = isFound ? 'KẾT CẤU BÊ TÔNG MÓNG' : 'CỰ LY TƯỜNG TẢ-HỮU (cm)';
-      const col9Header = isFound ? 'QUY CÁCH ĐỔ MÓNG' : 'CUNG LỖ BAN (38.8cm)';
+      const col5Header = 'MÓNG (cm)';
+      const col6Header = isFound ? 'MÓNG X' : 'ĐÁ X';
+      const col7Header = isFound ? 'MÓNG Y' : 'ĐÁ Y';
+      const col8Header = isFound ? 'KẾT CẤU MÓNG' : 'TẢ - HỮU (cm)';
+      const col9Header = isFound ? 'QUY CÁCH MÓNG' : 'LỖ BAN (38.8)';
 
       container.innerHTML = `
         <div class="print-sheet-inner">
-          <div style="display:flex; justify-content:space-between; align-items:baseline; flex-wrap:nowrap; border-bottom:1.5px solid #000; padding-bottom:2px; margin-bottom:4px;">
-            <div style="font-size:10.5px; font-weight:900; text-transform:uppercase; color:#000; letter-spacing:0.2px; white-space:nowrap; flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis;">
+          <div style="display:flex; justify-content:space-between; align-items:baseline; flex-wrap:nowrap; border-bottom:2px solid #000; padding-bottom:4px; margin-bottom:6px;">
+            <div style="font-size:13.5px; font-weight:900; text-transform:uppercase; color:#000; letter-spacing:0.1px; white-space:nowrap; flex:1; min-width:0;">
               ${sheetTitle}
             </div>
-            <div style="text-align:right; font-size:8.5px; white-space:nowrap; flex-shrink:0; margin-left:8px; color:#334155;">
+            <div style="text-align:right; font-size:11.5px; white-space:nowrap; flex-shrink:0; margin-left:10px; color:#334155;">
               <strong>Ngày:</strong> ${new Date().toLocaleDateString('vi-VN')} | <strong>Thiết kế:</strong> Thìn Đỗ (0888819957)
             </div>
           </div>
 
-          <table class="print-table" style="width:100%; border-collapse:collapse; margin-bottom:5px;">
+          <table class="print-table" style="width:100%; border-collapse:collapse; margin-bottom:8px;">
             <thead>
-              <tr style="background:#f1f5f9; border-top:1px solid #000; border-bottom:1px solid #000;">
-                <th style="width:26px; text-align:center;">STT</th>
-                <th style="width:72px; text-align:left;">MỘ / CẤU KIỆN</th>
-                <th style="width:62px; text-align:center;">VỊ TRÍ</th>
-                <th style="width:52px; text-align:center;">${col4Header}</th>
-                <th style="width:118px; text-align:center; color:#b45309;">${col5Header}</th>
-                <th style="width:46px; text-align:center;">${col6Header}</th>
-                <th style="width:46px; text-align:center;">${col7Header}</th>
-                <th style="width:118px; text-align:left;">${col8Header}</th>
+              <tr style="background:#e2e8f0; border-top:1.5px solid #000; border-bottom:1.5px solid #000;">
+                <th style="text-align:center;">STT</th>
+                <th style="text-align:left;">MỘ / CẤU KIỆN</th>
+                <th style="text-align:center;">VỊ TRÍ</th>
+                <th style="text-align:center;">${col4Header}</th>
+                <th style="text-align:center; color:#b45309;">${col5Header}</th>
+                <th style="text-align:center;">${col6Header}</th>
+                <th style="text-align:center;">${col7Header}</th>
+                <th style="text-align:left;">${col8Header}</th>
                 <th style="text-align:left;">${col9Header}</th>
               </tr>
             </thead>
@@ -11024,16 +11023,16 @@
             </tbody>
           </table>
 
-          <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; font-size:8.4px; border-top:1px dashed #64748b; padding-top:4px; margin-top:2px; line-height:1.25;">
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; font-size:11.2px; border-top:1.5px dashed #64748b; padding-top:6px; margin-top:4px; line-height:1.35;">
             <div>
-              <div style="font-weight:900; margin-bottom:1.5px; text-transform:uppercase; color:#0f172a; font-size:8.8px;">1. QUY CÁCH KẾT CẤU & MÓNG THI CÔNG</div>
+              <div style="font-weight:900; margin-bottom:2px; text-transform:uppercase; color:#0f172a; font-size:11.8px;">1. QUY CÁCH KẾT CẤU & MÓNG THI CÔNG</div>
               <div>• Đất tổng thể: <strong>7.35m × 11.00m</strong>. Tường đá dày 20cm: Lòng trong ngang còn <strong>6.80m (X=27.5..707.5)</strong>, dọc <strong>10.50m</strong>.</div>
               <div>• Hai bên trục dọc: Móng mộ ngoài cùng cách mép trong tường rào <strong>5cm</strong> (X=32.5 & 702.5).</div>
               <div>• <strong>Mộ Ông Bà & Mộ 01–08</strong>: Giữ nguyên đá 89×147 / 81×127 & móng (+20cm; giữa H1–H2 khe 16cm).</div>
               <div>• <strong>Mộ 09–31 (23 mộ quy hoạch)</strong>: Đá <strong>61×107cm</strong> đặt cân trên móng chung từng cặp <strong>180×127cm</strong> (90×127/mộ; tường 20, giữa 30, hố <strong>55×87cm</strong>; M27 đơn 95×127).</div>
             </div>
             <div>
-              <div style="font-weight:900; margin-bottom:1.5px; text-transform:uppercase; color:#0f172a; font-size:8.8px;">2. BỐ TRÍ MỘ & THÔNG SỐ THI CÔNG CHUẨN</div>
+              <div style="font-weight:900; margin-bottom:2px; text-transform:uppercase; color:#0f172a; font-size:11.8px;">2. BỐ TRÍ MỘ & THÔNG SỐ THI CÔNG CHUẨN</div>
               <div>• Lăng thờ cánh <strong>5.20m</strong> (Khám 150×107cm, móng lồi 165×130cm), tựa rào hậu Y=5cm; Sân lễ <strong>80cm</strong>.</div>
               <div>• <strong>Trục Thần Đạo (H3–H4)</strong>: Móng <strong>65cm</strong> / Đá <strong>99cm</strong> đối xứng; H5 gồm cặp <strong>23–24</strong>, cặp <strong>25–26</strong>, lẻ <strong>M27</strong>.</div>
               <div>• <strong>H6 quanh Cuốn Thư</strong>: <strong>Mộ Nhỏ</strong> (47×89) không vẽ móng, cách tường trước <strong>7cm</strong>, cách móng M28 <strong>10cm</strong>; cặp <strong>28–29</strong> & cặp <strong>30–31</strong>.</div>
@@ -11041,9 +11040,9 @@
             </div>
           </div>
 
-          <div style="display:flex; justify-content:space-between; align-items:center; margin-top:4px; padding:0 10px;">
-            <div style="font-size:8.0px; color:#475569;"><em>Ghi chú: Quy ước trục X tính từ trái sang phải (0→735cm), trục Y tính từ cổng vào lăng (0→1100cm, mép gần cổng); bản in vừa khít A4 Trang 1 (Sơ đồ) & Trang 2 (Bảng tọa độ).</em></div>
-            <div style="font-weight:800; font-size:10.5px; color:#0f172a; font-family:'Times New Roman', serif; white-space:nowrap;">Thiết kế: Thìn Đỗ (0888819957)</div>
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-top:6px; padding:0 4px;">
+            <div style="font-size:10.5px; color:#475569;"><em>Ghi chú: Quy ước trục X tính từ trái sang phải (0→735cm), trục Y tính từ cổng vào lăng (0→1100cm, mép gần cổng); bản in vừa khít A4 Trang 1 (Sơ đồ) & Trang 2 (Bảng tọa độ).</em></div>
+            <div style="font-weight:800; font-size:13px; color:#0f172a; font-family:'Times New Roman', serif; white-space:nowrap; margin-left:8px;">Thiết kế: Thìn Đỗ (0888819957)</div>
           </div>
         </div>
       `;
