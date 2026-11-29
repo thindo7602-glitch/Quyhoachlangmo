@@ -7187,6 +7187,30 @@
           `;
       }
 
+      // 2 BỒN HOA 50×50cm Ở 2 GÓC TƯỜNG TRÊN ĐẰNG LĂNG
+      const planters = [
+        { id: 'bonHoaTa', x: ib.leftInner, y: ib.topInner, label: 'TẢ' },
+        { id: 'bonHoaHuu', x: ib.rightInner - 50, y: ib.topInner, label: 'HỮU' }
+      ];
+      planters.forEach(p => {
+        const cx = p.x + 25;
+        const cy = p.y + 25;
+        html += `
+          <g id="${p.id}" opacity="${wallOpacity}">
+            <title>BỒN HOA GÓC TƯỜNG TRÊN ${p.label} (50×50cm)</title>
+            <rect x="${p.x}" y="${p.y}" width="50" height="50" fill="#1e293b" stroke="#10b981" stroke-width="1.6" rx="2"/>
+            <rect x="${p.x + 5}" y="${p.y + 5}" width="40" height="40" fill="#064e3b" stroke="#34d399" stroke-width="0.9" rx="1.5"/>
+            <circle cx="${cx}" cy="${cy}" r="12" fill="rgba(16,185,129,0.28)" stroke="#34d399" stroke-width="0.9" stroke-dasharray="2 1.5"/>
+            <circle cx="${cx}" cy="${cy}" r="5.5" fill="#10b981" opacity="0.85"/>
+            <circle cx="${cx - 7}" cy="${cy - 6}" r="3.2" fill="#34d399" opacity="0.8"/>
+            <circle cx="${cx + 7}" cy="${cy - 6}" r="3.2" fill="#34d399" opacity="0.8"/>
+            <circle cx="${cx - 7}" cy="${cy + 6}" r="3.2" fill="#34d399" opacity="0.8"/>
+            <circle cx="${cx + 7}" cy="${cy + 6}" r="3.2" fill="#34d399" opacity="0.8"/>
+            <text x="${cx}" y="${p.y + 47}" fill="#a7f3d0" font-size="6.2" font-weight="800" text-anchor="middle">BỒN HOA 50×50</text>
+          </g>
+        `;
+      });
+
       // 5. KHU SÂN LỄ TRƯỚC LĂNG THỜ: ĐÚNG 80cm (Y = 112..192cm)
       const frontLtY = lt.y + lt.height; // 5 + 107 = 112cm
       const sanLeDepth = 80; // Chuẩn 80cm (Y = 112..192)
