@@ -4181,6 +4181,19 @@
         white-space: nowrap !important;
       }
 
+      .print-table td.col-loban {
+        font-size: 8.5px !important;
+        line-height: 1.2 !important;
+        white-space: normal !important;
+        padding: 2px 4px !important;
+        text-align: left !important;
+      }
+
+      .print-table th.col-loban-th {
+        font-size: 10px !important;
+        white-space: nowrap !important;
+      }
+
       .print-table th {
         background-color: #e2e8f0 !important;
         font-weight: 800 !important;
@@ -10821,6 +10834,31 @@
     // =====================================================================
     // TRANG 2 BẢN VẼ: BẢNG TỔNG HỢP THÔNG SỐ KỸ THUẬT & TỌA ĐỘ ĐỊNH VỊ 32 ngôi mộ
     // =====================================================================
+    function getLoBanDetailedInfo(valCm) {
+      if (isNaN(valCm) || valCm <= 0) return { cung: '—', yNghia: '', isGood: true };
+      const L = 38.8;
+      const pos = ((valCm % L) + L) % L;
+      const cungIdx = Math.floor(pos / 3.88);
+      const subIdx = Math.floor((pos % 3.88) / 0.97);
+
+      const table = [
+        { cung: 'Đinh', isGood: true, subs: ['Phúc Tinh', 'Cập Đệ', 'Tài Vượng', 'Đăng Khoa'] },
+        { cung: 'Hại', isGood: false, subs: ['Khẩu Thiệt', 'Bệnh Lâm', 'Tử Tuyệt', 'Tai Chí'] },
+        { cung: 'Vượng', isGood: true, subs: ['Thiên Đức', 'Hỷ Sự', 'Tiến Bảo', 'Thêm Phúc'] },
+        { cung: 'Khổ', isGood: false, subs: ['Thất Thoát', 'Quan Quỷ', 'Kiếp Tài', 'Vô Tự'] },
+        { cung: 'Nghĩa', isGood: true, subs: ['Đại Cát', 'Tài Vượng', 'Ích Lợi', 'Thiên Khôi'] },
+        { cung: 'Quan', isGood: true, subs: ['Phú Quý', 'Tiến Bảo', 'Hoạnh Tài', 'Thuận Khoa'] },
+        { cung: 'Tử', isGood: false, subs: ['Ly Hương', 'Tử Biệt', 'Thoát Đinh', 'Thất Tài'] },
+        { cung: 'Hưng', isGood: true, subs: ['Đăng Khoa', 'Quý Tử', 'Thêm Đinh', 'Hưng Vượng'] },
+        { cung: 'Thất', isGood: false, subs: ['Cô Quả', 'Lao Chấp', 'Công Sự', 'Thoát Tài'] },
+        { cung: 'Tài', isGood: true, subs: ['Nghinh Phúc', 'Lục Hợp', 'Tiến Bảo', 'Tài Đức'] }
+      ];
+
+      const item = table[cungIdx] || table[0];
+      const yNghia = item.subs[Math.min(3, Math.max(0, subIdx))] || item.subs[0];
+      return { cung: item.cung, yNghia: yNghia, isGood: item.isGood };
+    }
+
     function renderPrintTechnicalSheet(mode = 'full') {
       const container = document.getElementById('printTechnicalSheet');
       if (!container) return;
@@ -10866,7 +10904,10 @@
             <td style="text-align:center; font-family:'Consolas',monospace;">${langTho.x.toFixed(1)}</td>
             <td style="text-align:center; font-family:'Consolas',monospace;">${toGateY(langTho.y, ltCenterH).toFixed(1)}</td>
             <td>Y=5 | Cánh 520</td>
-            <td style="color:#b45309;">Quý Tử</td>
+            <td class="col-loban" style="color:#b45309;">
+              <div><strong>Khám 150×107:</strong> Cung Tài (Lục Hợp) • Cung Hưng (Thêm Đinh)</div>
+              <div><strong>Cánh 520cm:</strong> Cung Nghĩa (Thiên Khôi) - Đại Cát</div>
+            </td>
           </tr>
         `;
       }
@@ -10906,7 +10947,10 @@
             <td style="text-align:center; font-family:'Consolas',monospace;">${cuonThu.x.toFixed(1)}</td>
             <td style="text-align:center; font-family:'Consolas',monospace;">${toGateY(cuonThu.y, ctDaH).toFixed(1)}</td>
             <td>${ctDistLeft} | ${ctDistRight}</td>
-            <td style="color:#b45309;">Vượng-Tiến Bảo</td>
+            <td class="col-loban" style="color:#b45309;">
+              <div><strong>Thân 147×20:</strong> Cung Hưng (Hưng Vượng) • Cung Quan (Thuận Khoa)</div>
+              <div><strong>Đế 167×40:</strong> Cung Vượng (Tiến Bảo) • Cung Đinh (Phúc Tinh)</div>
+            </td>
           </tr>
         `;
       }
@@ -10958,9 +11002,12 @@
               : 'Đơn (+20)';
           }
         } else {
-          const lbW = getLoBanCung(g.width).name.replace('Cung ', '').replace(' (Cát)', '');
-          const lbL = getLoBanCung(g.height).name.replace('Cung ', '').replace(' (Cát)', '');
-          noteSpec = `${lbW}×${lbL}`;
+          const dW = getLoBanDetailedInfo(g.width);
+          const dH = getLoBanDetailedInfo(g.height);
+          noteSpec = `
+            <div><span style="color:#475569;">Rộng ${g.width}cm:</span> <strong style="color:${dW.isGood ? '#b45309' : '#dc2626'};">Cung ${dW.cung} (${dW.yNghia})</strong></div>
+            <div><span style="color:#475569;">Dài ${g.height}cm:</span> <strong style="color:${dH.isGood ? '#b45309' : '#dc2626'};">Cung ${dH.cung} (${dH.yNghia})</strong></div>
+          `;
         }
 
         const pairOrAxisInfo = isFound
@@ -10977,7 +11024,7 @@
             <td style="text-align:center; font-family:'Consolas',monospace; font-weight:700;">${isFound ? mongX : g.x.toFixed(1)}</td>
             <td style="text-align:center; font-family:'Consolas',monospace; font-weight:700;">${isFound ? mongY : toGateY(g.y, g.height).toFixed(1)}</td>
             <td style="font-family:'Consolas',monospace;">${pairOrAxisInfo}</td>
-            <td>${noteSpec}</td>
+            <td class="${isFound ? '' : 'col-loban'}">${noteSpec}</td>
           </tr>
         `;
       });
@@ -11015,7 +11062,7 @@
                 <th style="text-align:center;">${col6Header}</th>
                 <th style="text-align:center;">${col7Header}</th>
                 <th style="text-align:left;">${col8Header}</th>
-                <th style="text-align:left;">${col9Header}</th>
+                <th class="${isFound ? '' : 'col-loban-th'}" style="text-align:left;">${col9Header}</th>
               </tr>
             </thead>
             <tbody>
