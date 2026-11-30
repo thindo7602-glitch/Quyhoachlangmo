@@ -2960,15 +2960,15 @@
         fill: #78350f !important;
       }
 
-      /* TRANG 2: BẢNG THỐNG KÊ KỸ THUẬT THI CÔNG CHI TIẾT */
+      /* TRANG 2 & TRANG 3: BẢNG THỐNG KÊ KỸ THUẬT THI CÔNG CHI TIẾT */
       .print-technical-sheet {
         display: block !important;
         page-break-before: always !important;
         break-before: page !important;
-        page-break-after: avoid !important;
-        break-after: avoid !important;
-        page-break-inside: avoid !important;
-        break-inside: avoid !important;
+        page-break-after: auto !important;
+        break-after: auto !important;
+        page-break-inside: auto !important;
+        break-inside: auto !important;
         width: 100% !important;
         max-width: 200mm !important;
         margin: 0 auto !important;
@@ -2976,33 +2976,47 @@
         background: #ffffff !important;
         color: #000000 !important;
         font-family: 'Times New Roman', 'Arial', serif !important;
-        padding: 2.5mm 4mm !important;
+        padding: 2.5mm 3mm !important;
       }
 
       .print-sheet-inner {
-        page-break-inside: avoid !important;
-        break-inside: avoid !important;
+        page-break-inside: auto !important;
+        break-inside: auto !important;
       }
 
       .print-table {
         border-collapse: collapse !important;
         width: 100% !important;
+        table-layout: fixed !important;
+        page-break-inside: auto !important;
+        break-inside: auto !important;
+      }
+
+      .print-table thead {
+        display: table-header-group !important;
+      }
+
+      .print-table tbody tr {
         page-break-inside: avoid !important;
         break-inside: avoid !important;
       }
 
       .print-table th,
       .print-table td {
-        border: 1px solid #000000 !important;
-        padding: 2.0px 3.2px !important;
+        border: 0.9px solid #1e293b !important;
+        padding: 2.5px 3px !important;
         color: #000000 !important;
-        line-height: 1.18 !important;
-        font-size: 9.0px !important;
+        line-height: 1.22 !important;
+        font-size: 9.2px !important;
+        white-space: normal !important;
+        word-wrap: break-word !important;
+        overflow-wrap: break-word !important;
       }
 
       .print-table th {
         background-color: #f1f5f9 !important;
         font-weight: 800 !important;
+        font-size: 8.5px !important;
       }
     }
 
@@ -4144,54 +4158,68 @@
         width: 200mm !important;
         max-width: 200mm !important;
         height: auto !important;
-        max-height: 285mm !important;
-        overflow: hidden !important;
+        max-height: none !important;
+        overflow: visible !important;
         margin: 0 auto !important;
-        padding: 2mm 3mm !important;
+        padding: 2.5mm 3mm !important;
         box-sizing: border-box !important;
         page-break-before: always !important;
         break-before: page !important;
-        page-break-after: avoid !important;
-        break-after: avoid !important;
-        page-break-inside: avoid !important;
-        break-inside: avoid !important;
+        page-break-after: auto !important;
+        break-after: auto !important;
+        page-break-inside: auto !important;
+        break-inside: auto !important;
         background: #ffffff !important;
         color: #000000 !important;
         font-family: 'Times New Roman', serif !important;
       }
 
       .print-sheet-inner {
-        page-break-inside: avoid !important;
-        break-inside: avoid !important;
+        page-break-inside: auto !important;
+        break-inside: auto !important;
       }
 
       .print-table {
         width: 100% !important;
         border-collapse: collapse !important;
-        table-layout: auto !important;
+        table-layout: fixed !important;
+        page-break-inside: auto !important;
+        break-inside: auto !important;
+      }
+
+      .print-table thead {
+        display: table-header-group !important;
+      }
+
+      .print-table tbody tr {
+        page-break-inside: avoid !important;
+        break-inside: avoid !important;
       }
 
       .print-table th,
       .print-table td {
         border: 0.9px solid #1e293b !important;
-        padding: 2.8px 2px !important;
+        padding: 3px 2.5px !important;
         color: #000000 !important;
         line-height: 1.24 !important;
-        font-size: 13px !important;
-        white-space: nowrap !important;
+        font-size: 9.2px !important;
+        white-space: normal !important;
+        word-wrap: break-word !important;
+        overflow-wrap: break-word !important;
+        vertical-align: middle !important;
       }
 
       .print-table td.col-loban {
-        font-size: 8.5px !important;
-        line-height: 1.2 !important;
+        font-size: 8.2px !important;
+        line-height: 1.22 !important;
         white-space: normal !important;
-        padding: 2px 4px !important;
+        padding: 2.5px 3.5px !important;
         text-align: left !important;
       }
 
       .print-table th.col-loban-th {
-        font-size: 9.5px !important;
-        white-space: nowrap !important;
+        font-size: 8.5px !important;
+        white-space: normal !important;
       }
 
       .print-table tbody tr:nth-child(even) {
@@ -4201,8 +4229,15 @@
       .print-table th {
         background-color: #e2e8f0 !important;
         font-weight: 800 !important;
-        font-size: 11px !important;
-        padding: 4px 2px !important;
+        font-size: 8.5px !important;
+        line-height: 1.18 !important;
+        padding: 3.5px 2px !important;
+        white-space: normal !important;
+      }
+
+      .print-footer-notes {
+        page-break-inside: avoid !important;
+        break-inside: avoid !important;
       }
     }
   </style>
@@ -11047,16 +11082,27 @@
 
       container.innerHTML = `
         <div class="print-sheet-inner">
-          <div style="display:flex; justify-content:space-between; align-items:baseline; flex-wrap:nowrap; border-bottom:2px solid #000; padding-bottom:4px; margin-bottom:6px;">
-            <div style="font-size:13.5px; font-weight:900; text-transform:uppercase; color:#000; letter-spacing:0.1px; white-space:nowrap; flex:1; min-width:0;">
+          <div style="display:flex; justify-content:space-between; align-items:baseline; flex-wrap:nowrap; gap:8px; border-bottom:2px solid #000; padding-bottom:4px; margin-bottom:6px;">
+            <div style="font-size:11.2px; font-weight:900; text-transform:uppercase; color:#000; letter-spacing:0.1px; white-space:nowrap;">
               ${sheetTitle}
             </div>
-            <div style="text-align:right; font-size:11.5px; white-space:nowrap; flex-shrink:0; margin-left:10px; color:#334155;">
+            <div style="text-align:right; font-size:10px; white-space:nowrap; flex-shrink:0; color:#334155;">
               <strong>Ngày:</strong> ${new Date().toLocaleDateString('vi-VN')} | <strong>Thiết kế:</strong> Thìn Đỗ (0888819957)
             </div>
           </div>
 
-          <table class="print-table" style="width:100%; border-collapse:collapse; margin-bottom:8px;">
+          <table class="print-table" style="width:100%; border-collapse:collapse; margin-bottom:8px; table-layout:fixed;">
+            <colgroup>
+              <col style="width:4%;">
+              <col style="width:12.5%;">
+              <col style="width:9.5%;">
+              <col style="width:8.5%;">
+              <col style="width:9.5%;">
+              <col style="width:8.5%;">
+              <col style="width:8.5%;">
+              <col style="width:14%;">
+              <col style="width:25%;">
+            </colgroup>
             <thead>
               <tr style="background:#e2e8f0; border-top:1.5px solid #000; border-bottom:1.5px solid #000;">
                 <th style="text-align:center;">STT</th>
@@ -11075,7 +11121,8 @@
             </tbody>
           </table>
 
-          <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; font-size:11.2px; border-top:1.5px dashed #64748b; padding-top:6px; margin-top:4px; line-height:1.35;">
+          <div class="print-footer-notes">
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; font-size:10.2px; border-top:1.5px dashed #64748b; padding-top:6px; margin-top:4px; line-height:1.35;">
             <div>
               <div style="font-weight:900; margin-bottom:2px; text-transform:uppercase; color:#0f172a; font-size:11.8px;">1. QUY CÁCH KẾT CẤU & MÓNG THI CÔNG</div>
               <div>• Đất tổng thể: <strong>7.35m × 11.00m</strong>. Tường đá dày 20cm: Lòng trong ngang còn <strong>6.80m (X=27.5..707.5)</strong>, dọc <strong>10.50m</strong>.</div>
@@ -11093,8 +11140,9 @@
           </div>
 
           <div style="display:flex; justify-content:space-between; align-items:center; margin-top:6px; padding:0 4px;">
-            <div style="font-size:10.5px; color:#475569;"><em>Ghi chú: Quy ước gốc tọa độ (0, 0) tại góc trên bên trái; trục X tính từ trái sang phải (0→735cm, lấy tại góc trên trái cấu kiện), trục Y tính từ trên xuống dưới (0→1100cm, lấy tại góc dưới phải cấu kiện); bản in vừa khít A4 Trang 1 (Sơ đồ) & Trang 2 (Bảng tọa độ).</em></div>
-            <div style="font-weight:800; font-size:13px; color:#0f172a; font-family:'Times New Roman', serif; white-space:nowrap; margin-left:8px;">Thiết kế: Thìn Đỗ (0888819957)</div>
+            <div style="font-size:9.8px; color:#475569;"><em>Ghi chú: Quy ước gốc tọa độ (0, 0) tại góc trên bên trái; trục X tính từ trái sang phải (0→735cm, lấy tại góc trên trái cấu kiện), trục Y tính từ trên xuống dưới (0→1100cm, lấy tại góc dưới phải cấu kiện); hồ sơ in chuẩn A4 gồm Trang 1 (Bản vẽ CAD 1:50) và Trang 2–3 (Bảng tọa độ & thông số kỹ thuật đầy đủ ${sorted.length} ngôi mộ).</em></div>
+            <div style="font-weight:800; font-size:12px; color:#0f172a; font-family:'Times New Roman', serif; white-space:nowrap; margin-left:8px;">Thiết kế: Thìn Đỗ (0888819957)</div>
+          </div>
           </div>
         </div>
       `;
