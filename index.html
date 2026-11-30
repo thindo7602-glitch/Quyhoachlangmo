@@ -4190,8 +4190,12 @@
       }
 
       .print-table th.col-loban-th {
-        font-size: 10px !important;
+        font-size: 9.5px !important;
         white-space: nowrap !important;
+      }
+
+      .print-table tbody tr:nth-child(even) {
+        background-color: #f8fafc !important;
       }
 
       .print-table th {
@@ -10884,27 +10888,27 @@
         rowsHtml += `
           <tr style="background:#fef3c7; font-weight:800;">
             <td style="text-align:center;">★</td>
-            <td style="color:#b45309;">LĂNG THỜ 5.2M</td>
-            <td style="text-align:center;">Tâm Hậu</td>
-            <td style="text-align:center; font-family:'Consolas',monospace;">${ltCenterW}×${ltCenterH}</td>
+            <td style="color:#b45309;">LĂNG THỜ 5.20M</td>
+            <td style="text-align:center;">Chính Tâm Hậu</td>
+            <td style="text-align:center; font-family:'Consolas',monospace;">${ltCenterW} × ${ltCenterH}</td>
             <td style="text-align:center; font-weight:800; color:#b45309; font-family:'Consolas',monospace;">${ltMongW} × ${ltMongD}</td>
             <td style="text-align:center; font-family:'Consolas',monospace;">${ltMongX}</td>
             <td style="text-align:center; font-family:'Consolas',monospace;">${ltMongY}</td>
-            <td style="font-size:8.1px;">Lồi 165×130 | Dãy 40cm</td>
-            <td style="font-weight:700; color:#0369a1;">BTCT M250</td>
+            <td style="font-size:8.5px;">Móng lồi 165×130 | Dãy 40cm</td>
+            <td style="font-weight:700; color:#0369a1; font-size:8.5px;">Bê tông cốt thép Mác 250</td>
           </tr>
         `;
       } else {
         rowsHtml += `
-          <tr style="background:#f8fafc; font-weight:800;">
+          <tr style="background:#f1f5f9; font-weight:800;">
             <td style="text-align:center;">★</td>
-            <td style="color:#0f172a;">LĂNG THỜ 5.2M</td>
-            <td style="text-align:center;">Tâm Hậu</td>
-            <td style="text-align:center; font-family:'Consolas',monospace;">${ltCenterW}×${ltCenterH}</td>
-            <td style="text-align:center; color:#0369a1; font-family:'Consolas',monospace;">${ltMongW}×${ltMongD}</td>
+            <td style="color:#0f172a;">LĂNG THỜ 5.20M</td>
+            <td style="text-align:center;">Chính Tâm Hậu</td>
+            <td style="text-align:center; font-family:'Consolas',monospace;">${ltCenterW} × ${ltCenterH}</td>
+            <td style="text-align:center; color:#0369a1; font-family:'Consolas',monospace;">${ltMongW} × ${ltMongD}</td>
             <td style="text-align:center; font-family:'Consolas',monospace;">${langTho.x.toFixed(1)}</td>
             <td style="text-align:center; font-family:'Consolas',monospace;">${toBottomRightY(langTho.y, ltCenterH).toFixed(1)}</td>
-            <td>Y=5 | Cánh 520</td>
+            <td style="font-size:8.5px;">Cách hậu 5cm | Cánh 520cm</td>
             <td class="col-loban" style="color:#b45309;">
               <div><strong>Khám 150×107:</strong> Cung Tài (Lục Hợp) • Cung Hưng (Thêm Đinh)</div>
               <div><strong>Cánh 520cm:</strong> Cung Nghĩa (Thiên Khôi) - Đại Cát</div>
@@ -10928,26 +10932,26 @@
           <tr style="background:#fef3c7; font-weight:800;">
             <td style="text-align:center;">★★</td>
             <td style="color:#b45309;">CUỐN THƯ ĐÁ</td>
-            <td style="text-align:center;">Cổng</td>
-            <td style="text-align:center; font-family:'Consolas',monospace;">${ctDaW}×${ctDaH}</td>
-            <td style="text-align:center; font-weight:800; color:#b45309; font-family:'Consolas',monospace;">${ctMongW}×${ctMongH}</td>
+            <td style="text-align:center;">Trước Cổng</td>
+            <td style="text-align:center; font-family:'Consolas',monospace;">${ctDaW} × ${ctDaH}</td>
+            <td style="text-align:center; font-weight:800; color:#b45309; font-family:'Consolas',monospace;">${ctMongW} × ${ctMongH}</td>
             <td style="text-align:center; font-family:'Consolas',monospace;">${ctMongX}</td>
             <td style="text-align:center; font-family:'Consolas',monospace;">${ctMongY}</td>
-            <td>Vỉa 10 (167×40)</td>
-            <td style="font-weight:700; color:#0369a1;">M250 (50-70)</td>
+            <td style="font-size:8.5px;">Vỉa móng 10cm (167×40)</td>
+            <td style="font-weight:700; color:#0369a1; font-size:8.5px;">Bê tông Mác 250 (Sâu 50–70cm)</td>
           </tr>
         `;
       } else {
         rowsHtml += `
-          <tr style="background:#f8fafc; font-weight:800;">
+          <tr style="background:#f1f5f9; font-weight:800;">
             <td style="text-align:center;">★★</td>
             <td style="color:#0f172a;">CUỐN THƯ ĐÁ</td>
-            <td style="text-align:center;">Cổng</td>
-            <td style="text-align:center; font-family:'Consolas',monospace;">${ctDaW}×${ctDaH}</td>
-            <td style="text-align:center; color:#0369a1; font-family:'Consolas',monospace;">${ctMongW}×${ctMongH}</td>
+            <td style="text-align:center;">Trước Cổng</td>
+            <td style="text-align:center; font-family:'Consolas',monospace;">${ctDaW} × ${ctDaH}</td>
+            <td style="text-align:center; color:#0369a1; font-family:'Consolas',monospace;">${ctMongW} × ${ctMongH}</td>
             <td style="text-align:center; font-family:'Consolas',monospace;">${cuonThu.x.toFixed(1)}</td>
             <td style="text-align:center; font-family:'Consolas',monospace;">${toBottomRightY(cuonThu.y, ctDaH).toFixed(1)}</td>
-            <td>${ctDistLeft} | ${ctDistRight}</td>
+            <td style="font-size:8.5px; font-family:'Consolas',monospace;">Tả: ${ctDistLeft} | Hữu: ${ctDistRight}</td>
             <td class="col-loban" style="color:#b45309;">
               <div><strong>Thân 147×20:</strong> Cung Hưng (Hưng Vượng) • Cung Quan (Thuận Khoa)</div>
               <div><strong>Đế 167×40:</strong> Cung Vượng (Tiến Bảo) • Cung Đinh (Phúc Tinh)</div>
@@ -10986,21 +10990,21 @@
             ? `${mongW}×${mongH} <span style="font-weight:600; color:#475569;">(${grp.width.toFixed(0)})</span>`
             : `${mongW}×${mongH}`);
 
-        let rowDesc = `H${g.row}`;
-        if (g.row === 1) rowDesc = g.type === 'ongba' ? (g.name.includes('BÀ') ? 'H1(Bà)' : (g.name.includes('ÔNG') ? 'H1(Ông)' : 'H1(Ô/B)')) : 'H1(Con)';
-        else if (g.id === 'm_nho_goc') rowDesc = 'H6(Tả)';
-        else if (g.row === 6) rowDesc = g.x < 367.5 ? 'H6(Trái)' : 'H6(Phải)';
+        let rowDesc = `Hàng ${g.row}`;
+        if (g.row === 1) rowDesc = g.type === 'ongba' ? (g.name.includes('BÀ') ? 'Hàng 1 (Bà)' : (g.name.includes('ÔNG') ? 'Hàng 1 (Ông)' : 'Hàng 1 (Ông/Bà)')) : 'Hàng 1 (Con)';
+        else if (g.id === 'm_nho_goc') rowDesc = 'Hàng 6 (Góc Tả)';
+        else if (g.row === 6) rowDesc = g.x < 367.5 ? 'Hàng 6 (Trái)' : 'Hàng 6 (Phải)';
 
         let noteSpec = '';
         if (isFound) {
           if (_mdS.noMong) {
-            noteSpec = 'Trước 7cm';
+            noteSpec = 'Cách tường trước 7cm';
           } else if (_mdS.tier === 'vault90') {
-            noteSpec = _isLoneV90 ? '4 thành 20' : 'T.20 | G.30';
+            noteSpec = _isLoneV90 ? 'Móng đơn 4 thành 20cm' : 'Thành 20cm | Giữa 30cm';
           } else {
             noteSpec = (grp && grp.isShared)
-              ? `Đôi ${grp.width.toFixed(0)}×${grp.height.toFixed(0)}`
-              : 'Đơn (+20)';
+              ? `Móng đôi ${grp.width.toFixed(0)}×${grp.height.toFixed(0)}cm`
+              : 'Móng đơn (+20cm)';
           }
         } else {
           const dW = getLoBanDetailedInfo(g.width);
@@ -11012,8 +11016,8 @@
         }
 
         const pairOrAxisInfo = isFound
-          ? (_mdS.noMong ? 'Nền tự nhiên' : (_mdS.isVault ? `${_mdS.pitW}×${_mdS.pitH} • M250` : 'BTCT M250'))
-          : (g.id === 'm_nho_goc' ? `T:5 | M28:10` : `${distLeft} | ${distRight}`);
+          ? (_mdS.noMong ? 'Đặt nền tự nhiên' : (_mdS.isVault ? `Hố ${_mdS.pitW}×${_mdS.pitH} • Mác 250` : 'Bê tông Mác 250'))
+          : (g.id === 'm_nho_goc' ? `Tả: 5.0 | M28: 10.0` : `Tả: ${distLeft} | Hữu: ${distRight}`);
 
         rowsHtml += `
           <tr>
@@ -11031,15 +11035,15 @@
       });
 
       const sheetTitle = isFound
-        ? `BẢNG TỌA ĐỘ MÓNG & BÊ TÔNG (${sorted.length} MỘ · 7.35×11m)`
-        : `BẢNG TỌA ĐỘ ĐỊNH VỊ (${sorted.length} MỘ · LÒNG TRONG 6.80M)`;
+        ? `BẢNG TỌA ĐỘ MÓNG & BÊ TÔNG THI CÔNG (${sorted.length} NGÔI MỘ · KHUÔN VIÊN 7.35M × 11.00M)`
+        : `BẢNG TỌA ĐỘ ĐỊNH VỊ CẤU KIỆN ĐÁ (${sorted.length} NGÔI MỘ · LÒNG TRONG 6.80M × 10.50M)`;
 
-      const col4Header = 'ĐÁ (cm)';
-      const col5Header = 'MÓNG (cm)';
-      const col6Header = isFound ? 'MÓNG X' : 'ĐÁ X';
-      const col7Header = isFound ? 'MÓNG Y' : 'ĐÁ Y';
-      const col8Header = isFound ? 'KẾT CẤU MÓNG' : 'TẢ - HỮU (cm)';
-      const col9Header = isFound ? 'QUY CÁCH MÓNG' : 'LỖ BAN (38.8)';
+      const col4Header = 'ĐÁ (R×D cm)';
+      const col5Header = 'MÓNG (R×D cm)';
+      const col6Header = isFound ? 'MÓNG X (TRÊN TRÁI)' : 'ĐÁ X (TRÊN TRÁI)';
+      const col7Header = isFound ? 'MÓNG Y (DƯỚI PHẢI)' : 'ĐÁ Y (DƯỚI PHẢI)';
+      const col8Header = isFound ? 'KẾT CẤU & HỐ MÓNG' : 'KHOẢNG CÁCH TƯỜNG (cm)';
+      const col9Header = isFound ? 'QUY CÁCH THI CÔNG' : 'PHONG THỦY LỖ BAN (38.8cm)';
 
       container.innerHTML = `
         <div class="print-sheet-inner">
