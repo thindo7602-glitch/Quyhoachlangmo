@@ -8778,7 +8778,7 @@
 
       document.getElementById('propCardTitle').textContent = g.name;
       document.getElementById('hudSelectedName').textContent = g.name;
-      document.getElementById('hudGraveCoord').textContent = `X: ${g.x.toFixed(1)}cm | Y: ${(siteHeight - (g.y + g.height)).toFixed(1)}cm`;
+      document.getElementById('hudGraveCoord').textContent = `X: ${g.x.toFixed(1)}cm | Y: ${(g.y + g.height).toFixed(1)}cm`;
 
       document.getElementById('inputName').value = g.name;
       document.getElementById('inputX').value = Math.round(g.x);
@@ -10873,12 +10873,13 @@
 
       // 1. DÒNG ĐẶC BIỆT: LĂNG THỜ ĐÁ GIA TỘC (CHÍNH TÂM HẬU)
       const ltCenterW = langTho.centerWidth || 150;
-      const toGateY = (yTop, h) => (siteHeight - (yTop + h));
+      // Quy ước tọa độ: Gốc (0,0) tại góc trên trái; X lấy tại góc trên trái, Y lấy tại góc dưới phải (yTop + h)
+      const toBottomRightY = (yTop, h) => (yTop + h);
       const ltCenterH = langTho.height || 107;
       const ltMongW = langTho.mongCenterW || 165;
       const ltMongD = langTho.mongCenterD || 130;
       const ltMongX = ((siteWidth - ltMongW) / 2).toFixed(1);
-      const ltMongY = toGateY(0, ltMongD).toFixed(1);
+      const ltMongY = toBottomRightY(0, ltMongD).toFixed(1);
       if (isFound) {
         rowsHtml += `
           <tr style="background:#fef3c7; font-weight:800;">
@@ -10902,7 +10903,7 @@
             <td style="text-align:center; font-family:'Consolas',monospace;">${ltCenterW}×${ltCenterH}</td>
             <td style="text-align:center; color:#0369a1; font-family:'Consolas',monospace;">${ltMongW}×${ltMongD}</td>
             <td style="text-align:center; font-family:'Consolas',monospace;">${langTho.x.toFixed(1)}</td>
-            <td style="text-align:center; font-family:'Consolas',monospace;">${toGateY(langTho.y, ltCenterH).toFixed(1)}</td>
+            <td style="text-align:center; font-family:'Consolas',monospace;">${toBottomRightY(langTho.y, ltCenterH).toFixed(1)}</td>
             <td>Y=5 | Cánh 520</td>
             <td class="col-loban" style="color:#b45309;">
               <div><strong>Khám 150×107:</strong> Cung Tài (Lục Hợp) • Cung Hưng (Thêm Đinh)</div>
@@ -10919,7 +10920,7 @@
       const ctMongW = cuonThu.mongWidth || 167;
       const ctMongH = cuonThu.mongHeight || 40;
       const ctMongX = cuonThu.mongX ? cuonThu.mongX.toFixed(1) : ((siteWidth - ctMongW) / 2).toFixed(1);
-      const ctMongY = toGateY(cuonThu.mongY || (cuonThu.y - 10), ctMongH).toFixed(1);
+      const ctMongY = toBottomRightY(cuonThu.mongY || (cuonThu.y - 10), ctMongH).toFixed(1);
       const ctDistLeft = (cuonThu.x - ibSheet.leftInner).toFixed(1);
       const ctDistRight = (ibSheet.rightInner - (cuonThu.x + ctDaW)).toFixed(1);
       if (isFound) {
@@ -10945,7 +10946,7 @@
             <td style="text-align:center; font-family:'Consolas',monospace;">${ctDaW}×${ctDaH}</td>
             <td style="text-align:center; color:#0369a1; font-family:'Consolas',monospace;">${ctMongW}×${ctMongH}</td>
             <td style="text-align:center; font-family:'Consolas',monospace;">${cuonThu.x.toFixed(1)}</td>
-            <td style="text-align:center; font-family:'Consolas',monospace;">${toGateY(cuonThu.y, ctDaH).toFixed(1)}</td>
+            <td style="text-align:center; font-family:'Consolas',monospace;">${toBottomRightY(cuonThu.y, ctDaH).toFixed(1)}</td>
             <td>${ctDistLeft} | ${ctDistRight}</td>
             <td class="col-loban" style="color:#b45309;">
               <div><strong>Thân 147×20:</strong> Cung Hưng (Hưng Vượng) • Cung Quan (Thuận Khoa)</div>
@@ -10975,7 +10976,7 @@
           _mOffX = (grp.members[0].id === g.id) ? _mdS.offX : (_mdS.w - _mdS.offX - g.width);
         }
         const mongX = _mdS.noMong ? '—' : (g.x - _mOffX).toFixed(1);
-        const mongY = _mdS.noMong ? '—' : toGateY(g.y - _mdS.offY, mongH).toFixed(1);
+        const mongY = _mdS.noMong ? '—' : toBottomRightY(g.y - _mdS.offY, mongH).toFixed(1);
         const distLeft = (g.x - ibSheet.leftInner).toFixed(1);
         const distRight = (ibSheet.rightInner - (g.x + g.width)).toFixed(1);
 
@@ -11022,7 +11023,7 @@
             <td style="text-align:center; font-weight:700; font-family:'Consolas',monospace;">${g.width}×${g.height}</td>
             <td style="text-align:center; font-weight:700; color:${isFound ? '#b45309' : '#0369a1'}; font-family:'Consolas',monospace;">${mongDisplay}</td>
             <td style="text-align:center; font-family:'Consolas',monospace; font-weight:700;">${isFound ? mongX : g.x.toFixed(1)}</td>
-            <td style="text-align:center; font-family:'Consolas',monospace; font-weight:700;">${isFound ? mongY : toGateY(g.y, g.height).toFixed(1)}</td>
+            <td style="text-align:center; font-family:'Consolas',monospace; font-weight:700;">${isFound ? mongY : toBottomRightY(g.y, g.height).toFixed(1)}</td>
             <td style="font-family:'Consolas',monospace;">${pairOrAxisInfo}</td>
             <td class="${isFound ? '' : 'col-loban'}">${noteSpec}</td>
           </tr>
@@ -11088,7 +11089,7 @@
           </div>
 
           <div style="display:flex; justify-content:space-between; align-items:center; margin-top:6px; padding:0 4px;">
-            <div style="font-size:10.5px; color:#475569;"><em>Ghi chú: Quy ước trục X tính từ trái sang phải (0→735cm), trục Y tính từ cổng vào lăng (0→1100cm, mép gần cổng); bản in vừa khít A4 Trang 1 (Sơ đồ) & Trang 2 (Bảng tọa độ).</em></div>
+            <div style="font-size:10.5px; color:#475569;"><em>Ghi chú: Quy ước gốc tọa độ (0, 0) tại góc trên bên trái; trục X tính từ trái sang phải (0→735cm, lấy tại góc trên trái cấu kiện), trục Y tính từ trên xuống dưới (0→1100cm, lấy tại góc dưới phải cấu kiện); bản in vừa khít A4 Trang 1 (Sơ đồ) & Trang 2 (Bảng tọa độ).</em></div>
             <div style="font-weight:800; font-size:13px; color:#0f172a; font-family:'Times New Roman', serif; white-space:nowrap; margin-left:8px;">Thiết kế: Thìn Đỗ (0888819957)</div>
           </div>
         </div>
@@ -11864,7 +11865,7 @@
             <td style="text-align:center; font-family:'Consolas',monospace; font-weight:700;">${g.width}×${g.height}</td>
             <td style="text-align:center; font-family:'Consolas',monospace; color:#fbbf24;">${mongW}×${mongH}</td>
             <td style="text-align:center; font-family:'Consolas',monospace; font-weight:800; color:#38bdf8;">${g.x.toFixed(1)}</td>
-            <td style="text-align:center; font-family:'Consolas',monospace; font-weight:800; color:#38bdf8;">${(1100 - (g.y + g.height)).toFixed(1)}</td>
+            <td style="text-align:center; font-family:'Consolas',monospace; font-weight:800; color:#38bdf8;">${(g.y + g.height).toFixed(1)}</td>
             <td style="text-align:center; font-weight:800; color:#34d399;">${pairGap}</td>
             <td style="font-size:10px; color:var(--text-main);">${phongThuy}</td>
           </tr>
