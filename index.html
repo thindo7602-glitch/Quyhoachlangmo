@@ -2582,10 +2582,111 @@
         paint-order: stroke fill;
       }
 
-      /* Ẩn vòng selection / badge đổi tên khi in để không chồng số liệu */
+      /* Ẩn vòng selection / badge đổi tên / họa tiết phần mềm khi in để bản vẽ kỹ thuật sạch 100% */
       body:not(.print-mode-color-art) #selRect,
-      body:not(.print-mode-color-art) .grave-rename-badge {
+      body:not(.print-mode-color-art) .grave-rename-badge,
+      body:not(.print-mode-color-art) .planter-decor,
+      body:not(.print-mode-color-art) .san-le-badge,
+      body:not(.print-mode-color-art) .mong-edge-apron,
+      body:not(.print-mode-color-art) .cuonthu-inner-trim,
+      body:not(.print-mode-color-art) #text_cuonThu_sub {
         display: none !important;
+      }
+
+      body:not(.print-mode-foundation) .mong-langtho-label {
+        display: none !important;
+      }
+
+      /* Bồn hoa 50×50 chuẩn ký hiệu kiến trúc đen trắng sạch (không nền xanh neon phần mềm) */
+      body:not(.print-mode-color-art) .planter-group .planter-outer {
+        fill: #ffffff !important;
+        stroke: #0f172a !important;
+        stroke-width: 1.4 !important;
+        rx: 0 !important;
+      }
+
+      body:not(.print-mode-color-art) .planter-group .planter-inner {
+        fill: #f8fafc !important;
+        stroke: #475569 !important;
+        stroke-width: 0.7 !important;
+        rx: 0 !important;
+      }
+
+      body:not(.print-mode-color-art) .planter-cad-cross {
+        display: block !important;
+      }
+
+      body:not(.print-mode-color-art) .planter-group .planter-label {
+        fill: #0f172a !important;
+        font-size: 5.2px !important;
+        letter-spacing: -0.1px !important;
+      }
+
+      /* Sân lễ & Trục Thần Đạo & Trục Tim chuẩn nét kỹ thuật (bỏ mảng tô màu giao diện web) */
+      body:not(.print-mode-color-art) .san-le-bg {
+        fill: none !important;
+        stroke: #94a3b8 !important;
+        stroke-width: 0.45 !important;
+      }
+
+      body:not(.print-mode-color-art) .sacred-corridor-rect {
+        fill: none !important;
+      }
+
+      body:not(.print-mode-color-art) .sacred-corridor-edge {
+        stroke: #94a3b8 !important;
+        stroke-width: 0.55 !important;
+      }
+
+      body:not(.print-mode-color-art) .sacred-aisle-line {
+        stroke: #334155 !important;
+        stroke-width: 0.9 !important;
+        opacity: 1 !important;
+      }
+
+      body:not(.print-mode-color-art) .sacred-badge-group .sacred-label-bg,
+      body:not(.print-mode-color-art) .sacred-tim-head .sacred-label-bg,
+      body:not(.print-mode-color-art) .sacred-tim-mid .sacred-label-bg {
+        fill: #ffffff !important;
+        stroke: #334155 !important;
+        stroke-width: 0.6 !important;
+        opacity: 1 !important;
+      }
+
+      body:not(.print-mode-color-art) .sacred-badge-group text,
+      body:not(.print-mode-color-art) .sacred-tim-head text,
+      body:not(.print-mode-color-art) .sacred-tim-mid text {
+        fill: #0f172a !important;
+      }
+
+      body:not(.print-mode-color-art) .sacred-tim-line {
+        stroke: #b91c1c !important;
+        stroke-width: 1.0 !important;
+      }
+
+      body:not(.print-mode-color-art) .sacred-tim-foot circle {
+        fill: #ffffff !important;
+        stroke: #b91c1c !important;
+      }
+
+      body:not(.print-mode-color-art) .sacred-tim-foot text {
+        fill: #b91c1c !important;
+      }
+
+      /* Cổng chính 110cm: bỏ nền xanh ngọc giao diện phần mềm */
+      body:not(.print-mode-color-art) .gate-threshold-rect,
+      body:not(.print-mode-color-art) .gate-portal-badge rect {
+        fill: #ffffff !important;
+        stroke: #0f172a !important;
+        stroke-width: 0.9 !important;
+      }
+
+      body:not(.print-mode-color-art) .gate-threshold-line {
+        stroke: #0f172a !important;
+      }
+
+      body:not(.print-mode-color-art) .gate-portal-badge text {
+        fill: #0f172a !important;
       }
 
       /* TRANG 2: BẢNG THỐNG KÊ KỸ THUẬT THI CÔNG CHI TIẾT */
@@ -4294,11 +4395,11 @@
 
       .print-table th,
       .print-table td {
-        border: 0.9px solid #1e293b !important;
-        padding: 3px 2.5px !important;
+        border: 0.8px solid #1e293b !important;
+        padding: 1.3px 2px !important;
         color: #000000 !important;
-        line-height: 1.24 !important;
-        font-size: 9.2px !important;
+        line-height: 1.14 !important;
+        font-size: 7.9px !important;
         white-space: normal !important;
         word-wrap: break-word !important;
         overflow-wrap: break-word !important;
@@ -4306,15 +4407,15 @@
       }
 
       .print-table td.col-loban {
-        font-size: 8.2px !important;
-        line-height: 1.22 !important;
+        font-size: 7.2px !important;
+        line-height: 1.12 !important;
         white-space: normal !important;
-        padding: 2.5px 3.5px !important;
+        padding: 1.2px 3px !important;
         text-align: left !important;
       }
 
       .print-table th.col-loban-th {
-        font-size: 8.5px !important;
+        font-size: 7.6px !important;
         white-space: normal !important;
       }
 
@@ -4325,15 +4426,20 @@
       .print-table th {
         background-color: #e2e8f0 !important;
         font-weight: 800 !important;
-        font-size: 8.5px !important;
-        line-height: 1.18 !important;
-        padding: 3.5px 2px !important;
+        font-size: 7.6px !important;
+        line-height: 1.12 !important;
+        padding: 2.2px 2px !important;
         white-space: normal !important;
       }
 
       .print-footer-notes {
         page-break-inside: avoid !important;
         break-inside: avoid !important;
+        margin-top: 2px !important;
+      }
+
+      .print-footer-notes * {
+        line-height: 1.22 !important;
       }
     }
   </style>
@@ -7167,7 +7273,7 @@
         html += `
             <rect id="rect_mong_langTho" x="${mongLtX}" y="0" width="165" height="130" fill="${hatchFill}" 
               stroke="${mongStroke}" stroke-width="${mongStrokeW}" stroke-dasharray="${mongDash}"/>
-            <text x="${mongLtX + 165 / 2}" y="123" fill="${isFoundationMode ? '#fbbf24' : '#38bdf8'}" 
+            <text class="mong-langtho-label" x="${mongLtX + 165 / 2}" y="123" fill="${isFoundationMode ? '#fbbf24' : '#38bdf8'}" 
               font-size="8.2" font-weight="800" text-anchor="middle">MÓNG LỒI LĂNG (165 × 130cm)</text>
           `;
 
@@ -7187,16 +7293,16 @@
 
         // E. Gờ móng giằng lộ 5cm xung quanh chân rào đá (Vỉa móng bảo vệ chịu lực)
         html += `
-            <rect x="0" y="0" width="${siteWidth}" height="5" fill="rgba(14, 165, 233, 0.15)" stroke="none"/>
-            <rect x="0" y="${siteHeight - 5}" width="${siteWidth}" height="5" fill="rgba(14, 165, 233, 0.15)" stroke="none"/>
-            <rect x="0" y="0" width="5" height="${siteHeight}" fill="rgba(14, 165, 233, 0.15)" stroke="none"/>
-            <rect x="${siteWidth - 5}" y="0" width="5" height="${siteHeight}" fill="rgba(14, 165, 233, 0.15)" stroke="none"/>
+            <rect class="mong-edge-apron" x="0" y="0" width="${siteWidth}" height="5" fill="rgba(14, 165, 233, 0.15)" stroke="none"/>
+            <rect class="mong-edge-apron" x="0" y="${siteHeight - 5}" width="${siteWidth}" height="5" fill="rgba(14, 165, 233, 0.15)" stroke="none"/>
+            <rect class="mong-edge-apron" x="0" y="0" width="5" height="${siteHeight}" fill="rgba(14, 165, 233, 0.15)" stroke="none"/>
+            <rect class="mong-edge-apron" x="${siteWidth - 5}" y="0" width="5" height="${siteHeight}" fill="rgba(14, 165, 233, 0.15)" stroke="none"/>
           `;
 
         if (isFoundationMode) {
           html += `
-              <text x="165" y="37" fill="#fbbf24" font-size="7.8" font-weight="800" text-anchor="middle">MÓNG ĐẰNG LĂNG RỘNG 40cm</text>
-              <text x="${siteWidth - 165}" y="37" fill="#fbbf24" font-size="7.8" font-weight="800" text-anchor="middle">MÓNG ĐẰNG LĂNG RỘNG 40cm</text>
+              <text x="180" y="18" fill="#fbbf24" font-size="7.6" font-weight="800" text-anchor="middle">MÓNG ĐẰNG LĂNG RỘNG 40cm</text>
+              <text x="${siteWidth - 180}" y="18" fill="#fbbf24" font-size="7.6" font-weight="800" text-anchor="middle">MÓNG ĐẰNG LĂNG RỘNG 40cm</text>
               <text x="12.5" y="${siteHeight / 2}" fill="#38bdf8" font-size="8.5" font-weight="800" text-anchor="middle" transform="rotate(-90 12.5 ${siteHeight / 2})">MÓNG TƯỜNG TẢ RỘNG 25cm</text>
               <text x="${siteWidth - 12.5}" y="${siteHeight / 2}" fill="#38bdf8" font-size="8.5" font-weight="800" text-anchor="middle" transform="rotate(90 ${siteWidth - 12.5} ${siteHeight / 2})">MÓNG TƯỜNG HỮU RỘNG 25cm</text>
               <text x="140" y="${siteHeight - 12}" fill="#fbbf24" font-size="8.5" font-weight="800" text-anchor="middle">MÓNG TIỀN TẢ RỘNG 30cm</text>
@@ -7305,8 +7411,8 @@
       // LỐI VÀO CỔNG CHÍNH 110cm (Cung Đăng Khoa)
       html += `
           <!-- Ngưỡng mở cổng chính 110cm trên mặt tường (X = 312.5 .. 422.5, Y = 1075..1095) -->
-          <rect x="312.5" y="1075" width="110" height="${wThick}" fill="rgba(16, 185, 129, 0.08)" stroke="#10b981" stroke-width="1.2" stroke-dasharray="3 2"/>
-          <line x1="312.5" y1="1095" x2="422.5" y2="1095" stroke="#10b981" stroke-width="1.5" stroke-dasharray="4 2"/>
+          <rect class="gate-threshold-rect" x="312.5" y="1075" width="110" height="${wThick}" fill="rgba(16, 185, 129, 0.08)" stroke="#10b981" stroke-width="1.2" stroke-dasharray="3 2"/>
+          <line class="gate-threshold-line" x1="312.5" y1="1095" x2="422.5" y2="1095" stroke="#10b981" stroke-width="1.5" stroke-dasharray="4 2"/>
 
           <!-- Nhãn Cổng Chính đặt sát mép trên cửa cổng (Y = 1044..1068), không chắn kích thước -->
           <g class="gate-portal-badge" onclick="selectWall('tuongTien', event)" style="cursor:pointer;">
@@ -7375,17 +7481,25 @@
         const cx = p.x + 25;
         const cy = p.y + 25;
         html += `
-          <g id="${p.id}" opacity="${wallOpacity}">
+          <g id="${p.id}" class="planter-group" opacity="${wallOpacity}">
             <title>BỒN HOA GÓC TƯỜNG TRÊN ${p.label} (50×50cm)</title>
-            <rect x="${p.x}" y="${p.y}" width="50" height="50" fill="#1e293b" stroke="#10b981" stroke-width="1.6" rx="2"/>
-            <rect x="${p.x + 5}" y="${p.y + 5}" width="40" height="40" fill="#064e3b" stroke="#34d399" stroke-width="0.9" rx="1.5"/>
-            <circle cx="${cx}" cy="${cy}" r="12" fill="rgba(16,185,129,0.28)" stroke="#34d399" stroke-width="0.9" stroke-dasharray="2 1.5"/>
-            <circle cx="${cx}" cy="${cy}" r="5.5" fill="#10b981" opacity="0.85"/>
-            <circle cx="${cx - 7}" cy="${cy - 6}" r="3.2" fill="#34d399" opacity="0.8"/>
-            <circle cx="${cx + 7}" cy="${cy - 6}" r="3.2" fill="#34d399" opacity="0.8"/>
-            <circle cx="${cx - 7}" cy="${cy + 6}" r="3.2" fill="#34d399" opacity="0.8"/>
-            <circle cx="${cx + 7}" cy="${cy + 6}" r="3.2" fill="#34d399" opacity="0.8"/>
-            <text x="${cx}" y="${p.y + 47}" fill="#a7f3d0" font-size="6.2" font-weight="800" text-anchor="middle">BỒN HOA 50×50</text>
+            <rect class="planter-outer" x="${p.x}" y="${p.y}" width="50" height="50" fill="#1e293b" stroke="#10b981" stroke-width="1.6" rx="2"/>
+            <rect class="planter-inner" x="${p.x + 5}" y="${p.y + 5}" width="40" height="40" fill="#064e3b" stroke="#34d399" stroke-width="0.9" rx="1.5"/>
+            <g class="planter-decor">
+              <circle cx="${cx}" cy="${cy}" r="12" fill="rgba(16,185,129,0.28)" stroke="#34d399" stroke-width="0.9" stroke-dasharray="2 1.5"/>
+              <circle cx="${cx}" cy="${cy}" r="5.5" fill="#10b981" opacity="0.85"/>
+              <circle cx="${cx - 7}" cy="${cy - 6}" r="3.2" fill="#34d399" opacity="0.8"/>
+              <circle cx="${cx + 7}" cy="${cy - 6}" r="3.2" fill="#34d399" opacity="0.8"/>
+              <circle cx="${cx - 7}" cy="${cy + 6}" r="3.2" fill="#34d399" opacity="0.8"/>
+              <circle cx="${cx + 7}" cy="${cy + 6}" r="3.2" fill="#34d399" opacity="0.8"/>
+            </g>
+            <g class="planter-cad-cross" style="display:none;" pointer-events="none">
+              <line x1="${p.x + 7}" y1="${p.y + 7}" x2="${p.x + 43}" y2="${p.y + 37}" stroke="#64748b" stroke-width="0.55" stroke-dasharray="2 2"/>
+              <line x1="${p.x + 43}" y1="${p.y + 7}" x2="${p.x + 7}" y2="${p.y + 37}" stroke="#64748b" stroke-width="0.55" stroke-dasharray="2 2"/>
+              <circle cx="${cx}" cy="${p.y + 22}" r="8" fill="#ffffff" stroke="#334155" stroke-width="0.7"/>
+              <circle cx="${cx}" cy="${p.y + 22}" r="2.2" fill="#334155"/>
+            </g>
+            <text class="planter-label" x="${cx}" y="${p.y + 46}" fill="#a7f3d0" font-size="6.2" font-weight="800" text-anchor="middle">BỒN HOA 50×50</text>
           </g>
         `;
       });
@@ -7394,7 +7508,7 @@
       const frontLtY = lt.y + lt.height; // 5 + 107 = 112cm
       const sanLeDepth = 80; // Chuẩn 80cm (Y = 112..192)
       html += `
-          <rect x="${ib.leftInner}" y="${frontLtY}" width="${ib.rightInner - ib.leftInner}" height="${sanLeDepth}" fill="rgba(245, 158, 11, 0.06)" stroke="rgba(245, 158, 11, 0.35)" stroke-dasharray="4 3"/>
+          <rect class="san-le-bg" x="${ib.leftInner}" y="${frontLtY}" width="${ib.rightInner - ib.leftInner}" height="${sanLeDepth}" fill="rgba(245, 158, 11, 0.06)" stroke="rgba(245, 158, 11, 0.35)" stroke-dasharray="4 3"/>
           <g class="san-le-badge" style="cursor:pointer;" onclick="selectLangTho(event)">
             <title>SÂN LỄ BÁI TRƯỚC LĂNG THỜ (Rộng 80cm, Y = 112..192cm) - Nhấp để xem chi tiết</title>
             <rect x="${(siteWidth - 220) / 2}" y="142" width="220" height="26" rx="13" fill="rgba(245, 158, 11, 0.06)" stroke="#f59e0b" stroke-width="1.1" stroke-dasharray="4 3" opacity="0.75"/>
@@ -7457,8 +7571,8 @@
           <!-- 1. DẢI THÔNG THỦY & TRỤC THẦN ĐẠO TẢ (61.5cm TỐI ƯU CUNG NGHĨA - QUÝ TỬ) -->
           <!-- ============================================================== -->
           <rect class="sacred-corridor-rect" x="${leftBoxX}" y="${startY}" width="${leftBoxW}" height="${endY - startY}" fill="rgba(245, 158, 11, 0.05)" stroke="none"/>
-          <line x1="${leftBoxX}" y1="${startY}" x2="${leftBoxX}" y2="${endY}" stroke="rgba(251, 191, 36, 0.45)" stroke-width="1.1" stroke-dasharray="4 3"/>
-          <line x1="${leftBoxX + leftBoxW}" y1="${startY}" x2="${leftBoxX + leftBoxW}" y2="${endY}" stroke="rgba(251, 191, 36, 0.45)" stroke-width="1.1" stroke-dasharray="4 3"/>
+          <line class="sacred-corridor-edge" x1="${leftBoxX}" y1="${startY}" x2="${leftBoxX}" y2="${endY}" stroke="rgba(251, 191, 36, 0.45)" stroke-width="1.1" stroke-dasharray="4 3"/>
+          <line class="sacred-corridor-edge" x1="${leftBoxX + leftBoxW}" y1="${startY}" x2="${leftBoxX + leftBoxW}" y2="${endY}" stroke="rgba(251, 191, 36, 0.45)" stroke-width="1.1" stroke-dasharray="4 3"/>
           <line class="sacred-aisle-line" x1="${leftAisleX}" y1="${startY}" x2="${leftAisleX}" y2="${endY}" stroke="#fbbf24" stroke-width="1.4" stroke-dasharray="10 4 2 4" opacity="0.85"/>
           
           <!-- Hộp đệm nền và nhãn chữ Trục Thần Đạo Tả (gọn gàng, thanh thoát chuẩn CAD) -->
@@ -7476,8 +7590,8 @@
           <!-- 2. DẢI THÔNG THỦY & TRỤC THẦN ĐẠO HỮU (61.5cm TỐI ƯU CUNG NGHĨA - QUÝ TỬ) -->
           <!-- ============================================================== -->
           <rect class="sacred-corridor-rect" x="${rightBoxX}" y="${startY}" width="${rightBoxW}" height="${endY - startY}" fill="rgba(245, 158, 11, 0.05)" stroke="none"/>
-          <line x1="${rightBoxX}" y1="${startY}" x2="${rightBoxX}" y2="${endY}" stroke="rgba(251, 191, 36, 0.45)" stroke-width="1.1" stroke-dasharray="4 3"/>
-          <line x1="${rightBoxX + rightBoxW}" y1="${startY}" x2="${rightBoxX + rightBoxW}" y2="${endY}" stroke="rgba(251, 191, 36, 0.45)" stroke-width="1.1" stroke-dasharray="4 3"/>
+          <line class="sacred-corridor-edge" x1="${rightBoxX}" y1="${startY}" x2="${rightBoxX}" y2="${endY}" stroke="rgba(251, 191, 36, 0.45)" stroke-width="1.1" stroke-dasharray="4 3"/>
+          <line class="sacred-corridor-edge" x1="${rightBoxX + rightBoxW}" y1="${startY}" x2="${rightBoxX + rightBoxW}" y2="${endY}" stroke="rgba(251, 191, 36, 0.45)" stroke-width="1.1" stroke-dasharray="4 3"/>
           <line class="sacred-aisle-line" x1="${rightAisleX}" y1="${startY}" x2="${rightAisleX}" y2="${endY}" stroke="#fbbf24" stroke-width="1.4" stroke-dasharray="10 4 2 4" opacity="0.85"/>
           
           <!-- Hộp đệm nền và nhãn chữ Trục Thần Đạo Hữu (gọn gàng, thanh thoát chuẩn CAD) -->
@@ -7496,22 +7610,20 @@
           <!-- ============================================================== -->
           <line class="sacred-tim-line" x1="${cX}" y1="-130" x2="${cX}" y2="1115" stroke="#ef4444" stroke-width="1.5" stroke-dasharray="14 4 3 4" opacity="0.92"/>
 
-          <!-- Biểu tượng và nhãn đỉnh Trục Tim -->
+          <!-- Biểu tượng và nhãn đỉnh Trục Tim (1 hộp sạch, không trùng vòng tròn đè chữ) -->
           <g class="sacred-tim-head">
-            <circle cx="${cX}" cy="-16" r="6.5" fill="#0b1329" stroke="#ef4444" stroke-width="1.4"/>
-            <text x="${cX}" y="-15" fill="#ef4444" font-size="8" font-weight="900" text-anchor="middle" dominant-baseline="central">℄</text>
-            <rect class="sacred-label-bg" x="${cX - 95}" y="-25" width="190" height="15" fill="#070d19" stroke="#ef4444" stroke-width="0.8" rx="3" opacity="0.96"/>
-            <text x="${cX}" y="-17.5" fill="#fca5a5" font-size="7.8" font-weight="800" text-anchor="middle" dominant-baseline="central" letter-spacing="0.5">
+            <rect class="sacred-label-bg" x="${cX - 88}" y="-25" width="176" height="15" fill="#070d19" stroke="#ef4444" stroke-width="0.8" rx="2.5" opacity="0.96"/>
+            <text x="${cX}" y="-17.5" fill="#fca5a5" font-size="7.6" font-weight="800" text-anchor="middle" dominant-baseline="central" letter-spacing="0.4">
               ℄ TRỤC TIM KHU LĂNG (X = 367.5cm)
             </text>
           </g>
 
-          <!-- Nhãn giữa Trục Tim nằm gọn trong Hàng 3 (tránh đè số 16cm) -->
+          <!-- Nhãn giữa Trục Tim nằm gọn bên trong khe 24cm Hàng 3 -->
           <g class="sacred-tim-mid">
-            <rect class="sacred-label-bg" x="${cX - 7.5}" y="${midY - 46}" width="15" height="92" fill="#070d19" stroke="#ef4444" stroke-width="0.8" rx="3" opacity="0.95"/>
-            <text x="${cX}" y="${midY}" fill="#f87171" font-size="7.6" font-weight="800" text-anchor="middle" dominant-baseline="central"
-              transform="rotate(-90 ${cX} ${midY})" letter-spacing="0.6">
-              TRỤC TIM (367.5cm)
+            <rect class="sacred-label-bg" x="${cX - 6}" y="${midY - 42}" width="12" height="84" fill="#070d19" stroke="#ef4444" stroke-width="0.7" rx="2" opacity="0.95"/>
+            <text x="${cX}" y="${midY}" fill="#f87171" font-size="6.4" font-weight="800" text-anchor="middle" dominant-baseline="central"
+              transform="rotate(-90 ${cX} ${midY})" letter-spacing="0.4">
+              TRỤC TIM (367.5)
             </text>
           </g>
 
@@ -7591,7 +7703,7 @@
               fill="${daFill}" stroke="${daStroke}" stroke-width="${isSel ? 3.0 : 2.0}" rx="3"/>
             
             <!-- Đường chỉ trang trí hoa văn đá nguyên khối -->
-            <rect x="${daX + 4}" y="${daY + 3}" width="${daW - 8}" height="${daH - 6}"
+            <rect class="cuonthu-inner-trim" x="${daX + 4}" y="${daY + 3}" width="${daW - 8}" height="${daH - 6}"
               fill="none" stroke="rgba(251, 191, 36, 0.45)" stroke-width="0.8" rx="2" pointer-events="none"/>
             
             <!-- Chữ nhãn cuốn thư rõ ràng, không tràn -->
@@ -8816,9 +8928,9 @@
             html += drawGapDim(x1, 966, cuonThu.x, 966, `${gapCTLeft.toFixed(1)}`, 'horizontal', '#f59e0b', false, -9);
             html += drawGapDim(cuonThu.x + cuonThu.width, 966, x2, 966, `${gapCTRight.toFixed(1)}`, 'horizontal', '#f59e0b', false, -9);
           } else if (g1.id === 'm_nho_goc') {
-            // Đo chính xác 10cm tới mép MÓNG M31 (g2.x - 17)
-            const m31MongL = g2.x - getGraveMongDims(g2).offX;
-            html += drawGapDim(x1, 1005, m31MongL, 1005, `M10`, 'horizontal', '#10b981', false, -9);
+            // Đo chính xác 10cm tới mép MÓNG M28 (g2.x - offX) đặt gọn trong khe 10cm không đè viền Mộ Nhỏ
+            const m28MongL = g2.x - getGraveMongDims(g2).offX;
+            html += drawGapDim(x1, 1024, m28MongL, 1024, `10`, 'horizontal', '#10b981', false, 9);
           } else {
             const gSpan = x2 - x1;
             const lbl = Number.isInteger(gSpan) ? `${gSpan.toFixed(0)}` : `${gSpan.toFixed(1)}`;
@@ -9023,7 +9135,7 @@
         `;
       html += drawCadDim(rightDimX1, 0, rightDimX1, 192, 'Lăng & Sân Lễ: 192cm', 'vertical', '#f59e0b');
       html += drawCadDim(rightDimX1, 192, rightDimX1, 1044, '6 Hàng Mộ Gia Tộc: 852cm', 'vertical', '#0ea5e9');
-      html += drawCadDim(rightDimX1, 1044, rightDimX1, siteHeight, 'Cổng:56', 'vertical', '#10b981');
+      html += drawCadDim(rightDimX1, 1044, rightDimX1, siteHeight, '56', 'vertical', '#10b981');
 
       layer.innerHTML = html;
     }
@@ -11308,7 +11420,7 @@
             <table class="print-table" style="width:100%; border-collapse:collapse; margin-bottom:6px;">
               <thead>
                 <tr>
-                  <th style="background:#7f1d1d; color:#fff; text-align:left; width:22%;">Hộ gia đình / Mộ Tổ</th>
+                  <th style="background:#7f1d1d; color:#fff; text-align:left; width:22%;">Hộ gia đình / Ông Bà</th>
                   <th style="background:#7f1d1d; color:#fff; text-align:center; width:14%;">Suất chính</th>
                   <th style="background:#7f1d1d; color:#fff; text-align:center; width:13%;">Suất đời 4</th>
                   <th style="background:#7f1d1d; color:#fff; text-align:center; width:14%;">Tổng số mộ</th>
@@ -11548,16 +11660,16 @@
           </table>
 
           <div class="print-footer-notes">
-          <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; font-size:10.2px; border-top:1.5px dashed #64748b; padding-top:6px; margin-top:4px; line-height:1.35;">
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; font-size:8.8px; border-top:1.2px dashed #64748b; padding-top:4px; margin-top:2px; line-height:1.24;">
             <div>
-              <div style="font-weight:900; margin-bottom:2px; text-transform:uppercase; color:#0f172a; font-size:11.8px;">1. QUY CÁCH KẾT CẤU & MÓNG THI CÔNG</div>
+              <div style="font-weight:900; margin-bottom:2px; text-transform:uppercase; color:#0f172a; font-size:9.8px;">1. QUY CÁCH KẾT CẤU & MÓNG THI CÔNG</div>
               <div>• Đất tổng thể: <strong>7.35m × 11.00m</strong>. Tường đá dày 20cm: Lòng trong ngang còn <strong>6.80m (X=27.5..707.5)</strong>, dọc <strong>10.50m</strong>.</div>
               <div>• Hai bên trục dọc: Móng mộ ngoài cùng cách mép trong tường rào <strong>5cm</strong> (X=32.5 & 702.5).</div>
               <div>• <strong>Mộ Ông Bà & Mộ 01–08</strong>: Giữ nguyên đá 89×147 / 81×127 & móng (+20cm; giữa H1–H2 khe 16cm).</div>
               <div>• <strong>Mộ 09–31 (23 mộ quy hoạch)</strong>: Đá <strong>61×107cm</strong> đặt cân trên móng chung từng cặp <strong>180×127cm</strong> (90×127/mộ; tường 20, giữa 30, hố <strong>55×87cm</strong>; M27 đơn 95×127).</div>
             </div>
             <div>
-              <div style="font-weight:900; margin-bottom:2px; text-transform:uppercase; color:#0f172a; font-size:11.8px;">2. BỐ TRÍ MỘ & THÔNG SỐ THI CÔNG CHUẨN</div>
+              <div style="font-weight:900; margin-bottom:2px; text-transform:uppercase; color:#0f172a; font-size:9.8px;">2. BỐ TRÍ MỘ & THÔNG SỐ THI CÔNG CHUẨN</div>
               <div>• Lăng thờ cánh <strong>5.20m</strong> (Khám 150×107cm, móng lồi 165×130cm), tựa rào hậu Y=5cm; Sân lễ <strong>80cm</strong>.</div>
               <div>• <strong>Trục Thần Đạo (H3–H4)</strong>: Móng <strong>65cm</strong> / Đá <strong>99cm</strong> đối xứng; H5 gồm cặp <strong>23–24</strong>, cặp <strong>25–26</strong>, lẻ <strong>M27</strong>.</div>
               <div>• <strong>H6 quanh Cuốn Thư</strong>: <strong>Mộ Nhỏ</strong> (47×89) không vẽ móng, cách tường trước <strong>7cm</strong>, cách móng M28 <strong>10cm</strong>; cặp <strong>28–29</strong> & cặp <strong>30–31</strong>.</div>
@@ -11565,9 +11677,9 @@
             </div>
           </div>
 
-          <div style="display:flex; justify-content:space-between; align-items:center; margin-top:6px; padding:0 4px;">
-            <div style="font-size:9.8px; color:#475569;"><em>Ghi chú: Quy ước gốc tọa độ (0, 0) tại góc trên bên trái; trục X tính từ trái sang phải (0→735cm, lấy tại góc trên trái cấu kiện), trục Y tính từ trên xuống dưới (0→1100cm, lấy tại góc dưới phải cấu kiện); hồ sơ in chuẩn A4 gồm Trang 1 (Bản vẽ CAD 1:50) và Trang 2–3 (Bảng tọa độ & thông số kỹ thuật đầy đủ ${sorted.length} ngôi mộ).</em></div>
-            <div style="font-weight:800; font-size:12px; color:#0f172a; font-family:'Times New Roman', serif; white-space:nowrap; margin-left:8px;">Thiết kế: Thìn Đỗ (0888819957)</div>
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-top:4px; padding:0 2px;">
+            <div style="font-size:8.4px; color:#475569;"><em>Ghi chú: Quy ước gốc tọa độ (0, 0) tại góc trên bên trái; trục X tính từ trái sang phải (0→735cm, lấy tại góc trên trái cấu kiện), trục Y tính từ trên xuống dưới (0→1100cm, lấy tại góc dưới phải cấu kiện); hồ sơ kỹ thuật chuẩn A4 gồm Trang 1 (Bản vẽ CAD 1:50) và Bảng tọa độ thông số kỹ thuật ${sorted.length} ngôi mộ.</em></div>
+            <div style="font-weight:800; font-size:10.5px; color:#0f172a; font-family:'Times New Roman', serif; white-space:nowrap; margin-left:8px;">Thiết kế: Thìn Đỗ (0888819957)</div>
           </div>
           </div>
         </div>
@@ -11628,6 +11740,7 @@
         isFoundationMode = true;
         showStoneGraves = false;
         document.body.classList.remove('print-mode-color-art');
+        document.body.classList.add('print-mode-foundation');
         const drName = document.getElementById('titleBlockDrawingName');
         if (drName) drName.textContent = isFamScope
           ? `BẢN VẼ MÓNG BTCT THEO GIA ĐÌNH (${liveWm}m × ${liveHm}m)`
@@ -11635,6 +11748,7 @@
       } else if (mode === 'color_art') {
         isFoundationMode = false;
         showStoneGraves = true;
+        document.body.classList.remove('print-mode-foundation');
         document.body.classList.add('print-mode-color-art');
         const drName = document.getElementById('titleBlockDrawingName');
         if (drName) drName.textContent = isFamScope
@@ -11644,6 +11758,7 @@
         isFoundationMode = false;
         showStoneGraves = true;
         document.body.classList.remove('print-mode-color-art');
+        document.body.classList.remove('print-mode-foundation');
         const drName = document.getElementById('titleBlockDrawingName');
         if (drName) drName.textContent = isFamScope
           ? `BẢN VẼ: PHÂN BỔ ${liveCount} MỘ THEO GIA ĐÌNH (${liveWm}m × ${liveHm}m)`
@@ -11684,6 +11799,7 @@
         hasRestored = true;
         window.removeEventListener('afterprint', restoreScreenState);
         document.body.classList.remove('print-mode-color-art');
+        document.body.classList.remove('print-mode-foundation');
         document.title = prevDocTitle;
         currentZoom = prevZoom;
         panOffset = prevPan;
