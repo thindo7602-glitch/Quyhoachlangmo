@@ -2308,6 +2308,7 @@
 
       /* ẨN TOÀN BỘ GIAO DIỆN PHẦN MỀM KHI IN ẤN VÀ XUẤT PDF */
       header,
+      #masterTopBar,
       .sidebar-left,
       .sidebar-right,
       .sidebar-toggle-btn,
@@ -2315,10 +2316,17 @@
       .canvas-zoom-controls,
       .measure-calibrator-panel,
       .toast,
+      #toast,
       .compass,
       .modal-overlay,
       .floating-save-btn,
       .floating-translation-bar,
+      .cursor-coord-badge,
+      #cursorCoordinateBadge,
+      #cadCrosshairGroup,
+      #crosshairH,
+      #crosshairV,
+      #permMeasureBadgeGroup,
       #topCenterFlashlight,
       #spotlightCanvas,
       .clippy-container,
@@ -2338,6 +2346,8 @@
       .scientific-hub-modal,
       .clippy-inspect-modal {
         display: none !important;
+        visibility: hidden !important;
+        opacity: 0 !important;
       }
 
       .workspace {
@@ -2353,6 +2363,8 @@
       /* KHUNG NHÌN BẢN VẼ TRANG 1 */
       .canvas-viewport {
         background: #ffffff !important;
+        background-image: none !important;
+        box-shadow: none !important;
         width: 100% !important;
         max-width: 200mm !important;
         height: 275mm !important;
@@ -11702,7 +11714,17 @@
       const prevShowStoneGraves = showStoneGraves;
       const prevShowGraveCoords = showGraveCoords;
       const prevShowAllLabels = showAllLabels;
+      const prevShowCursorCoords = (typeof showCursorCoords !== 'undefined') ? showCursorCoords : false;
       showAllLabels = true; // In PDF luôn hiển thị đầy đủ nhãn
+      if (typeof showCursorCoords !== 'undefined') showCursorCoords = false;
+      const _coordBadge = document.getElementById('cursorCoordinateBadge');
+      if (_coordBadge) _coordBadge.style.display = 'none';
+      const _cH = document.getElementById('crosshairH');
+      const _cV = document.getElementById('crosshairV');
+      if (_cH) _cH.style.display = 'none';
+      if (_cV) _cV.style.display = 'none';
+      const _toastEl = document.getElementById('toast');
+      if (_toastEl) _toastEl.classList.remove('show');
 
       // 2. CẤU HÌNH XUẤT PDF KỸ THUẬT: sạch, đủ thông số, theo hiện trạng
       showGraveCoords = false;       // Không in tọa độ trên từng mộ (tránh chồng chữ)
@@ -11787,10 +11809,8 @@
         hatchPattern.appendChild(line);
       }
 
-      // Sinh bảng thống kê kỹ thuật Trang 2 theo dữ liệu thời gian thực lúc xuất PDF (Đầy đủ bảng tọa độ 32 ngôi mộ)
+      // Sinh bảng thống kê kỹ thuật Trang 2 theo dữ liệu thời gian thực lúc xuất PDF (Đầy đủ bảng tọa độ 34 ngôi mộ)
       renderPrintTechnicalSheet(mode);
-
-      showToast(mode === 'foundation' ? '🖨️ Đang mở hộp thoại In / Lưu PDF Mặt Bằng Móng...' : '🖨️ Đang mở hộp thoại In / Lưu PDF Bản Vẽ Đầy Đủ...');
 
       // Khôi phục trạng thái làm việc an toàn sau khi người dùng in xong
       let hasRestored = false;
@@ -11810,6 +11830,7 @@
         showStoneGraves = prevShowStoneGraves;
         showGraveCoords = prevShowGraveCoords;
         showAllLabels = prevShowAllLabels;
+        if (typeof showCursorCoords !== 'undefined') showCursorCoords = prevShowCursorCoords;
         if (hatchPattern) {
           hatchPattern.setAttribute('width', '8');
           hatchPattern.setAttribute('height', '8');
@@ -11848,6 +11869,12 @@
     }
 
       window.addEventListener('beforeprint', () => {
+      const _cb = document.getElementById('cursorCoordinateBadge');
+      if (_cb) _cb.style.display = 'none';
+      const _ch = document.getElementById('crosshairH');
+      const _cv = document.getElementById('crosshairV');
+      if (_ch) _ch.style.display = 'none';
+      if (_cv) _cv.style.display = 'none';
       showAllLabels = true;
       currentZoom = 1.0;
       panOffset = { x: 0, y: 0 };
