@@ -1853,6 +1853,77 @@
       gap: 6px;
     }
 
+    /* BỘ CHỌN DẠNG DỮ LIỆU XUẤT RA (CHUNG VS THEO GIA ĐÌNH) */
+    .scope-selector-box {
+      background: rgba(15, 23, 42, 0.7);
+      border: 1.5px solid rgba(251, 191, 36, 0.45);
+      border-radius: 8px;
+      padding: 10px 12px;
+      margin-bottom: 12px;
+    }
+
+    .scope-selector-title {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: #fde047;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .scope-selector-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .scope-card {
+      position: relative;
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      padding: 9px 10px;
+      border-radius: 7px;
+      border: 1.5px solid var(--border-color);
+      background: rgba(30, 41, 59, 0.75);
+      cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease, transform 0.15s ease;
+    }
+
+    .scope-card:hover {
+      border-color: #38bdf8;
+      transform: translateY(-1px);
+    }
+
+    .scope-card.active {
+      border-color: #fbbf24;
+      background: rgba(180, 83, 9, 0.18);
+      box-shadow: 0 0 0 1px rgba(251, 191, 36, 0.35);
+    }
+
+    .scope-card input[type="radio"] {
+      margin-top: 2px;
+      accent-color: #fbbf24;
+      cursor: pointer;
+    }
+
+    .scope-card-title {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: #f8fafc;
+      margin-bottom: 2px;
+    }
+
+    .scope-card-desc {
+      font-size: 10px;
+      color: #94a3b8;
+      line-height: 1.35;
+    }
+
     /* ========================================================
        CHẾ ĐỘ IN ẤN & XUẤT PDF SẠCH ĐẸP FULL TRANG A4 CHUẨN CAD
        ======================================================== */
@@ -2420,23 +2491,48 @@
 
 
       /* MỘ ĐÁ KHI XUẤT PDF: NỀN TRẮNG TINH KHIẾT CHUẨN CAD, VIỀN ĐEN MẢNH SẮC NÉT, KHÔNG TÔ MÀU ĐẬM */
-      body:not(.print-mode-color-art) .grave-elem rect,
-      body:not(.print-mode-color-art) [id^="rect_m"] {
+      body:not(.print-mode-color-art):not(.print-scope-family) .grave-elem rect,
+      body:not(.print-mode-color-art):not(.print-scope-family) [id^="rect_m"] {
         fill: #ffffff !important;
         stroke: #000000 !important;
         stroke-width: 1.2 !important;
         opacity: 1 !important;
       }
 
-      body:not(.print-mode-color-art) .grave-elem text,
-      body:not(.print-mode-color-art) text[id^="text_name_"] {
+      body:not(.print-mode-color-art):not(.print-scope-family) .grave-elem text,
+      body:not(.print-mode-color-art):not(.print-scope-family) text[id^="text_name_"] {
         fill: #000000 !important;
         font-weight: 800 !important;
       }
 
-      body:not(.print-mode-color-art) text[id^="text_size_"] {
+      body:not(.print-mode-color-art):not(.print-scope-family) text[id^="text_size_"] {
         fill: #1e293b !important;
         font-weight: 600 !important;
+      }
+
+      body.print-scope-family .grave-elem rect {
+        stroke-width: 1.5 !important;
+      }
+
+      body.print-scope-family text[id^="text_name_"] {
+        fill: #0f172a !important;
+        font-weight: 800 !important;
+      }
+
+      body.print-scope-family text[id^="text_size_"] {
+        fill: #475569 !important;
+        font-weight: 600 !important;
+      }
+
+      body.print-scope-family #cadTopTitleBanner rect,
+      body.print-scope-family #cadTitleBlock rect {
+        fill: #ffffff !important;
+        stroke: #000000 !important;
+      }
+
+      body.print-scope-family #cadTopTitleBanner text,
+      body.print-scope-family #cadTitleBlock text {
+        fill: #0f172a !important;
       }
 
       body:not(.print-mode-color-art) #rect_langTho_center {
@@ -2622,13 +2718,13 @@
       }
 
       /* BẢN VẼ TRẮNG ĐEN IN ẤN THI CÔNG THÔNG THƯỜNG */
-      body:not(.print-mode-color-art) .grave-elem rect {
+      body:not(.print-mode-color-art):not(.print-scope-family) .grave-elem rect {
         stroke: #000000 !important;
         stroke-width: 1.8 !important;
         fill: #ffffff !important;
       }
 
-      .grave-elem text {
+      body:not(.print-scope-family) .grave-elem text {
         fill: #000000 !important;
       }
 
@@ -5167,6 +5263,7 @@
           <!-- CÁC NGÔI MỘ & CUỐN THƯ -->
           <g id="cuonThuLayer"></g>
           <g id="gravesLayer"></g>
+          <g id="familyOverlayLayer" pointer-events="none"></g>
 
           <!-- KHUNG CHỌN -->
           <g id="selectionLayer" pointer-events="none"></g>
@@ -5698,9 +5795,32 @@
           <button class="modal-close" onclick="closeExportHubModal()">&times;</button>
         </div>
         <div class="modal-body">
-          <div style="font-size:11.5px; color:var(--text-muted); margin-bottom:12px;">
-            Hệ thống cung cấp trọn bộ 3 phương án xuất hồ sơ kỹ thuật: Bản vẽ PDF sắc nét chuẩn CAD, Bảng kê Excel chi
-            tiết và Báo cáo thuyết minh Word chuẩn Nghị định 30.
+          <div style="font-size:11.5px; color:var(--text-muted); margin-bottom:10px;">
+            Hệ thống cung cấp trọn bộ 3 phương án xuất hồ sơ kỹ thuật (PDF, Excel, Word) với <strong>2 dạng dữ liệu đồng bộ</strong>:
+          </div>
+
+          <!-- BỘ CHỌN 2 DẠNG DỮ LIỆU XUẤT RA -->
+          <div class="scope-selector-box">
+            <div class="scope-selector-title">
+              <span>📂 CHỌN DẠNG DỮ LIỆU XUẤT RA</span>
+              <span id="scopeStatusHint" style="font-size:10px; color:#38bdf8; font-weight:700; text-transform:none;">Đang chọn: Mặt Bằng Chung Kỹ Thuật</span>
+            </div>
+            <div class="scope-selector-grid">
+              <label class="scope-card active" id="scopeCardGeneral" onclick="setExportDataScope('general')">
+                <input type="radio" name="exportDataScope" value="general" checked />
+                <div>
+                  <div class="scope-card-title">📐 1. Mặt Bằng Chung (Như cũ)</div>
+                  <div class="scope-card-desc">Bản vẽ kỹ thuật CAD tiêu chuẩn: mã mộ, kích thước đá/móng, tọa độ X-Y và thông số Lỗ Ban 38.8cm.</div>
+                </div>
+              </label>
+              <label class="scope-card" id="scopeCardFamily" onclick="setExportDataScope('family')">
+                <input type="radio" name="exportDataScope" value="family" />
+                <div>
+                  <div class="scope-card-title">👨‍👩‍👧‍👦 2. Quy Hoạch Theo Gia Đình</div>
+                  <div class="scope-card-desc">Đồng bộ bản trích xuất: tô màu &amp; ghi rõ tên gia đình (Mộ Ông Bà, GĐ Ông Thanh, GĐ Bà Liên, GĐ Ông Hiểu, GĐ Ông Đính gồm Mộ nhỏ).</div>
+                </div>
+              </label>
+            </div>
           </div>
 
           <!-- PANEL 1: XUẤT BẢN VẼ PDF KỸ THUẬT -->
@@ -7659,6 +7779,160 @@
       showToast(showAllLabels ? 'Đã hiển thị tất cả nhãn chữ trên các ngôi mộ' : 'Đã ẩn nhãn chữ (nhấn vào từng ngôi mộ để xem nhãn)');
     }
 
+    // =====================================================================
+    // DỮ LIỆU ĐỒNG BỘ 2 DẠNG XUẤT: MẶT BẰNG CHUNG VS QUY HOẠCH THEO GIA ĐÌNH
+    // =====================================================================
+    let exportDataScope = 'general'; // 'general' (Mặt bằng chung như cũ) | 'family' (Quy hoạch theo gia đình)
+
+    const FAMILY_META = {
+      ongba: { label: 'Mộ Ông Bà',         shortLabel: 'Mộ Ông Bà',    short1: 'Mộ',       short2: 'Ông Bà',    fill: '#fef3c7', stroke: '#b45309', text: '#78350f', badgeBg: '#fef3c7' },
+      thanh: { label: 'Gia đình Ông Thanh', shortLabel: 'GĐ Ông Thanh', short1: 'Gia đình', short2: 'Ông Thanh', fill: '#dbeafe', stroke: '#1d4ed8', text: '#1e3a8a', badgeBg: '#dbeafe' },
+      lien:  { label: 'Gia đình Bà Liên',   shortLabel: 'GĐ Bà Liên',   short1: 'Gia đình', short2: 'Bà Liên',   fill: '#f3e8ff', stroke: '#7e22ce', text: '#581c87', badgeBg: '#f3e8ff' },
+      hieu:  { label: 'Gia đình Ông Hiểu',  shortLabel: 'GĐ Ông Hiểu',  short1: 'Gia đình', short2: 'Ông Hiểu',  fill: '#d1fae5', stroke: '#047857', text: '#064e3b', badgeBg: '#d1fae5' },
+      dinh:  { label: 'Gia đình Ông Đính',  shortLabel: 'GĐ Ông Đính',  short1: 'Gia đình', short2: 'Ông Đính',  fill: '#ffe4e6', stroke: '#be123c', text: '#881337', badgeBg: '#ffe4e6' }
+    };
+
+    const FAMILY_ALLOCATION_MAP = {
+      // Dãy Bên Trái (13 mộ)
+      m1_01:     { col: 'left',   fam: 'thanh', note: 'Gia đình Ông Thanh (Dãy Trái – Hàng 1)' },
+      m1_02:     { col: 'left',   fam: 'thanh', note: 'Gia đình Ông Thanh (Dãy Trái – Hàng 1)' },
+      m2_07:     { col: 'left',   fam: 'lien',  note: 'Gia đình Bà Liên (Dãy Trái – Hàng 2)' },
+      m2_08:     { col: 'left',   fam: 'lien',  note: 'Gia đình Bà Liên (Dãy Trái – Hàng 2)' },
+      m3_13:     { col: 'left',   fam: 'thanh', note: 'Gia đình Ông Thanh (Dãy Trái – Hàng 3)' },
+      m3_14:     { col: 'left',   fam: 'thanh', note: 'Gia đình Ông Thanh (Dãy Trái – Hàng 3)' },
+      m4_19:     { col: 'left',   fam: 'thanh', note: 'Gia đình Ông Thanh (Dãy Trái – Hàng 4)' },
+      m4_20:     { col: 'left',   fam: 'thanh', note: 'Gia đình Ông Thanh (Dãy Trái – Hàng 4)' },
+      m5_25:     { col: 'left',   fam: 'thanh', note: 'Gia đình Ông Thanh (Dãy Trái – Hàng 5)' },
+      m5_26:     { col: 'left',   fam: 'thanh', note: 'Gia đình Ông Thanh (Dãy Trái – Hàng 5)' },
+      m_nho_goc: { col: 'left',   fam: 'dinh',  note: 'Mộ nhỏ của Gia đình Ông Đính (Dãy Trái – Hàng 6 góc trái)' },
+      m6_31:     { col: 'left',   fam: 'hieu',  note: 'Gia đình Ông Hiểu (Dãy Trái – Hàng 6 ngang Mộ nhỏ)' },
+      m6_32:     { col: 'left',   fam: 'hieu',  note: 'Gia đình Ông Hiểu (Dãy Trái – Hàng 6 ngang Mộ nhỏ)' },
+
+      // Dãy Giữa (10 mộ)
+      m1_03:     { col: 'middle', fam: 'ongba', note: 'Mộ Ông Bà (Dãy Giữa – Hàng 1)' },
+      m1_04:     { col: 'middle', fam: 'ongba', note: 'Mộ Ông Bà (Dãy Giữa – Hàng 1)' },
+      m2_09:     { col: 'middle', fam: 'hieu',  note: 'Gia đình Ông Hiểu (Dãy Giữa – Hàng 2 dưới Ông Bà)' },
+      m2_10:     { col: 'middle', fam: 'hieu',  note: 'Gia đình Ông Hiểu (Dãy Giữa – Hàng 2 dưới Ông Bà)' },
+      m3_15:     { col: 'middle', fam: 'hieu',  note: 'Gia đình Ông Hiểu (Dãy Giữa – Hàng 3)' },
+      m3_16:     { col: 'middle', fam: 'hieu',  note: 'Gia đình Ông Hiểu (Dãy Giữa – Hàng 3)' },
+      m4_21:     { col: 'middle', fam: 'hieu',  note: 'Gia đình Ông Hiểu (Dãy Giữa – Hàng 4)' },
+      m4_22:     { col: 'middle', fam: 'hieu',  note: 'Gia đình Ông Hiểu (Dãy Giữa – Hàng 4)' },
+      m5_27:     { col: 'middle', fam: 'hieu',  note: 'Gia đình Ông Hiểu (Dãy Giữa – Hàng 5)' },
+      m5_28:     { col: 'middle', fam: 'hieu',  note: 'Gia đình Ông Hiểu (Dãy Giữa – Hàng 5)' },
+
+      // Dãy Bên Phải (11 mộ)
+      m1_05:     { col: 'right',  fam: 'dinh',  note: 'Gia đình Ông Đính (Dãy Phải – Hàng 1)' },
+      m1_06:     { col: 'right',  fam: 'dinh',  note: 'Gia đình Ông Đính (Dãy Phải – Hàng 1)' },
+      m2_11:     { col: 'right',  fam: 'dinh',  note: 'Gia đình Ông Đính (Dãy Phải – Hàng 2)' },
+      m2_12:     { col: 'right',  fam: 'dinh',  note: 'Gia đình Ông Đính (Dãy Phải – Hàng 2)' },
+      m3_17:     { col: 'right',  fam: 'dinh',  note: 'Gia đình Ông Đính (Dãy Phải – Hàng 3)' },
+      m3_18:     { col: 'right',  fam: 'dinh',  note: 'Gia đình Ông Đính (Dãy Phải – Hàng 3)' },
+      m4_23:     { col: 'right',  fam: 'dinh',  note: 'Gia đình Ông Đính (Dãy Phải – Hàng 4)' },
+      m4_24:     { col: 'right',  fam: 'dinh',  note: 'Gia đình Ông Đính (Dãy Phải – Hàng 4)' },
+      m5_30:     { col: 'right',  fam: 'dinh',  note: 'Gia đình Ông Đính (Dãy Phải – Hàng 5 lẻ)' },
+      m6_34:     { col: 'right',  fam: 'dinh',  note: 'Gia đình Ông Đính (Dãy Phải – Hàng 6)' },
+      m6_35:     { col: 'right',  fam: 'dinh',  note: 'Gia đình Ông Đính (Dãy Phải – Hàng 6)' }
+    };
+
+    const FAMILY_PAIR_BANNERS = [
+      { fam: 'thanh', ids: ['m1_01', 'm1_02'], label: 'H1: GĐ ÔNG THANH' },
+      { fam: 'ongba', ids: ['m1_03', 'm1_04'], label: 'MỘ ÔNG BÀ' },
+      { fam: 'dinh',  ids: ['m1_05', 'm1_06'], label: 'H1: GĐ ÔNG ĐÍNH' },
+
+      { fam: 'lien',  ids: ['m2_07', 'm2_08'], label: 'H2: GĐ BÀ LIÊN' },
+      { fam: 'hieu',  ids: ['m2_09', 'm2_10'], label: 'H2: GĐ ÔNG HIỂU' },
+      { fam: 'dinh',  ids: ['m2_11', 'm2_12'], label: 'H2: GĐ ÔNG ĐÍNH' },
+
+      { fam: 'thanh', ids: ['m3_13', 'm3_14'], label: 'H3: GĐ ÔNG THANH' },
+      { fam: 'hieu',  ids: ['m3_15', 'm3_16'], label: 'H3: GĐ ÔNG HIỂU' },
+      { fam: 'dinh',  ids: ['m3_17', 'm3_18'], label: 'H3: GĐ ÔNG ĐÍNH' },
+
+      { fam: 'thanh', ids: ['m4_19', 'm4_20'], label: 'H4: GĐ ÔNG THANH' },
+      { fam: 'hieu',  ids: ['m4_21', 'm4_22'], label: 'H4: GĐ ÔNG HIỂU' },
+      { fam: 'dinh',  ids: ['m4_23', 'm4_24'], label: 'H4: GĐ ÔNG ĐÍNH' },
+
+      { fam: 'thanh', ids: ['m5_25', 'm5_26'], label: 'H5: GĐ ÔNG THANH' },
+      { fam: 'hieu',  ids: ['m5_27', 'm5_28'], label: 'H5: GĐ ÔNG HIỂU' },
+      { fam: 'dinh',  ids: ['m5_30'],          label: 'H5: GĐ ÔNG ĐÍNH' },
+
+      { fam: 'hieu',  ids: ['m6_31', 'm6_32'], label: 'H6: GĐ ÔNG HIỂU' },
+      { fam: 'dinh',  ids: ['m6_34', 'm6_35'], label: 'H6: GĐ ÔNG ĐÍNH' }
+    ];
+
+    function getGraveFamilyInfo(g) {
+      const alloc = FAMILY_ALLOCATION_MAP[g.id];
+      if (alloc && FAMILY_META[alloc.fam]) {
+        return { ...alloc, meta: FAMILY_META[alloc.fam] };
+      }
+      const cx = g.x + g.width / 2;
+      const col = cx < 250 ? 'left' : (cx > 480 ? 'right' : 'middle');
+      const famKey = g.type === 'ongba' ? 'ongba' : (col === 'middle' ? 'hieu' : (col === 'right' ? 'dinh' : 'thanh'));
+      return { col, fam: famKey, note: `${FAMILY_META[famKey].label} (Hàng ${g.row || 1})`, meta: FAMILY_META[famKey] };
+    }
+
+    function setExportDataScope(scope) {
+      exportDataScope = (scope === 'family') ? 'family' : 'general';
+      const cardG = document.getElementById('scopeCardGeneral');
+      const cardF = document.getElementById('scopeCardFamily');
+      const hint = document.getElementById('scopeStatusHint');
+      if (cardG) {
+        cardG.classList.toggle('active', exportDataScope === 'general');
+        const rG = cardG.querySelector('input[type="radio"]');
+        if (rG) rG.checked = (exportDataScope === 'general');
+      }
+      if (cardF) {
+        cardF.classList.toggle('active', exportDataScope === 'family');
+        const rF = cardF.querySelector('input[type="radio"]');
+        if (rF) rF.checked = (exportDataScope === 'family');
+      }
+      if (hint) {
+        hint.textContent = exportDataScope === 'family'
+          ? 'Đang chọn: Quy Hoạch Theo Gia Đình (34 mộ)'
+          : 'Đang chọn: Mặt Bằng Chung Kỹ Thuật';
+        hint.style.color = exportDataScope === 'family' ? '#34d399' : '#38bdf8';
+      }
+      document.body.classList.toggle('print-scope-family', exportDataScope === 'family');
+      if (typeof renderAll === 'function') renderAll();
+    }
+
+    function renderFamilyOverlay() {
+      const layer = document.getElementById('familyOverlayLayer');
+      if (!layer) return;
+      if (exportDataScope !== 'family') {
+        layer.innerHTML = '';
+        return;
+      }
+
+      let html = '';
+      // 1. Thanh chú giải 5 nhóm gia đình đặt gọn ngay dưới băng tiêu đề trên (Y = -134..-112)
+      const legendItems = [
+        { fam: 'ongba', text: 'Mộ Ông Bà (2)', x: -125, w: 155 },
+        { fam: 'thanh', text: 'GĐ Ông Thanh (8: Trái H1,3,4,5)', x: 38, w: 220 },
+        { fam: 'lien',  text: 'GĐ Bà Liên (2: Trái H2)', x: 266, w: 175 },
+        { fam: 'hieu',  text: 'GĐ Ông Hiểu (10: Giữa H2–5 & Trái H6)', x: 449, w: 245 },
+        { fam: 'dinh',  text: 'GĐ Ông Đính (11 + 1 nhỏ: Phải H1–6 & Mộ nhỏ)', x: 702, w: 162 }
+      ];
+      html += `<rect x="-135" y="-135" width="1005" height="24" rx="3" fill="#ffffff" stroke="#94a3b8" stroke-width="0.9"/>`;
+      // Dùng phân bố đều 5 ô trong width 1005 (-135..870)
+      const boxes = [
+        { fam: 'ongba', text: 'Mộ Ông Bà (2)',                              x: -128, w: 118 },
+        { fam: 'thanh', text: 'GĐ Ông Thanh (8: Trái H1,3,4,5)',             x: -4,   w: 205 },
+        { fam: 'lien',  text: 'GĐ Bà Liên (2: Trái H2)',                     x: 207,  w: 155 },
+        { fam: 'hieu',  text: 'GĐ Ông Hiểu (10: Giữa H2–5, Trái H6)',        x: 368,  w: 226 },
+        { fam: 'dinh',  text: 'GĐ Ông Đính (11 + 1 nhỏ: Phải H1–6, Mộ nhỏ)', x: 600,  w: 264 }
+      ];
+      boxes.forEach(bx => {
+        const meta = FAMILY_META[bx.fam];
+        html += `
+          <rect x="${bx.x}" y="-131" width="11" height="11" rx="2" fill="${meta.fill}" stroke="${meta.stroke}" stroke-width="1.2"/>
+          <text x="${bx.x + 15}" y="-122.5" fill="#0f172a" font-size="8.2" font-weight="700">${bx.text}</text>
+        `;
+      });
+
+      // 2. Không vẽ đè banner lên khe hở kích thước (24.0cm) vì mỗi ô mộ đã ghi trực tiếp tên gia đình & tô màu phân biệt rõ nét
+      layer.innerHTML = html;
+    }
+
     function renderGraves() {
       const mongG = document.getElementById('mongAmLayer');
       const graveG = document.getElementById('gravesLayer');
@@ -7741,8 +8015,14 @@
         // Phân biệt hàng con (81×127 vàng nhạt) và hàng chắt (55×99 lam dịu)
         const isCon81 = (g.width === 81 && g.height === 127);
         const isChat55 = (getGraveVaultTier(g) === 'chat55');
+        const showFam = (exportDataScope === 'family');
+        const famInfo = showFam ? getGraveFamilyInfo(g) : null;
 
-        if (g.type === 'ongba') {
+        if (showFam && famInfo && !isFoundationMode) {
+          fill = famInfo.meta.fill;
+          stroke = famInfo.meta.stroke;
+          strokeWidth = 1.65;
+        } else if (g.type === 'ongba') {
           fill = 'rgba(16, 185, 129, 0.25)';
           stroke = '#10b981';
           strokeWidth = 2.2;
@@ -7765,30 +8045,44 @@
           strokeWidth = 2.5;
         }
 
+        const nameY = showFam ? (g.width <= 55 ? (g.y + 16) : (g.y + 20)) : (g.width <= 55 ? (g.y + 20) : (g.y + 25));
+        const nameFill = showFam ? '#0f172a' : (g.type === 'ongba' ? '#34d399' : (isCon81 ? '#fef08a' : (g.type === 'cho' ? '#c084fc' : '#ffffff')));
+        const sizeY = showFam ? (g.y + g.height - (g.width <= 55 ? 10 : 12)) : (g.width <= 55 ? (g.y + 34) : (g.y + 42));
+        const sizeFill = showFam ? '#475569' : (isCon81 ? '#fde68a' : '#94a3b8');
+
         graveHtml += `
           <g id="elem_${g.id}" class="grave-elem" style="cursor:${g.locked ? 'not-allowed' : 'move'};" onmousedown="startDragGrave(event, '${g.id}')" ondblclick="openInlineRenameModal('${g.id}', event)" opacity="${stoneOpacity}">
-            <title>Mộ: ${g.name} (${g.width}×${g.height}cm) - ${_md.noMong ? 'Không vẽ móng' : `Móng: ${mongW}×${mongH}cm`}</title>
+            <title>Mộ: ${g.name}${famInfo ? ` — ${famInfo.meta.label}` : ''} (${g.width}×${g.height}cm) - ${_md.noMong ? 'Không vẽ móng' : `Móng: ${mongW}×${mongH}cm`}</title>
             <rect id="rect_${g.id}" x="${g.x}" y="${g.y}" width="${g.width}" height="${g.height}"
               fill="${fill}" stroke="${stroke}" stroke-width="${strokeWidth}" rx="3"/>
             <!-- NHÃN MỘ VÀ KÍCH THƯỚC ĐÁ MẶC ĐỊNH LUÔN HIỂN THỊ -->
-            <text id="text_name_${g.id}" x="${g.x + g.width / 2}" y="${g.width <= 55 ? (g.y + 20) : (g.y + 25)}"
-              fill="${g.type === 'ongba' ? '#34d399' : (isCon81 ? '#fef08a' : (g.type === 'cho' ? '#c084fc' : '#ffffff'))}"
-              font-size="${g.width <= 55 ? 7.5 : (g.width < 75 ? 9.5 : 10.5)}" font-weight="800" text-anchor="middle" pointer-events="none">
+            <text id="text_name_${g.id}" x="${g.x + g.width / 2}" y="${nameY}"
+              fill="${nameFill}"
+              font-size="${g.width <= 55 ? 7.3 : (g.width < 75 ? 9.2 : 10.2)}" font-weight="800" text-anchor="middle" pointer-events="none">
               ${g.name}
             </text>
+            ${(showFam && famInfo) ? `
+            <text id="text_fam1_${g.id}" x="${g.x + g.width / 2}" y="${g.width <= 55 ? (g.y + 32) : (g.y + 39)}"
+              fill="${famInfo.meta.text}" font-size="${g.width <= 55 ? 6.8 : (g.width < 75 ? 8.1 : 9.0)}" font-weight="800" text-anchor="middle" pointer-events="none">
+              ${famInfo.meta.short1}
+            </text>
+            <text id="text_fam2_${g.id}" x="${g.x + g.width / 2}" y="${g.width <= 55 ? (g.y + 42) : (g.y + 52)}"
+              fill="${famInfo.meta.text}" font-size="${g.width <= 55 ? 6.8 : (g.width < 75 ? 8.1 : 9.0)}" font-weight="800" text-anchor="middle" pointer-events="none">
+              ${famInfo.meta.short2}
+            </text>` : ''}
             ${!isFoundationMode ? `
-            <text id="text_size_${g.id}" x="${g.x + g.width / 2}" y="${g.width <= 55 ? (g.y + 34) : (g.y + 42)}"
-              fill="${isCon81 ? '#fde68a' : '#94a3b8'}" font-size="${g.width <= 55 ? 7.0 : 8.5}" font-family="'Consolas', monospace" font-weight="600" text-anchor="middle" pointer-events="none">
+            <text id="text_size_${g.id}" x="${g.x + g.width / 2}" y="${sizeY}"
+              fill="${sizeFill}" font-size="${g.width <= 55 ? 6.8 : 8.2}" font-family="'Consolas', monospace" font-weight="600" text-anchor="middle" pointer-events="none">
               Đá ${g.width}×${g.height}
             </text>` : ''}
             ${(!isFoundationMode && !_md.noMong && (isSelected || showMongText)) ? `
-            <text id="text_mong_${g.id}" x="${g.x + g.width / 2}" y="${g.width <= 55 ? (g.y + 47) : (g.y + 58)}"
-              fill="#fbbf24" font-size="${g.width <= 55 ? 6.8 : 8.0}" font-family="'Consolas', monospace" font-weight="700" text-anchor="middle" pointer-events="none">
+            <text id="text_mong_${g.id}" x="${g.x + g.width / 2}" y="${showFam ? (g.y + g.height - 22) : (g.width <= 55 ? (g.y + 47) : (g.y + 58))}"
+              fill="#fbbf24" font-size="${g.width <= 55 ? 6.6 : 7.8}" font-family="'Consolas', monospace" font-weight="700" text-anchor="middle" pointer-events="none">
               Móng ${mongW}×${mongH}
             </text>` : ''}
             ${(isSelected || showGraveCoords) ? `
-            <text id="text_coord_${g.id}" x="${g.x + g.width / 2}" y="${g.width <= 55 ? (g.y + 60) : (g.y + 74)}"
-              fill="#38bdf8" font-size="${g.width <= 55 ? 6.8 : 8.2}" font-family="'Consolas', monospace" font-weight="800" text-anchor="middle" pointer-events="none">
+            <text id="text_coord_${g.id}" x="${g.x + g.width / 2}" y="${showFam ? (g.y + g.height - 32) : (g.width <= 55 ? (g.y + 60) : (g.y + 74))}"
+              fill="#38bdf8" font-size="${g.width <= 55 ? 6.6 : 8.0}" font-family="'Consolas', monospace" font-weight="800" text-anchor="middle" pointer-events="none">
               X:${g.x.toFixed(0)}, Y:${g.y.toFixed(0)}
             </text>` : ''}
           </g>
@@ -7814,6 +8108,7 @@
       graveG.innerHTML = graveHtml;
       selG.innerHTML = selHtml;
 
+      renderFamilyOverlay();
       renderActiveGuides();
       renderAllClearances();
       updateSidebarInspector();
@@ -10903,10 +11198,133 @@
       if (!container) return;
 
       const isFound = (mode === 'foundation');
+      const isFamilyScope = (exportDataScope === 'family');
       const siteArea = (siteWidth * siteHeight) / 10000;
       let graveArea = 0;
       graves.forEach(g => { graveArea += (g.width * g.height) / 10000; });
       const density = ((graveArea + 0.364 + 0.088) / siteArea) * 100;
+
+      if (isFamilyScope) {
+        const sortedAll = [...graves].sort((a, b) => (a.row !== b.row ? a.row - b.row : a.x - b.x));
+        const mongGroupsFam = computeFoundationGroups(sortedAll);
+        const grpByIdFam = {};
+        mongGroupsFam.forEach(grp => grp.members.forEach(m => { grpByIdFam[m.id] = grp; }));
+        const toBottomRightYFam = (yTop, h) => (yTop + h);
+
+        const colDefs = [
+          { key: 'left',   title: 'I. DÃY BÊN TRÁI (CÁNH TẢ — TỔNG 13 NGÔI MỘ)' },
+          { key: 'middle', title: 'II. DÃY GIỮA (TRUNG TÂM GIỮA HAI TRỤC THẦN ĐẠO — TỔNG 10 NGÔI MỘ)' },
+          { key: 'right',  title: 'III. DÃY BÊN PHẢI (CÁNH HỮU — TỔNG 11 NGÔI MỘ)' }
+        ];
+
+        let famRowsHtml = '';
+        let sttCounter = 0;
+        colDefs.forEach(colDef => {
+          const list = sortedAll.filter(g => getGraveFamilyInfo(g).col === colDef.key);
+          famRowsHtml += `<tr style="background:#fef3c7;"><td colspan="8" style="font-weight:900; color:#78350f; font-size:8.6px; text-align:left; font-family:'Times New Roman', serif;">${colDef.title}</td></tr>`;
+          list.forEach(g => {
+            sttCounter++;
+            const fi = getGraveFamilyInfo(g);
+            const grp = grpByIdFam[g.id];
+            const _mdS = getGraveMongDims(g);
+            const _isLoneV90 = (_mdS.tier === 'vault90' && (!grp || !grp.isShared));
+            const mongW = _isLoneV90 ? 95 : _mdS.w;
+            const mongH = _mdS.h;
+            const mongDisplay = _mdS.noMong ? 'Không vẽ' : ((grp && grp.isShared) ? `${mongW}×${mongH} (${grp.width.toFixed(0)})` : `${mongW}×${mongH}`);
+            let rowDesc = `H${g.row}`;
+            if (g.id === 'm_nho_goc') rowDesc = 'H6 (Góc)';
+            else if (g.row === 6) rowDesc = fi.col === 'left' ? 'H6 (Trái)' : 'H6 (Phải)';
+
+            const dW = getLoBanDetailedInfo(g.width);
+            const dH = getLoBanDetailedInfo(g.height);
+            const xVal = isFound && !_mdS.noMong ? (g.x - _mdS.offX).toFixed(1) : g.x.toFixed(1);
+            const yVal = isFound && !_mdS.noMong ? toBottomRightYFam(g.y - _mdS.offY, mongH).toFixed(1) : toBottomRightYFam(g.y, g.height).toFixed(1);
+
+            famRowsHtml += `
+              <tr>
+                <td style="text-align:center; font-weight:700;">${sttCounter}</td>
+                <td style="text-align:center; font-weight:800;">${g.name}</td>
+                <td style="text-align:center;">${rowDesc}</td>
+                <td style="text-align:center;">${g.width}×${g.height}</td>
+                <td style="text-align:center; color:#0369a1;">${mongDisplay}</td>
+                <td style="text-align:center;">${xVal} / ${yVal}</td>
+                <td style="text-align:center; font-family:'Times New Roman', serif;">
+                  <span style="display:inline-block; padding:1px 5px; border-radius:3px; background:${fi.meta.badgeBg}; border:1px solid ${fi.meta.stroke}; color:${fi.meta.text}; font-weight:800; font-size:7.6px;">${fi.meta.shortLabel}</span>
+                </td>
+                <td style="font-family:'Times New Roman', serif; font-size:8.2px;">${fi.note} • <span style="color:#b45309;">${dW.cung}×${dH.cung}</span></td>
+              </tr>
+            `;
+          });
+        });
+
+        const liveWmFam = (siteWidth / 100).toFixed(2);
+        const liveHmFam = (siteHeight / 100).toFixed(2);
+        container.innerHTML = `
+          <div class="print-sheet-inner">
+            <div style="display:flex; justify-content:space-between; align-items:baseline; flex-wrap:nowrap; gap:8px; border-bottom:2px solid #7f1d1d; padding-bottom:4px; margin-bottom:6px;">
+              <div style="font-size:11px; font-weight:900; text-transform:uppercase; color:#7f1d1d; white-space:nowrap;">
+                BẢNG PHÂN BỔ ${sortedAll.length} NGÔI MỘ THEO GIA ĐÌNH (${liveWmFam}M × ${liveHmFam}M)${isFound ? ' — CHẾ ĐỘ MÓNG' : ''}
+              </div>
+              <div style="text-align:right; font-size:9.8px; white-space:nowrap; flex-shrink:0; color:#334155;">
+                <strong>Ngày:</strong> ${new Date().toLocaleDateString('vi-VN')} | <strong>Thiết kế:</strong> Thìn Đỗ (0888819957)
+              </div>
+            </div>
+
+            <table class="print-table" style="width:100%; border-collapse:collapse; margin-bottom:6px; table-layout:fixed;">
+              <colgroup>
+                <col style="width:4%;">
+                <col style="width:9.5%;">
+                <col style="width:8.5%;">
+                <col style="width:8%;">
+                <col style="width:11%;">
+                <col style="width:12.5%;">
+                <col style="width:14.5%;">
+                <col style="width:32%;">
+              </colgroup>
+              <thead>
+                <tr style="background:#7f1d1d; color:#ffffff;">
+                  <th style="background:#7f1d1d; color:#fff; text-align:center;">STT</th>
+                  <th style="background:#7f1d1d; color:#fff; text-align:center;">MÃ MỘ</th>
+                  <th style="background:#7f1d1d; color:#fff; text-align:center;">VỊ TRÍ</th>
+                  <th style="background:#7f1d1d; color:#fff; text-align:center;">ĐÁ (cm)</th>
+                  <th style="background:#7f1d1d; color:#fff; text-align:center;">MÓNG (cm)</th>
+                  <th style="background:#7f1d1d; color:#fff; text-align:center;">${isFound ? 'MÓNG X/Y' : 'ĐÁ X/Y'}</th>
+                  <th style="background:#7f1d1d; color:#fff; text-align:center;">GIA ĐÌNH</th>
+                  <th style="background:#7f1d1d; color:#fff; text-align:left;">GHI CHÚ VỊ TRÍ &amp; LỖ BAN (38.8cm)</th>
+                </tr>
+              </thead>
+              <tbody>${famRowsHtml}</tbody>
+            </table>
+
+            <div style="font-size:9.5px; font-weight:900; color:#7f1d1d; text-transform:uppercase; margin:4px 0 3px;">TỔNG HỢP SỐ LƯỢNG MỘ THEO HỘ GIA ĐÌNH</div>
+            <table class="print-table" style="width:100%; border-collapse:collapse; margin-bottom:6px;">
+              <thead>
+                <tr>
+                  <th style="background:#7f1d1d; color:#fff; text-align:left; width:22%;">Hộ gia đình / Mộ Tổ</th>
+                  <th style="background:#7f1d1d; color:#fff; text-align:center; width:14%;">Suất chính</th>
+                  <th style="background:#7f1d1d; color:#fff; text-align:center; width:13%;">Suất đời 4</th>
+                  <th style="background:#7f1d1d; color:#fff; text-align:center; width:14%;">Tổng số mộ</th>
+                  <th style="background:#7f1d1d; color:#fff; text-align:left;">Vị trí các hàng trên mặt bằng</th>
+                </tr>
+              </thead>
+              <tbody style="font-family:'Times New Roman', serif;">
+                <tr><td style="font-family:'Times New Roman',serif;"><strong>Mộ Ông Bà</strong></td><td style="text-align:center;">—</td><td style="text-align:center;">—</td><td style="text-align:center;"><strong>02 mộ</strong></td><td style="font-family:'Times New Roman',serif;">Dãy Giữa – Hàng 1 (MỘ BÀ &amp; MỘ ÔNG)</td></tr>
+                <tr><td style="font-family:'Times New Roman',serif;"><strong>Gia đình Ông Thanh</strong></td><td style="text-align:center;">3,0 cặp (6)</td><td style="text-align:center;">1,0 cặp (2)</td><td style="text-align:center;"><strong>08 mộ</strong></td><td style="font-family:'Times New Roman',serif;">Dãy Trái: Hàng 1, Hàng 3, Hàng 4, Hàng 5 (MỘ 01–02, 11–12, 17–18, 23–24)</td></tr>
+                <tr><td style="font-family:'Times New Roman',serif;"><strong>Gia đình Bà Liên</strong></td><td style="text-align:center;">1,0 cặp (2)</td><td style="text-align:center;">—</td><td style="text-align:center;"><strong>02 mộ</strong></td><td style="font-family:'Times New Roman',serif;">Dãy Trái – Hàng 2 (MỘ 05, MỘ 06)</td></tr>
+                <tr><td style="font-family:'Times New Roman',serif;"><strong>Gia đình Ông Hiểu</strong></td><td style="text-align:center;">4,0 cặp (8)</td><td style="text-align:center;">1,0 cặp (2)</td><td style="text-align:center;"><strong>10 mộ</strong></td><td style="font-family:'Times New Roman',serif;">Dãy Giữa: Hàng 2–5 (MỘ 07–08, 13–14, 19–20, 25–26) + Dãy Trái Hàng 6 (MỘ 28–29)</td></tr>
+                <tr><td style="font-family:'Times New Roman',serif;"><strong>Gia đình Ông Đính</strong></td><td style="text-align:center;">4,5 cặp (9)</td><td style="text-align:center;">1,0 cặp (2)</td><td style="text-align:center;"><strong>11 mộ + 01 nhỏ</strong></td><td style="font-family:'Times New Roman',serif;">Toàn bộ Dãy Phải Hàng 1–6 (MỘ 03–04, 09–10, 15–16, 21–22, 27, 30–31) + MỘ NHỎ góc trái H6</td></tr>
+                <tr style="background:#fef3c7; font-weight:800; color:#78350f;"><td style="font-family:'Times New Roman',serif;">TỔNG CỘNG TOÀN KHU</td><td style="text-align:center;">12,5 cặp (25)</td><td style="text-align:center;">3,0 cặp (6)</td><td style="text-align:center;">34 mộ</td><td style="font-family:'Times New Roman',serif;">2 Mộ Ông Bà + 25 suất chính + 6 suất đời 4 + 1 Mộ nhỏ = 34 ngôi mộ</td></tr>
+              </tbody>
+            </table>
+
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-top:4px; border-top:1px dashed #94a3b8; padding-top:4px;">
+              <div style="font-size:8.8px; color:#475569; font-family:'Times New Roman', serif;"><em>Ghi chú: Dữ liệu đồng bộ 100% giữa Bản vẽ 2D CAD, Quy ước sử dụng và Bản trích xuất quy hoạch theo hộ gia đình (${sortedAll.length} ngôi mộ).</em></div>
+              <div style="font-weight:800; font-size:11px; color:#0f172a; font-family:'Times New Roman', serif; white-space:nowrap; margin-left:8px;">Thiết kế: Thìn Đỗ (0888819957)</div>
+            </div>
+          </div>
+        `;
+        return;
+      }
 
       let rowsHtml = '';
 
@@ -11178,7 +11596,10 @@
       const liveWm = (siteWidth / 100).toFixed(2);
       const liveHm = (siteHeight / 100).toFixed(2);
       const liveCount = (typeof graves !== 'undefined' && graves) ? graves.length : 29;
-      const liveTitle = `MẶT BẰNG QUY HOẠCH LĂNG MỘ ĐÁ — ${liveWm}m × ${liveHm}m — ${liveCount} NGÔI MỘ`;
+      const isFamScope = (exportDataScope === 'family');
+      const liveTitle = isFamScope
+        ? `QUY HOẠCH LĂNG MỘ ĐÁ THEO GIA ĐÌNH — ${liveWm}m × ${liveHm}m — ${liveCount} NGÔI MỘ`
+        : `MẶT BẰNG QUY HOẠCH LĂNG MỘ ĐÁ — ${liveWm}m × ${liveHm}m — ${liveCount} NGÔI MỘ`;
       const bannerText = document.getElementById('cadTopBannerText');
       if (bannerText) bannerText.textContent = liveTitle;
       const prName = document.getElementById('titleBlockProjName');
@@ -11186,6 +11607,8 @@
       const hdrBadge = document.getElementById('hdrSiteSizeBadge');
       if (hdrBadge) hdrBadge.textContent = `${liveWm} × ${liveHm} m`;
       document.title = liveTitle + ' | Hồ sơ kỹ thuật';
+
+      document.body.classList.toggle('print-scope-family', isFamScope);
 
       const sgr = document.getElementById('siteGroundRect');
       if (sgr) {
@@ -11198,19 +11621,25 @@
         showStoneGraves = false;
         document.body.classList.remove('print-mode-color-art');
         const drName = document.getElementById('titleBlockDrawingName');
-        if (drName) drName.textContent = `BẢN VẼ: MẶT BẰNG MÓNG BTCT (${liveWm}m × ${liveHm}m)`;
+        if (drName) drName.textContent = isFamScope
+          ? `BẢN VẼ MÓNG BTCT THEO GIA ĐÌNH (${liveWm}m × ${liveHm}m)`
+          : `BẢN VẼ: MẶT BẰNG MÓNG BTCT (${liveWm}m × ${liveHm}m)`;
       } else if (mode === 'color_art') {
         isFoundationMode = false;
         showStoneGraves = true;
         document.body.classList.add('print-mode-color-art');
         const drName = document.getElementById('titleBlockDrawingName');
-        if (drName) drName.textContent = `BẢN VẼ MÀU KỸ THUẬT: ${liveCount} MỘ (${liveWm}m × ${liveHm}m)`;
+        if (drName) drName.textContent = isFamScope
+          ? `BẢN VẼ MÀU THEO GIA ĐÌNH: ${liveCount} MỘ (${liveWm}m × ${liveHm}m)`
+          : `BẢN VẼ MÀU KỸ THUẬT: ${liveCount} MỘ (${liveWm}m × ${liveHm}m)`;
       } else {
         isFoundationMode = false;
         showStoneGraves = true;
         document.body.classList.remove('print-mode-color-art');
         const drName = document.getElementById('titleBlockDrawingName');
-        if (drName) drName.textContent = `BẢN VẼ: MẶT BẰNG ${liveCount} MỘ (${liveWm}m × ${liveHm}m)`;
+        if (drName) drName.textContent = isFamScope
+          ? `BẢN VẼ: PHÂN BỔ ${liveCount} MỘ THEO GIA ĐÌNH (${liveWm}m × ${liveHm}m)`
+          : `BẢN VẼ: MẶT BẰNG ${liveCount} MỘ (${liveWm}m × ${liveHm}m)`;
       }
 
       // Đặt lại tỉ lệ khung nhìn chuẩn 100% — render lại toàn bộ từ dữ liệu thực tại
@@ -11294,7 +11723,7 @@
       }, 120000);
     }
 
-    window.addEventListener('beforeprint', () => {
+      window.addEventListener('beforeprint', () => {
       showAllLabels = true;
       currentZoom = 1.0;
       panOffset = { x: 0, y: 0 };
@@ -11303,6 +11732,7 @@
       showSacredAxis = true;
       showSiteDims = true;
       selectedGraveId = null;
+      document.body.classList.toggle('print-scope-family', exportDataScope === 'family');
       applyViewBox();
       renderAll();
       const techSheet = document.getElementById('printTechnicalSheet');
@@ -11316,7 +11746,8 @@
       const clone = svg.cloneNode(true);
       const svgData = new XMLSerializer().serializeToString(clone);
       const blob = new Blob([svgData], { type: 'image/svg+xml;charset=utf-8' });
-      triggerFileDownload(blob, `Ban_Ve_CAD_Lang_Mo_${(siteWidth / 100).toFixed(1)}x${(siteHeight / 100).toFixed(1)}m.svg`);
+      const suffix = exportDataScope === 'family' ? '_TheoGiaDinh' : '';
+      triggerFileDownload(blob, `Ban_Ve_CAD_Lang_Mo_${(siteWidth / 100).toFixed(1)}x${(siteHeight / 100).toFixed(1)}m${suffix}.svg`);
       showToast('Đã tải tệp vector SVG độ nét cao!');
     }
 
@@ -11343,7 +11774,8 @@
           ctx.fillRect(0, 0, canvas.width, canvas.height);
           ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
           canvas.toBlob((blob) => {
-            triggerFileDownload(blob, `Ban_Ve_CAD_Lang_Mo_${(siteWidth / 100).toFixed(1)}x${(siteHeight / 100).toFixed(1)}m.png`);
+            const suffix = exportDataScope === 'family' ? '_TheoGiaDinh' : '';
+            triggerFileDownload(blob, `Ban_Ve_CAD_Lang_Mo_${(siteWidth / 100).toFixed(1)}x${(siteHeight / 100).toFixed(1)}m${suffix}.png`);
             URLObj.revokeObjectURL(blobURL);
             showToast('Đã tải hình ảnh PNG sắc nét (300 DPI)!');
           }, 'image/png');
@@ -11389,8 +11821,11 @@
       csv += `7,Tổng số ngôi mộ quy hoạch,${graves.length},Ngôi,Bố trí 6 hàng (34 ngôi - bỏ M29, M33)\n\n`;
 
       // BẢNG 2: DANH MỤC CHI TIẾT CÁC NGÔI MỘ
+      const isFamCsv = (exportDataScope === 'family');
       csv += '=== BẢNG 2: BẢNG KÊ CHI TIẾT THÔNG SỐ TOÀN BỘ CÁC NGÔI MỘ ===\n';
-      csv += 'STT,Ký Hiệu / Mộ,Hàng,Loại Mộ,Tọa Độ X (cm),Tọa Độ Y (cm),Rộng Đá (cm),Dài Đá (cm),Lỗ Ban Rộng,Lỗ Ban Dài,Rộng Móng (cm),Dài Móng (cm),Khe Trái (cm),Khe Phải (cm),Khe Trên (cm),Cách Tim Thần Đạo (cm)\n';
+      csv += isFamCsv
+        ? 'STT,Ký Hiệu / Mộ,Hàng,Dãy,Gia Đình Thụ Hưởng,Ghi Chú Vị Trí,Loại Mộ,Tọa Độ X (cm),Tọa Độ Y (cm),Rộng Đá (cm),Dài Đá (cm),Lỗ Ban Rộng,Lỗ Ban Dài,Rộng Móng (cm),Dài Móng (cm),Khe Trái (cm),Khe Phải (cm),Khe Trên (cm),Cách Tim Thần Đạo (cm)\n'
+        : 'STT,Ký Hiệu / Mộ,Hàng,Loại Mộ,Tọa Độ X (cm),Tọa Độ Y (cm),Rộng Đá (cm),Dài Đá (cm),Lỗ Ban Rộng,Lỗ Ban Dài,Rộng Móng (cm),Dài Móng (cm),Khe Trái (cm),Khe Phải (cm),Khe Trên (cm),Cách Tim Thần Đạo (cm)\n';
 
       graves.forEach((g, idx) => {
         const lbW = getLoBanCung(g.width);
@@ -11402,9 +11837,23 @@
         const centerX = g.x + g.width / 2;
         const distAxis = Math.abs(centerX - (siteWidth / 2));
         const side = centerX < (siteWidth / 2) ? 'Tả' : 'Hữu';
-
-        csv += `${idx + 1},"${g.name}",H${g.row || 1},"${g.type === 'ongba' ? 'Ông Bà' : (g.type === 'cho' ? 'Mộ Chờ' : 'Mộ Con')}",${g.x},${g.y},${g.width},${g.height},"${lbW.name}","${lbL.name}",${mongW},${mongL},${cl ? (cl.leftGap !== null ? cl.leftGap.toFixed(1) : cl.distToLeftWall.toFixed(1)) : ''},${cl ? (cl.rightGap !== null ? cl.rightGap.toFixed(1) : cl.distToRightWall.toFixed(1)) : ''},${cl ? (cl.topGap !== null ? cl.topGap.toFixed(1) : '') : ''},"${side} ${distAxis.toFixed(1)}"\n`;
+        if (isFamCsv) {
+          const fi = getGraveFamilyInfo(g);
+          const colLabel = fi.col === 'left' ? 'Dãy Trái' : (fi.col === 'middle' ? 'Dãy Giữa' : 'Dãy Phải');
+          csv += `${idx + 1},"${g.name}",H${g.row || 1},"${colLabel}","${fi.meta.label}","${fi.note}","${g.type === 'ongba' ? 'Ông Bà' : (g.type === 'cho' ? 'Mộ Chờ' : 'Mộ Con')}",${g.x},${g.y},${g.width},${g.height},"${lbW.name}","${lbL.name}",${mongW},${mongL},${cl ? (cl.leftGap !== null ? cl.leftGap.toFixed(1) : cl.distToLeftWall.toFixed(1)) : ''},${cl ? (cl.rightGap !== null ? cl.rightGap.toFixed(1) : cl.distToRightWall.toFixed(1)) : ''},${cl ? (cl.topGap !== null ? cl.topGap.toFixed(1) : '') : ''},"${side} ${distAxis.toFixed(1)}"\n`;
+        } else {
+          csv += `${idx + 1},"${g.name}",H${g.row || 1},"${g.type === 'ongba' ? 'Ông Bà' : (g.type === 'cho' ? 'Mộ Chờ' : 'Mộ Con')}",${g.x},${g.y},${g.width},${g.height},"${lbW.name}","${lbL.name}",${mongW},${mongL},${cl ? (cl.leftGap !== null ? cl.leftGap.toFixed(1) : cl.distToLeftWall.toFixed(1)) : ''},${cl ? (cl.rightGap !== null ? cl.rightGap.toFixed(1) : cl.distToRightWall.toFixed(1)) : ''},${cl ? (cl.topGap !== null ? cl.topGap.toFixed(1) : '') : ''},"${side} ${distAxis.toFixed(1)}"\n`;
+        }
       });
+      if (isFamCsv) {
+        csv += '\n=== TỔNG HỢP PHÂN BỔ THEO HỘ GIA ĐÌNH ===\n';
+        csv += 'Hộ Gia Đình,Số Lượng Mộ,Vị Trí Các Hàng\n';
+        csv += '"Mộ Ông Bà",2,"Dãy Giữa - Hàng 1 (MỘ BÀ, MỘ ÔNG)"\n';
+        csv += '"Gia đình Ông Thanh",8,"Dãy Trái - Hàng 1, Hàng 3, Hàng 4, Hàng 5"\n';
+        csv += '"Gia đình Bà Liên",2,"Dãy Trái - Hàng 2"\n';
+        csv += '"Gia đình Ông Hiểu",10,"Dãy Giữa - Hàng 2, 3, 4, 5 & Dãy Trái - Hàng 6"\n';
+        csv += '"Gia đình Ông Đính",12 (11 mộ + 1 mộ nhỏ),"Toàn bộ Dãy Phải Hàng 1–6 & Mộ nhỏ góc trái Hàng 6"\n';
+      }
       csv += '\n';
 
       // BẢNG 3: DỰ TOÁN KHỐI LƯỢNG KINH PHÍ
@@ -11430,8 +11879,9 @@
       csv += `\n,,,TỔNG CỘNG KINH PHÍ DỰ TOÁN,,,,${totalEst.toLocaleString('vi-VN')} VNĐ\n`;
 
       const blob = new Blob([csv], { type: 'text/csv;charset=utf-8' });
-      triggerFileDownload(blob, `Bang_Ke_Quy_Hoach_Lang_Mo_${(siteWidth / 100).toFixed(1)}x${(siteHeight / 100).toFixed(1)}m.csv`);
-      showToast('🎉 Đã xuất file Excel bảng tính chi tiết thành công!');
+      const csvSuffix = isFamCsv ? '_TheoGiaDinh' : '';
+      triggerFileDownload(blob, `Bang_Ke_Quy_Hoach_Lang_Mo_${(siteWidth / 100).toFixed(1)}x${(siteHeight / 100).toFixed(1)}m${csvSuffix}.csv`);
+      showToast(isFamCsv ? '🎉 Đã xuất file Excel Theo Gia Đình thành công!' : '🎉 Đã xuất file Excel bảng tính chi tiết thành công!');
     }
 
     // 3. XUẤT THUYẾT MINH WORD ĐỊNH DẠNG CHUẨN NGHỊ ĐỊNH 30
@@ -11565,13 +12015,14 @@
             4. <strong>Khoảng trống dự phòng 1.7m:</strong> Phía cuối hai bên cuốn thư chừa lại khoảng đất trống rộng ~1.7m để dự phòng quy hoạch thêm hàng mộ cho các thế hệ tương lai.
           </p>
 
-          <h2>CHƯƠNG III: BẢNG TỔNG HỢP DANH MỤC THÔNG SỐ ${graves.length} NGÔI MỘ</h2>
+          <h2>CHƯƠNG III: BẢNG TỔNG HỢP DANH MỤC THÔNG SỐ ${graves.length} NGÔI MỘ${exportDataScope === 'family' ? ' (PHÂN BỔ THEO GIA ĐÌNH)' : ''}</h2>
           <table>
             <thead>
               <tr>
                 <th style="width:25px;">STT</th>
                 <th>Ký Hiệu / Tên Mộ</th>
                 <th style="width:35px;">Hàng</th>
+                ${exportDataScope === 'family' ? '<th>Gia Đình Thụ Hưởng</th>' : ''}
                 <th>Kích Thước Đá (cm)</th>
                 <th>Cung Lỗ Ban</th>
                 <th>Kích Thước Móng (cm)</th>
@@ -11592,12 +12043,14 @@
         const centerX = g.x + g.width / 2;
         const distAxis = Math.abs(centerX - (siteWidth / 2));
         const side = centerX < (siteWidth / 2) ? 'Bên Tả' : 'Bên Hữu';
+        const fiWd = exportDataScope === 'family' ? getGraveFamilyInfo(g) : null;
 
         wordHtml += `
           <tr>
             <td class="center">${idx + 1}</td>
             <td><strong>${g.name}</strong> (${g.type === 'ongba' ? 'Ông Bà' : (g.type === 'cho' ? 'Chờ' : 'Con')})</td>
             <td class="center">H${g.row || 1}</td>
+            ${fiWd ? `<td><strong>${fiWd.meta.label}</strong></td>` : ''}
             <td class="center">${g.width} × ${g.height}</td>
             <td>${lbW.name} - ${lbL.name}</td>
             <td class="center">${mongW} × ${mongL}</td>
@@ -11659,7 +12112,8 @@
       `;
 
       const blob = new Blob([wordHtml], { type: 'application/msword;charset=utf-8' });
-      triggerFileDownload(blob, `Thuyet_Minh_Quy_Hoach_Lang_Mo_${(siteWidth / 100).toFixed(1)}x${(siteHeight / 100).toFixed(1)}m.doc`);
+      const wdSuffix = exportDataScope === 'family' ? '_TheoGiaDinh' : '';
+      triggerFileDownload(blob, `Thuyet_Minh_Quy_Hoach_Lang_Mo_${(siteWidth / 100).toFixed(1)}x${(siteHeight / 100).toFixed(1)}m${wdSuffix}.doc`);
       showToast('🎉 Đã xuất file Word Thuyết Minh Quy Hoạch chuẩn Nghị định 30!');
     }
 
@@ -12006,6 +12460,8 @@
       if (window.location.search.includes('printmode=')) {
         const pm = window.location.search.includes('printmode=foundation') ? 'foundation'
           : (window.location.search.includes('printmode=color_art') ? 'color_art' : 'full');
+        const useFamilyScope = window.location.search.includes('scope=family');
+        setExportDataScope(useFamilyScope ? 'family' : 'general');
         showAllLabels = true;
         onlySelectedDim = false;
         showGraveCoords = false;
@@ -12015,6 +12471,13 @@
         isFoundationMode = (pm === 'foundation');
         showStoneGraves = !isFoundationMode;
         if (pm === 'color_art') document.body.classList.add('print-mode-color-art');
+        if (useFamilyScope) {
+          document.body.classList.add('print-scope-family');
+          const bTxt = document.getElementById('cadTopBannerText');
+          if (bTxt) bTxt.textContent = `QUY HOẠCH LĂNG MỘ ĐÁ THEO GIA ĐÌNH — ${(siteWidth / 100).toFixed(2)}m × ${(siteHeight / 100).toFixed(2)}m — ${graves.length} NGÔI MỘ`;
+          const drN = document.getElementById('titleBlockDrawingName');
+          if (drN) drN.textContent = `BẢN VẼ: PHÂN BỔ ${graves.length} MỘ THEO GIA ĐÌNH (${(siteWidth / 100).toFixed(2)}m × ${(siteHeight / 100).toFixed(2)}m)`;
+        }
         currentZoom = 1.0;
         panOffset = { x: 0, y: 0 };
         applyViewBox();
